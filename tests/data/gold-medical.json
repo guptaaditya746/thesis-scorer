@@ -1,0 +1,6757 @@
+{
+ "format": "thesis-scorer/gold-1",
+ "domain": "medical",
+ "split": "test",
+ "units": {
+  "http://qudt.org/vocab/unit/KiloGM": {
+   "symbol": "kg",
+   "label": "kilogram",
+   "multiplier": "1.0",
+   "dimension": "A0E0L0I0M1H0T0D0",
+   "words": [
+    "kilogrammes",
+    "kilogramme",
+    "kilograms",
+    "kilogram",
+    "kg"
+   ],
+   "write_as": "kg",
+   "source": "qudt-subset.ttl"
+  },
+  "http://qudt.org/vocab/unit/MilliGM": {
+   "symbol": "mg",
+   "label": "milligram",
+   "multiplier": "0.000001",
+   "dimension": "A0E0L0I0M1H0T0D0",
+   "words": [
+    "milligrammes",
+    "milligramme",
+    "milligrams",
+    "milligram",
+    "mg"
+   ],
+   "write_as": "mg",
+   "source": "qudt-subset.ttl"
+  },
+  "http://qudt.org/vocab/unit/MilliMOL-PER-L": {
+   "symbol": "mmol/L",
+   "label": "millimole per litre",
+   "multiplier": "1.0",
+   "dimension": "A1E0L-3I0M0H0T0D0",
+   "words": [
+    "millimoles per liter",
+    "millimoles per litre",
+    "millimole per liter",
+    "millimole per litre",
+    "mmol per liter",
+    "mmol per litre",
+    "mmol l-1",
+    "mmol/l"
+   ],
+   "write_as": "mmol/L",
+   "source": "qudt-subset.ttl"
+  },
+  "http://qudt.org/vocab/unit/MilliM_HG": {
+   "symbol": "mmHg",
+   "label": "millimetre of mercury",
+   "multiplier": "133.322387415",
+   "dimension": "A0E0L-1I0M1H0T-2D0",
+   "words": [
+    "millimeters of mercury",
+    "millimetres of mercury",
+    "millimeter of mercury",
+    "millimetre of mercury",
+    "mm hg",
+    "mmhg"
+   ],
+   "write_as": "mmHg",
+   "source": "qudt-subset.ttl"
+  },
+  "http://qudt.org/vocab/unit/WK": {
+   "symbol": "wk",
+   "label": "week",
+   "multiplier": "604800.0",
+   "dimension": "A0E0L0I0M0H0T1D0",
+   "words": [
+    "weeks",
+    "week",
+    "wks",
+    "wk"
+   ],
+   "write_as": "weeks",
+   "source": "qudt-subset.ttl"
+  },
+  "https://w3id.org/evqa/seed#PercentagePoint": {
+   "symbol": "pp",
+   "label": "percentage point",
+   "multiplier": "0.01",
+   "dimension": "percentage-point",
+   "words": [
+    "percentage points",
+    "percentage point",
+    "percent points",
+    "percent point",
+    "% points",
+    "%-points",
+    "% point",
+    "p.p.",
+    "pp"
+   ],
+   "write_as": "percentage points",
+   "source": "glue.ttl"
+  },
+  "http://qudt.org/vocab/unit/GM": {
+   "symbol": "g",
+   "label": "gram",
+   "multiplier": "0.001",
+   "dimension": "A0E0L0I0M1H0T0D0",
+   "words": [
+    "grammes",
+    "gramme",
+    "grams",
+    "gram",
+    "g"
+   ],
+   "write_as": "g",
+   "source": "QUDT download"
+  },
+  "http://qudt.org/vocab/unit/MicroGM": {
+   "symbol": "μg",
+   "label": "microgram",
+   "multiplier": "0.000000001",
+   "dimension": "A0E0L0I0M1H0T0D0",
+   "words": [
+    "micrograms",
+    "microgram",
+    "mcg",
+    "ug",
+    "µg",
+    "μg"
+   ],
+   "write_as": "μg",
+   "source": "QUDT download"
+  },
+  "http://qudt.org/vocab/unit/LB": {
+   "symbol": "lbm",
+   "label": "pound mass",
+   "multiplier": "0.45359237",
+   "dimension": "A0E0L0I0M1H0T0D0",
+   "words": [
+    "pound mass",
+    "pounds",
+    "pound",
+    "lbm",
+    "lbs",
+    "lb"
+   ],
+   "write_as": "lbm",
+   "source": "QUDT download"
+  },
+  "http://qudt.org/vocab/unit/PERCENT": {
+   "symbol": "%",
+   "label": "percent",
+   "multiplier": "0.01",
+   "dimension": "A0E0L0I0M0H0T0D1",
+   "words": [
+    "per cent",
+    "percents",
+    "percent",
+    "%"
+   ],
+   "write_as": "%",
+   "source": "QUDT download"
+  },
+  "http://qudt.org/vocab/unit/MilliGM-PER-DeciL": {
+   "symbol": "mg/dL",
+   "label": "milligram per decilitre",
+   "multiplier": "0.01",
+   "dimension": "A0E0L-3I0M1H0T0D0",
+   "words": [
+    "milligrams per deciliter",
+    "milligrams per decilitre",
+    "milligram per decilitre",
+    "mg per deciliter",
+    "mg per decilitre",
+    "mg/dl"
+   ],
+   "write_as": "mg/dL",
+   "source": "QUDT download"
+  },
+  "http://qudt.org/vocab/unit/DAY": {
+   "symbol": "d",
+   "label": "day",
+   "multiplier": "86400.0",
+   "dimension": "A0E0L0I0M0H0T1D0",
+   "words": [
+    "days",
+    "day"
+   ],
+   "write_as": "d",
+   "source": "QUDT download"
+  },
+  "http://qudt.org/vocab/unit/MO": {
+   "symbol": "mo",
+   "label": "month",
+   "multiplier": "2551442.976",
+   "dimension": "A0E0L0I0M0H0T1D0",
+   "words": [
+    "months",
+    "month",
+    "mo"
+   ],
+   "write_as": "mo",
+   "source": "QUDT download"
+  },
+  "http://qudt.org/vocab/unit/YR": {
+   "symbol": "a",
+   "label": "year",
+   "multiplier": "31557600.0",
+   "dimension": "A0E0L0I0M0H0T1D0",
+   "words": [
+    "years",
+    "year"
+   ],
+   "write_as": "a",
+   "source": "QUDT download"
+  }
+ },
+ "names": {
+  "drug_a": "brenoxalin",
+  "drug_b": "kavolemin",
+  "drug_c": "veloranide",
+  "placebo": "placebo",
+  "drug_d": "quendarin",
+  "drug_e": "quelmastin",
+  "drug_f": "mirabexan",
+  "drug_g": "tiravelor",
+  "drug_h": "ordenvik",
+  "sitagliptin": "sitagliptin"
+ },
+ "papers": [
+  "P-med-01",
+  "P-med-02",
+  "P-med-03",
+  "P-med-04",
+  "P-med-05",
+  "P-med-06",
+  "P-med-07",
+  "P-med-08",
+  "P-med-09",
+  "P-med-10",
+  "P-med-11",
+  "P-med-12",
+  "P-med-13",
+  "P-med-14",
+  "P-med-15",
+  "P-med-16",
+  "P-med-17",
+  "P-med-18",
+  "P-med-19",
+  "P-med-20",
+  "P-mho-01",
+  "P-mho-02",
+  "P-mho-03",
+  "P-mho-04",
+  "P-mho-05",
+  "P-mho-06",
+  "P-mho-07",
+  "P-mho-08",
+  "P-mho-09",
+  "P-mho-10",
+  "P-mho-11",
+  "P-mho-12",
+  "P-mho-13",
+  "P-mho-14",
+  "P-mho-15",
+  "P-mho-16",
+  "P-mho-17",
+  "P-mho-18",
+  "P-mho-19",
+  "P-mho-20"
+ ],
+ "facts": {
+  "R-med-01-01": {
+   "id": "R-med-01-01",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.46",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     854,
+     859
+    ],
+    [
+     9330,
+     9335
+    ],
+    [
+     9825,
+     9830
+    ],
+    [
+     16228,
+     16233
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-01-02": {
+   "id": "R-med-01-02",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.57",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     9953,
+     9958
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-01-03": {
+   "id": "R-med-01-03",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.72",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     861,
+     866
+    ],
+    [
+     9372,
+     9377
+    ],
+    [
+     9859,
+     9864
+    ],
+    [
+     16235,
+     16240
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-01-04": {
+   "id": "R-med-01-04",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.78",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     9994,
+     9999
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-01-05": {
+   "id": "R-med-01-05",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.90",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     871,
+     876
+    ],
+    [
+     9415,
+     9420
+    ],
+    [
+     9893,
+     9898
+    ],
+    [
+     16245,
+     16250
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-01-06": {
+   "id": "R-med-01-06",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.91",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     10038,
+     10043
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-01-07": {
+   "id": "R-med-01-07",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.6",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     11214,
+     11218
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-01-08": {
+   "id": "R-med-01-08",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.7",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     11247,
+     11251
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-01-09": {
+   "id": "R-med-01-09",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.9",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     11280,
+     11284
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-01-10": {
+   "id": "R-med-01-10",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.2",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     11313,
+     11317
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-01-11": {
+   "id": "R-med-01-11",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.2",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     11346,
+     11350
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-01-12": {
+   "id": "R-med-01-12",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.3",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     10771,
+     10775
+    ],
+    [
+     11379,
+     11383
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-01-13": {
+   "id": "R-med-01-13",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.75",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     11823,
+     11828
+    ],
+    [
+     12382,
+     12387
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-01-14": {
+   "id": "R-med-01-14",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.84",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     11850,
+     11855
+    ],
+    [
+     12416,
+     12421
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-01-15": {
+   "id": "R-med-01-15",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.97",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     11907,
+     11912
+    ],
+    [
+     12450,
+     12455
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-01-16": {
+   "id": "R-med-01-16",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.99",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     11935,
+     11940
+    ],
+    [
+     12484,
+     12489
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-01-17": {
+   "id": "R-med-01-17",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.25",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     11723,
+     11728
+    ],
+    [
+     11751,
+     11756
+    ],
+    [
+     12518,
+     12523
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-01-18": {
+   "id": "R-med-01-18",
+   "paper": "P-med-01",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.25",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     12552,
+     12557
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-02-01": {
+   "id": "R-med-02-01",
+   "paper": "P-med-02",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "36",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.78",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     828,
+     833
+    ],
+    [
+     8393,
+     8398
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-02-02": {
+   "id": "R-med-02-02",
+   "paper": "P-med-02",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "52",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.82",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     934,
+     939
+    ],
+    [
+     8524,
+     8529
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-02-03": {
+   "id": "R-med-02-03",
+   "paper": "P-med-02",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "36",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.98",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     870,
+     875
+    ],
+    [
+     8427,
+     8432
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-02-04": {
+   "id": "R-med-02-04",
+   "paper": "P-med-02",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "52",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.05",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     962,
+     967
+    ],
+    [
+     8580,
+     8585
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-02-05": {
+   "id": "R-med-02-05",
+   "paper": "P-med-02",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "36",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.2",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1055,
+     1059
+    ],
+    [
+     1129,
+     1133
+    ],
+    [
+     9262,
+     9266
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-02-06": {
+   "id": "R-med-02-06",
+   "paper": "P-med-02",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "52",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.2",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1055,
+     1059
+    ],
+    [
+     1129,
+     1133
+    ],
+    [
+     9295,
+     9299
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-02-07": {
+   "id": "R-med-02-07",
+   "paper": "P-med-02",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "36",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.7",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1081,
+     1085
+    ],
+    [
+     9328,
+     9332
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-02-08": {
+   "id": "R-med-02-08",
+   "paper": "P-med-02",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "52",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.8",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1141,
+     1145
+    ],
+    [
+     9361,
+     9365
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-03-01": {
+   "id": "R-med-03-01",
+   "paper": "P-med-03",
+   "subject": "kavolemin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "5",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.42",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     826,
+     831
+    ],
+    [
+     9316,
+     9321
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Kavolemin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-03-02": {
+   "id": "R-med-03-02",
+   "paper": "P-med-03",
+   "subject": "kavolemin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "5",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.58",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     962,
+     967
+    ],
+    [
+     9432,
+     9437
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Kavolemin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-03-03": {
+   "id": "R-med-03-03",
+   "paper": "P-med-03",
+   "subject": "kavolemin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.53",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     873,
+     878
+    ],
+    [
+     9350,
+     9355
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Kavolemin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-03-04": {
+   "id": "R-med-03-04",
+   "paper": "P-med-03",
+   "subject": "kavolemin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.64",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     990,
+     995
+    ],
+    [
+     9531,
+     9536
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Kavolemin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-03-05": {
+   "id": "R-med-03-05",
+   "paper": "P-med-03",
+   "subject": "kavolemin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "5",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.1",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1203,
+     1207
+    ],
+    [
+     10229,
+     10233
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Kavolemin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-03-06": {
+   "id": "R-med-03-06",
+   "paper": "P-med-03",
+   "subject": "kavolemin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "5",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "0.5",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1215,
+     1218
+    ],
+    [
+     1254,
+     1257
+    ],
+    [
+     10261,
+     10264
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Kavolemin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-03-07": {
+   "id": "R-med-03-07",
+   "paper": "P-med-03",
+   "subject": "kavolemin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "0.7",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1243,
+     1246
+    ],
+    [
+     10293,
+     10296
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Kavolemin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-03-08": {
+   "id": "R-med-03-08",
+   "paper": "P-med-03",
+   "subject": "kavolemin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "0.5",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1215,
+     1218
+    ],
+    [
+     1254,
+     1257
+    ],
+    [
+     10325,
+     10328
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Kavolemin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-03-09": {
+   "id": "R-med-03-09",
+   "paper": "P-med-03",
+   "subject": "kavolemin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "5",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.60",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     1055,
+     1060
+    ],
+    [
+     11162,
+     11167
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Kavolemin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-03-10": {
+   "id": "R-med-03-10",
+   "paper": "P-med-03",
+   "subject": "kavolemin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "5",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.67",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     1072,
+     1077
+    ],
+    [
+     11195,
+     11200
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Kavolemin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-03-11": {
+   "id": "R-med-03-11",
+   "paper": "P-med-03",
+   "subject": "kavolemin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.86",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     1106,
+     1111
+    ],
+    [
+     11229,
+     11234
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Kavolemin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-03-12": {
+   "id": "R-med-03-12",
+   "paper": "P-med-03",
+   "subject": "kavolemin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.89",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     1123,
+     1128
+    ],
+    [
+     11263,
+     11268
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Kavolemin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-04-01": {
+   "id": "R-med-04-01",
+   "paper": "P-med-04",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with newly diagnosed type 2 diabetes, no prior drug",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.99",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     935,
+     940
+    ],
+    [
+     7934,
+     7939
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-04-02": {
+   "id": "R-med-04-02",
+   "paper": "P-med-04",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with newly diagnosed type 2 diabetes, no prior drug",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.16",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     1000,
+     1005
+    ],
+    [
+     8052,
+     8057
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-04-03": {
+   "id": "R-med-04-03",
+   "paper": "P-med-04",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with newly diagnosed type 2 diabetes, no prior drug",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.36",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     1079,
+     1084
+    ],
+    [
+     8948,
+     8953
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-04-04": {
+   "id": "R-med-04-04",
+   "paper": "P-med-04",
+   "subject": "brenoxalin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with newly diagnosed type 2 diabetes, no prior drug",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.63",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     1111,
+     1116
+    ],
+    [
+     8982,
+     8987
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Brenoxalin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-05-01": {
+   "id": "R-med-05-01",
+   "paper": "P-med-05",
+   "subject": "veloranide",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "25",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.35",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     869,
+     874
+    ],
+    [
+     8534,
+     8539
+    ],
+    [
+     8867,
+     8872
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Veloranide",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-05-02": {
+   "id": "R-med-05-02",
+   "paper": "P-med-05",
+   "subject": "veloranide",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "25",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.42",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     919,
+     924
+    ],
+    [
+     9027,
+     9032
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Veloranide",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-05-03": {
+   "id": "R-med-05-03",
+   "paper": "P-med-05",
+   "subject": "veloranide",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "50",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.52",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     879,
+     884
+    ],
+    [
+     8604,
+     8609
+    ],
+    [
+     8901,
+     8906
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Veloranide",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-05-04": {
+   "id": "R-med-05-04",
+   "paper": "P-med-05",
+   "subject": "veloranide",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "50",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.54",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     929,
+     934
+    ],
+    [
+     9105,
+     9110
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Veloranide",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-05-05": {
+   "id": "R-med-05-05",
+   "paper": "P-med-05",
+   "subject": "veloranide",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "25",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.3",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1028,
+     1032
+    ],
+    [
+     9826,
+     9830
+    ],
+    [
+     9971,
+     9975
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Veloranide",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-05-06": {
+   "id": "R-med-05-06",
+   "paper": "P-med-05",
+   "subject": "veloranide",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "25",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.4",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1061,
+     1065
+    ],
+    [
+     9859,
+     9863
+    ],
+    [
+     10034,
+     10038
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Veloranide",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-05-07": {
+   "id": "R-med-05-07",
+   "paper": "P-med-05",
+   "subject": "veloranide",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "50",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.8",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1037,
+     1041
+    ],
+    [
+     9892,
+     9896
+    ],
+    [
+     9993,
+     9997
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Veloranide",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-05-08": {
+   "id": "R-med-05-08",
+   "paper": "P-med-05",
+   "subject": "veloranide",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "50",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.7",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1070,
+     1074
+    ],
+    [
+     9925,
+     9929
+    ],
+    [
+     10056,
+     10060
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Veloranide",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-06-01": {
+   "id": "R-med-06-01",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "5",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.40",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     800,
+     805
+    ],
+    [
+     8501,
+     8506
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-06-02": {
+   "id": "R-med-06-02",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "5",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.47",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     853,
+     858
+    ],
+    [
+     8960,
+     8965
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-06-03": {
+   "id": "R-med-06-03",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.50",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     8529,
+     8534
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-06-04": {
+   "id": "R-med-06-04",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.58",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     8999,
+     9004
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-06-05": {
+   "id": "R-med-06-05",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.73",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     8557,
+     8562
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-06-06": {
+   "id": "R-med-06-06",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.84",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     9039,
+     9044
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-06-07": {
+   "id": "R-med-06-07",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.77",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     809,
+     814
+    ],
+    [
+     8585,
+     8590
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-06-08": {
+   "id": "R-med-06-08",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.90",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     862,
+     867
+    ],
+    [
+     9082,
+     9087
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-06-09": {
+   "id": "R-med-06-09",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "5",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.2",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     968,
+     972
+    ],
+    [
+     9689,
+     9693
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-06-10": {
+   "id": "R-med-06-10",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "5",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.5",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     9715,
+     9719
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-06-11": {
+   "id": "R-med-06-11",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.9",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     9742,
+     9746
+    ],
+    [
+     10222,
+     10226
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-06-12": {
+   "id": "R-med-06-12",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.8",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     9769,
+     9773
+    ],
+    [
+     10386,
+     10390
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-06-13": {
+   "id": "R-med-06-13",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.5",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1004,
+     1008
+    ],
+    [
+     9796,
+     9800
+    ],
+    [
+     10284,
+     10288
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-06-14": {
+   "id": "R-med-06-14",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.4",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     9823,
+     9827
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-06-15": {
+   "id": "R-med-06-15",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.1",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     976,
+     980
+    ],
+    [
+     9850,
+     9854
+    ],
+    [
+     10314,
+     10318
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-06-16": {
+   "id": "R-med-06-16",
+   "paper": "P-med-06",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "40",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.5",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1012,
+     1016
+    ],
+    [
+     9877,
+     9881
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-08-01": {
+   "id": "R-med-08-01",
+   "paper": "P-med-08",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.34",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     824,
+     829
+    ],
+    [
+     9293,
+     9298
+    ],
+    [
+     9676,
+     9681
+    ],
+    [
+     14373,
+     14378
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-08-02": {
+   "id": "R-med-08-02",
+   "paper": "P-med-08",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "52",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.29",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     917,
+     922
+    ],
+    [
+     9773,
+     9778
+    ],
+    [
+     14428,
+     14433
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-08-03": {
+   "id": "R-med-08-03",
+   "paper": "P-med-08",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.42",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     861,
+     866
+    ],
+    [
+     9362,
+     9367
+    ],
+    [
+     9704,
+     9709
+    ],
+    [
+     14383,
+     14388
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-08-04": {
+   "id": "R-med-08-04",
+   "paper": "P-med-08",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "52",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.44",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     954,
+     959
+    ],
+    [
+     9810,
+     9815
+    ],
+    [
+     14438,
+     14443
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-08-05": {
+   "id": "R-med-08-05",
+   "paper": "P-med-08",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.5",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1047,
+     1051
+    ],
+    [
+     10560,
+     10564
+    ],
+    [
+     10794,
+     10798
+    ],
+    [
+     13137,
+     13141
+    ],
+    [
+     14504,
+     14508
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-08-06": {
+   "id": "R-med-08-06",
+   "paper": "P-med-08",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "52",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.6",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     10587,
+     10591
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-08-07": {
+   "id": "R-med-08-07",
+   "paper": "P-med-08",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.6",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     10614,
+     10618
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-08-08": {
+   "id": "R-med-08-08",
+   "paper": "P-med-08",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "52",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.8",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1058,
+     1062
+    ],
+    [
+     10641,
+     10645
+    ],
+    [
+     10805,
+     10809
+    ],
+    [
+     13148,
+     13152
+    ],
+    [
+     14515,
+     14519
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-10-01": {
+   "id": "R-med-10-01",
+   "paper": "P-med-10",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "East Asian adults with type 2 diabetes on metformin",
+   "dose": "50",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.69",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     810,
+     815
+    ],
+    [
+     8392,
+     8397
+    ],
+    [
+     8506,
+     8511
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "QLM-331",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-10-02": {
+   "id": "R-med-10-02",
+   "paper": "P-med-10",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "East Asian adults with type 2 diabetes on metformin",
+   "dose": "50",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.79",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     1031,
+     1036
+    ],
+    [
+     8680,
+     8685
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "QLM-331",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-10-03": {
+   "id": "R-med-10-03",
+   "paper": "P-med-10",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "East Asian adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.85",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     846,
+     851
+    ],
+    [
+     8427,
+     8432
+    ],
+    [
+     8583,
+     8588
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "QLM-331",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-10-04": {
+   "id": "R-med-10-04",
+   "paper": "P-med-10",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "East Asian adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.98",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     1067,
+     1072
+    ],
+    [
+     8742,
+     8747
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "QLM-331",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-10-05": {
+   "id": "R-med-10-05",
+   "paper": "P-med-10",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "East Asian adults with type 2 diabetes on metformin",
+   "dose": "50",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "0.4",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     890,
+     893
+    ],
+    [
+     9381,
+     9384
+    ],
+    [
+     11533,
+     11536
+    ],
+    [
+     11603,
+     11606
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "QLM-331",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-10-06": {
+   "id": "R-med-10-06",
+   "paper": "P-med-10",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "East Asian adults with type 2 diabetes on metformin",
+   "dose": "50",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "0.4",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1146,
+     1149
+    ],
+    [
+     9413,
+     9416
+    ],
+    [
+     11603,
+     11606
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "QLM-331",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-10-07": {
+   "id": "R-med-10-07",
+   "paper": "P-med-10",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "East Asian adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "0.8",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     901,
+     904
+    ],
+    [
+     9446,
+     9449
+    ],
+    [
+     11552,
+     11555
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "QLM-331",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-10-08": {
+   "id": "R-med-10-08",
+   "paper": "P-med-10",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "East Asian adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "0.5",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1165,
+     1168
+    ],
+    [
+     9479,
+     9482
+    ],
+    [
+     11623,
+     11626
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "QLM-331",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-10-09": {
+   "id": "R-med-10-09",
+   "paper": "P-med-10",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "East Asian adults with type 2 diabetes on metformin",
+   "dose": "50",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.84",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     929,
+     934
+    ],
+    [
+     10242,
+     10247
+    ],
+    [
+     10641,
+     10646
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "QLM-331",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-10-10": {
+   "id": "R-med-10-10",
+   "paper": "P-med-10",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "East Asian adults with type 2 diabetes on metformin",
+   "dose": "50",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.83",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     1242,
+     1247
+    ],
+    [
+     10276,
+     10281
+    ],
+    [
+     10658,
+     10663
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "QLM-331",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-10-11": {
+   "id": "R-med-10-11",
+   "paper": "P-med-10",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "East Asian adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.05",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     946,
+     951
+    ],
+    [
+     10311,
+     10316
+    ],
+    [
+     10700,
+     10705
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "QLM-331",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-10-12": {
+   "id": "R-med-10-12",
+   "paper": "P-med-10",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "East Asian adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.03",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     1267,
+     1272
+    ],
+    [
+     10346,
+     10351
+    ],
+    [
+     10717,
+     10722
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "QLM-331",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-11-01": {
+   "id": "R-med-11-01",
+   "paper": "P-med-11",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "26",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.54",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     979,
+     984
+    ],
+    [
+     1061,
+     1066
+    ],
+    [
+     9467,
+     9472
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin (QND-631)",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-11-02": {
+   "id": "R-med-11-02",
+   "paper": "P-med-11",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "26",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.86",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     1018,
+     1023
+    ],
+    [
+     9568,
+     9573
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin (QLM-331)",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-11-03": {
+   "id": "R-med-11-03",
+   "paper": "P-med-11",
+   "subject": "mirabexan",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "15",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "26",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.54",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     979,
+     984
+    ],
+    [
+     1061,
+     1066
+    ],
+    [
+     9671,
+     9676
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Mirabexan (MRB-613)",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-11-04": {
+   "id": "R-med-11-04",
+   "paper": "P-med-11",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "26",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.6",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     10767,
+     10771
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin (QND-631)",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-11-05": {
+   "id": "R-med-11-05",
+   "paper": "P-med-11",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "26",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "0.8",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     10824,
+     10827
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin (QLM-331)",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-11-06": {
+   "id": "R-med-11-06",
+   "paper": "P-med-11",
+   "subject": "mirabexan",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "15",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "26",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.1",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     10878,
+     10882
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Mirabexan (MRB-613)",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-11-07": {
+   "id": "R-med-11-07",
+   "paper": "P-med-11",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "26",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.84",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     11224,
+     11229
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin (QND-631)",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-11-08": {
+   "id": "R-med-11-08",
+   "paper": "P-med-11",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "26",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.91",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     11282,
+     11287
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin (QLM-331)",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-11-09": {
+   "id": "R-med-11-09",
+   "paper": "P-med-11",
+   "subject": "mirabexan",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "15",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "26",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.53",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     11338,
+     11343
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Mirabexan (MRB-613)",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-12-01": {
+   "id": "R-med-12-01",
+   "paper": "P-med-12",
+   "subject": "quelmastin",
+   "comparator": "sitagliptin",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.32",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     929,
+     934
+    ],
+    [
+     968,
+     973
+    ],
+    [
+     8539,
+     8544
+    ],
+    [
+     8793,
+     8798
+    ],
+    [
+     9769,
+     9774
+    ],
+    [
+     12150,
+     12155
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-12-02": {
+   "id": "R-med-12-02",
+   "paper": "P-med-12",
+   "subject": "quelmastin",
+   "comparator": "sitagliptin",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "52",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.32",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     8950,
+     8955
+    ],
+    [
+     9769,
+     9774
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-12-03": {
+   "id": "R-med-12-03",
+   "paper": "P-med-12",
+   "subject": "quelmastin",
+   "comparator": "sitagliptin",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "0.7",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1053,
+     1056
+    ],
+    [
+     1075,
+     1078
+    ],
+    [
+     8602,
+     8605
+    ],
+    [
+     9258,
+     9261
+    ],
+    [
+     9280,
+     9283
+    ],
+    [
+     9895,
+     9898
+    ],
+    [
+     12198,
+     12201
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-12-04": {
+   "id": "R-med-12-04",
+   "paper": "P-med-12",
+   "subject": "quelmastin",
+   "comparator": "sitagliptin",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "52",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "0.7",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     8663,
+     8666
+    ],
+    [
+     9895,
+     9898
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-13-01": {
+   "id": "R-med-13-01",
+   "paper": "P-med-13",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "25",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.46",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     754,
+     759
+    ],
+    [
+     9020,
+     9025
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-13-02": {
+   "id": "R-med-13-02",
+   "paper": "P-med-13",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "50",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.66",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     788,
+     793
+    ],
+    [
+     9068,
+     9073
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-13-03": {
+   "id": "R-med-13-03",
+   "paper": "P-med-13",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.77",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     822,
+     827
+    ],
+    [
+     9120,
+     9125
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-13-04": {
+   "id": "R-med-13-04",
+   "paper": "P-med-13",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "200",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.97",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     860,
+     865
+    ],
+    [
+     9201,
+     9206
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-13-05": {
+   "id": "R-med-13-05",
+   "paper": "P-med-13",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "25",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.51",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     963,
+     968
+    ],
+    [
+     8194,
+     8199
+    ],
+    [
+     8749,
+     8754
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-13-06": {
+   "id": "R-med-13-06",
+   "paper": "P-med-13",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "50",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.79",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     977,
+     982
+    ],
+    [
+     8308,
+     8313
+    ],
+    [
+     8777,
+     8782
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-13-07": {
+   "id": "R-med-13-07",
+   "paper": "P-med-13",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.90",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     991,
+     996
+    ],
+    [
+     8340,
+     8345
+    ],
+    [
+     8806,
+     8811
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-13-08": {
+   "id": "R-med-13-08",
+   "paper": "P-med-13",
+   "subject": "quelmastin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes on metformin",
+   "dose": "200",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-1.07",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     1008,
+     1013
+    ],
+    [
+     8225,
+     8230
+    ],
+    [
+     8835,
+     8840
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quelmastin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-14-01": {
+   "id": "R-med-14-01",
+   "paper": "P-med-14",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes and moderate chronic kidney disease on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.36",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     874,
+     879
+    ],
+    [
+     9484,
+     9489
+    ],
+    [
+     9854,
+     9859
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-14-02": {
+   "id": "R-med-14-02",
+   "paper": "P-med-14",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes and moderate chronic kidney disease on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.37",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     9939,
+     9944
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-14-03": {
+   "id": "R-med-14-03",
+   "paper": "P-med-14",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes and moderate chronic kidney disease on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.45",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     884,
+     889
+    ],
+    [
+     9533,
+     9538
+    ],
+    [
+     9879,
+     9884
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-14-04": {
+   "id": "R-med-14-04",
+   "paper": "P-med-14",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults with type 2 diabetes and moderate chronic kidney disease on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.55",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     9983,
+     9988
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-14-05": {
+   "id": "R-med-14-05",
+   "paper": "P-med-14",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes and moderate chronic kidney disease on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.2",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     919,
+     923
+    ],
+    [
+     10742,
+     10746
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-14-06": {
+   "id": "R-med-14-06",
+   "paper": "P-med-14",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes and moderate chronic kidney disease on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.4",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     10766,
+     10770
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-14-07": {
+   "id": "R-med-14-07",
+   "paper": "P-med-14",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes and moderate chronic kidney disease on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.6",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     928,
+     932
+    ],
+    [
+     10790,
+     10794
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-14-08": {
+   "id": "R-med-14-08",
+   "paper": "P-med-14",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults with type 2 diabetes and moderate chronic kidney disease on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.8",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     10814,
+     10818
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-14-09": {
+   "id": "R-med-14-09",
+   "paper": "P-med-14",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes and moderate chronic kidney disease on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.54",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     957,
+     962
+    ],
+    [
+     11441,
+     11446
+    ],
+    [
+     11618,
+     11623
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-14-10": {
+   "id": "R-med-14-10",
+   "paper": "P-med-14",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes and moderate chronic kidney disease on metformin",
+   "dose": "10",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.43",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     11466,
+     11471
+    ],
+    [
+     11645,
+     11650
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-14-11": {
+   "id": "R-med-14-11",
+   "paper": "P-med-14",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes and moderate chronic kidney disease on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "12",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.65",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     967,
+     972
+    ],
+    [
+     11491,
+     11496
+    ],
+    [
+     11802,
+     11807
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-14-12": {
+   "id": "R-med-14-12",
+   "paper": "P-med-14",
+   "subject": "quendarin",
+   "comparator": "placebo",
+   "measure": "change in fasting plasma glucose from baseline",
+   "measure_alt": [
+    "FPG change",
+    "change in fasting glucose"
+   ],
+   "context": "adults with type 2 diabetes and moderate chronic kidney disease on metformin",
+   "dose": "20",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.71",
+   "unit": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+   "l0_spans": [
+    [
+     11516,
+     11521
+    ],
+    [
+     11829,
+     11834
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Quendarin",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-20-01": {
+   "id": "R-med-20-01",
+   "paper": "P-med-20",
+   "subject": "ordenvik",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults aged 65 years or older with type 2 diabetes on metformin",
+   "dose": "25",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.51",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     836,
+     841
+    ],
+    [
+     9312,
+     9317
+    ],
+    [
+     13211,
+     13216
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "ORD-399",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-20-02": {
+   "id": "R-med-20-02",
+   "paper": "P-med-20",
+   "subject": "veloranide",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults aged 65 years or older with type 2 diabetes on metformin",
+   "dose": "25",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.33",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     885,
+     890
+    ],
+    [
+     9365,
+     9370
+    ],
+    [
+     11311,
+     11316
+    ],
+    [
+     13218,
+     13223
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Veloranide",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-20-03": {
+   "id": "R-med-20-03",
+   "paper": "P-med-20",
+   "subject": "veloranide",
+   "comparator": "placebo",
+   "measure": "change in HbA1c from baseline",
+   "measure_alt": [
+    "HbA1c reduction",
+    "change in glycated haemoglobin",
+    "ΔHbA1c"
+   ],
+   "context": "adults aged 65 years or older with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.58",
+   "unit": "https://w3id.org/evqa/seed#PercentagePoint",
+   "l0_spans": [
+    [
+     940,
+     945
+    ],
+    [
+     9423,
+     9428
+    ],
+    [
+     11279,
+     11284
+    ],
+    [
+     13228,
+     13233
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Veloranide",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "text"
+  },
+  "R-med-20-04": {
+   "id": "R-med-20-04",
+   "paper": "P-med-20",
+   "subject": "ordenvik",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults aged 65 years or older with type 2 diabetes on metformin",
+   "dose": "25",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.5",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1071,
+     1075
+    ],
+    [
+     1104,
+     1108
+    ],
+    [
+     10264,
+     10268
+    ],
+    [
+     10304,
+     10308
+    ],
+    [
+     10462,
+     10466
+    ],
+    [
+     11365,
+     11369
+    ],
+    [
+     13267,
+     13271
+    ],
+    [
+     13273,
+     13277
+    ]
+   ],
+   "l0_ambiguous": true,
+   "subject_as": "ORD-399",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-20-05": {
+   "id": "R-med-20-05",
+   "paper": "P-med-20",
+   "subject": "veloranide",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults aged 65 years or older with type 2 diabetes on metformin",
+   "dose": "25",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.5",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1071,
+     1075
+    ],
+    [
+     1104,
+     1108
+    ],
+    [
+     10264,
+     10268
+    ],
+    [
+     10304,
+     10308
+    ],
+    [
+     10462,
+     10466
+    ],
+    [
+     11365,
+     11369
+    ],
+    [
+     13267,
+     13271
+    ],
+    [
+     13273,
+     13277
+    ]
+   ],
+   "l0_ambiguous": true,
+   "subject_as": "Veloranide",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  },
+  "R-med-20-06": {
+   "id": "R-med-20-06",
+   "paper": "P-med-20",
+   "subject": "veloranide",
+   "comparator": "placebo",
+   "measure": "change in body weight from baseline",
+   "measure_alt": [
+    "body-weight change",
+    "weight change"
+   ],
+   "context": "adults aged 65 years or older with type 2 diabetes on metformin",
+   "dose": "100",
+   "dose_unit": "http://qudt.org/vocab/unit/MilliGM",
+   "week": "24",
+   "time_unit": "http://qudt.org/vocab/unit/WK",
+   "value": "-0.9",
+   "unit": "http://qudt.org/vocab/unit/KiloGM",
+   "l0_spans": [
+    [
+     1143,
+     1147
+    ],
+    [
+     10345,
+     10349
+    ],
+    [
+     10532,
+     10536
+    ],
+    [
+     11349,
+     11353
+    ],
+    [
+     13282,
+     13286
+    ]
+   ],
+   "l0_ambiguous": false,
+   "subject_as": "Veloranide",
+   "factor": "daily dose",
+   "statistic": "mean difference vs comparator",
+   "placement": "table"
+  }
+ },
+ "questions": [
+  {
+   "qid": "Q-med-01",
+   "type": "lookup",
+   "question": "How much does brenoxalin 20 mg lower HbA1c?",
+   "split": "test",
+   "slots": {
+    "subject": [
+     "drug_a"
+    ],
+    "comparator": "placebo",
+    "measure": "hba1c_change",
+    "statistic": "MeanDifference",
+    "dose": 20
+   },
+   "open_columns": [
+    "time_point",
+    "patient_group"
+   ],
+   "row_ids": [
+    "R-med-01-03",
+    "R-med-01-04",
+    "R-med-02-01",
+    "R-med-02-02",
+    "R-med-04-01"
+   ],
+   "answer": {
+    "columns": [
+     {
+      "key": "time_point",
+      "label": "time point"
+     },
+     {
+      "key": "patient_group",
+      "label": "patient group"
+     }
+    ],
+    "table": [
+     {
+      "row": "R-med-01-03",
+      "paper": "P-med-01",
+      "cells": {
+       "time_point": "12 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.72",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-04-01",
+      "paper": "P-med-04",
+      "cells": {
+       "time_point": "24 wk",
+       "patient_group": "adults with newly diagnosed type 2 diabetes, no prior drug"
+      },
+      "value": "-0.99",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-01-04",
+      "paper": "P-med-01",
+      "cells": {
+       "time_point": "24 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.78",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-02-01",
+      "paper": "P-med-02",
+      "cells": {
+       "time_point": "36 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.78",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-02-02",
+      "paper": "P-med-02",
+      "cells": {
+       "time_point": "52 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.82",
+      "unit": "pp"
+     }
+    ],
+    "text": "5 value(s): 12 wk, adults with type 2 diabetes on metformin, -0.72 pp; 24 wk, adults with newly diagnosed type 2 diabetes, no prior drug, -0.99 pp; 24 wk, adults with type 2 diabetes on metformin, -0.78 pp; 36 wk, adults with type 2 diabetes on metformin, -0.78 pp; 52 wk, adults with type 2 diabetes on metformin, -0.82 pp"
+   },
+   "spec": {},
+   "labels": {
+    "measure": {
+     "measure": "change in HbA1c from baseline",
+     "measure_alt": [
+      "HbA1c reduction",
+      "ΔHbA1c",
+      "change in glycated haemoglobin"
+     ]
+    }
+   },
+   "domain": "medical",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:brenoxalin }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     ex:comparator d:placebo ;\n     sosa:observedProperty d:hba1c-change ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:statistic ex:MeanDifference ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"test\" .\n  ?context skos:prefLabel ?contextLabel .\n  FILTER(?dose = 20)\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 5,
+   "notes": "Open week: the hub reports 12 and 24 weeks, the series paper 36 and 52. Open patient group: the near-miss paper has 20 mg in newly diagnosed patients; it must stay a separate row."
+  },
+  {
+   "qid": "Q-med-02",
+   "type": "lookup",
+   "question": "What does kavolemin do to body weight?",
+   "split": "test",
+   "slots": {
+    "subject": [
+     "drug_b"
+    ],
+    "comparator": "placebo",
+    "measure": "weight_change",
+    "statistic": "MeanDifference"
+   },
+   "open_columns": [
+    "dose",
+    "time_point",
+    "patient_group"
+   ],
+   "row_ids": [
+    "R-med-03-05",
+    "R-med-03-06",
+    "R-med-03-07",
+    "R-med-03-08"
+   ],
+   "answer": {
+    "columns": [
+     {
+      "key": "dose",
+      "label": "dose"
+     },
+     {
+      "key": "time_point",
+      "label": "time point"
+     },
+     {
+      "key": "patient_group",
+      "label": "patient group"
+     }
+    ],
+    "table": [
+     {
+      "row": "R-med-03-05",
+      "paper": "P-med-03",
+      "cells": {
+       "dose": "5 mg",
+       "time_point": "12 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.1",
+      "unit": "kg"
+     },
+     {
+      "row": "R-med-03-06",
+      "paper": "P-med-03",
+      "cells": {
+       "dose": "5 mg",
+       "time_point": "24 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "0.5",
+      "unit": "kg"
+     },
+     {
+      "row": "R-med-03-07",
+      "paper": "P-med-03",
+      "cells": {
+       "dose": "10 mg",
+       "time_point": "12 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "0.7",
+      "unit": "kg"
+     },
+     {
+      "row": "R-med-03-08",
+      "paper": "P-med-03",
+      "cells": {
+       "dose": "10 mg",
+       "time_point": "24 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "0.5",
+      "unit": "kg"
+     }
+    ],
+    "text": "4 value(s): 5 mg, 12 wk, adults with type 2 diabetes on metformin, -0.1 kg; 5 mg, 24 wk, adults with type 2 diabetes on metformin, 0.5 kg; 10 mg, 12 wk, adults with type 2 diabetes on metformin, 0.7 kg; 10 mg, 24 wk, adults with type 2 diabetes on metformin, 0.5 kg"
+   },
+   "spec": {},
+   "labels": {
+    "measure": {
+     "measure": "change in body weight from baseline",
+     "measure_alt": [
+      "weight change",
+      "body-weight change"
+     ]
+    }
+   },
+   "domain": "medical",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:kavolemin }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     ex:comparator d:placebo ;\n     sosa:observedProperty d:weight-change ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:statistic ex:MeanDifference ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"test\" .\n  ?context skos:prefLabel ?contextLabel .\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 4,
+   "notes": "Open dose and week; the drug raises weight at most points, so the sign matters."
+  },
+  {
+   "qid": "Q-med-03",
+   "type": "best",
+   "question": "Which brenoxalin dose lowers HbA1c the most at 24 weeks in patients who already take metformin?",
+   "split": "test",
+   "slots": {
+    "subject": [
+     "drug_a"
+    ],
+    "comparator": "placebo",
+    "measure": "hba1c_change",
+    "context": "t2d_metformin",
+    "statistic": "MeanDifference",
+    "week": 24
+   },
+   "open_columns": [],
+   "row_ids": [
+    "R-med-01-02",
+    "R-med-01-04",
+    "R-med-01-06"
+   ],
+   "answer": {
+    "columns": [
+     {
+      "key": "candidate",
+      "label": "dose"
+     }
+    ],
+    "table": [
+     {
+      "row": "R-med-01-02",
+      "paper": "P-med-01",
+      "cells": {
+       "candidate": "10 mg"
+      },
+      "value": "-0.57",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-01-04",
+      "paper": "P-med-01",
+      "cells": {
+       "candidate": "20 mg"
+      },
+      "value": "-0.78",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-01-06",
+      "paper": "P-med-01",
+      "cells": {
+       "candidate": "40 mg"
+      },
+      "value": "-0.91",
+      "unit": "pp"
+     }
+    ],
+    "split_by": [],
+    "own": [],
+    "groups": [
+     {
+      "cells": {},
+      "ranking": [
+       {
+        "candidate": "40 mg",
+        "row": "R-med-01-06",
+        "value": "-0.91",
+        "unit": "pp",
+        "cells": {}
+       },
+       {
+        "candidate": "20 mg",
+        "row": "R-med-01-04",
+        "value": "-0.78",
+        "unit": "pp",
+        "cells": {}
+       },
+       {
+        "candidate": "10 mg",
+        "row": "R-med-01-02",
+        "value": "-0.57",
+        "unit": "pp",
+        "cells": {}
+       }
+      ],
+      "missing": [],
+      "status": "winner",
+      "winner": "40 mg",
+      "margin": "0.13"
+     }
+    ],
+    "rounding_step": "0.01",
+    "higher_is_better": false,
+    "text": "all: 40 mg (ahead by 0.13)"
+   },
+   "spec": {},
+   "labels": {
+    "context": "adults with type 2 diabetes on metformin",
+    "measure": {
+     "measure": "change in HbA1c from baseline",
+     "measure_alt": [
+      "HbA1c reduction",
+      "ΔHbA1c",
+      "change in glycated haemoglobin"
+     ]
+    }
+   },
+   "domain": "medical",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:brenoxalin }\n  VALUES ?context { d:t2d-metformin }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     ex:comparator d:placebo ;\n     sosa:observedProperty d:hba1c-change ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:statistic ex:MeanDifference ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"test\" .\n  ?context skos:prefLabel ?contextLabel .\n  FILTER(?week = 24)\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 3,
+   "notes": "Nearly fully stated; only how the change is measured is open."
+  },
+  {
+   "qid": "Q-med-04",
+   "type": "best",
+   "question": "Which drug lowers HbA1c more at 24 weeks, brenoxalin or kavolemin?",
+   "split": "test",
+   "slots": {
+    "subject": [
+     "drug_a",
+     "drug_b"
+    ],
+    "comparator": "placebo",
+    "measure": "hba1c_change",
+    "statistic": "MeanDifference",
+    "week": 24
+   },
+   "open_columns": [
+    "dose",
+    "patient_group"
+   ],
+   "row_ids": [
+    "R-med-01-02",
+    "R-med-01-04",
+    "R-med-01-06",
+    "R-med-04-01",
+    "R-med-04-02",
+    "R-med-03-02",
+    "R-med-03-04"
+   ],
+   "answer": {
+    "columns": [
+     {
+      "key": "candidate",
+      "label": "drug"
+     },
+     {
+      "key": "dose",
+      "label": "dose"
+     },
+     {
+      "key": "patient_group",
+      "label": "patient group"
+     }
+    ],
+    "table": [
+     {
+      "row": "R-med-01-02",
+      "paper": "P-med-01",
+      "cells": {
+       "candidate": "brenoxalin",
+       "dose": "10 mg",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.57",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-04-01",
+      "paper": "P-med-04",
+      "cells": {
+       "candidate": "brenoxalin",
+       "dose": "20 mg",
+       "patient_group": "adults with newly diagnosed type 2 diabetes, no prior drug"
+      },
+      "value": "-0.99",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-01-04",
+      "paper": "P-med-01",
+      "cells": {
+       "candidate": "brenoxalin",
+       "dose": "20 mg",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.78",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-04-02",
+      "paper": "P-med-04",
+      "cells": {
+       "candidate": "brenoxalin",
+       "dose": "40 mg",
+       "patient_group": "adults with newly diagnosed type 2 diabetes, no prior drug"
+      },
+      "value": "-1.16",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-01-06",
+      "paper": "P-med-01",
+      "cells": {
+       "candidate": "brenoxalin",
+       "dose": "40 mg",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.91",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-03-02",
+      "paper": "P-med-03",
+      "cells": {
+       "candidate": "kavolemin",
+       "dose": "5 mg",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.58",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-03-04",
+      "paper": "P-med-03",
+      "cells": {
+       "candidate": "kavolemin",
+       "dose": "10 mg",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.64",
+      "unit": "pp"
+     }
+    ],
+    "split_by": [
+     {
+      "key": "patient_group",
+      "label": "patient group"
+     }
+    ],
+    "own": [
+     {
+      "key": "dose",
+      "label": "dose"
+     }
+    ],
+    "groups": [
+     {
+      "cells": {
+       "patient_group": "adults with newly diagnosed type 2 diabetes, no prior drug"
+      },
+      "ranking": [
+       {
+        "candidate": "brenoxalin",
+        "row": "R-med-04-02",
+        "value": "-1.16",
+        "unit": "pp",
+        "cells": {
+         "dose": "40 mg"
+        }
+       }
+      ],
+      "missing": [
+       "kavolemin"
+      ],
+      "status": "not reported",
+      "winner": null,
+      "margin": null
+     },
+     {
+      "cells": {
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "ranking": [
+       {
+        "candidate": "brenoxalin",
+        "row": "R-med-01-06",
+        "value": "-0.91",
+        "unit": "pp",
+        "cells": {
+         "dose": "40 mg"
+        }
+       },
+       {
+        "candidate": "kavolemin",
+        "row": "R-med-03-04",
+        "value": "-0.64",
+        "unit": "pp",
+        "cells": {
+         "dose": "10 mg"
+        }
+       }
+      ],
+      "missing": [],
+      "status": "winner",
+      "winner": "brenoxalin",
+      "margin": "0.27"
+     }
+    ],
+    "rounding_step": "0.01",
+    "higher_is_better": false,
+    "text": "adults with newly diagnosed type 2 diabetes, no prior drug: not reported for kavolemin; adults with type 2 diabetes on metformin: brenoxalin (ahead by 0.27)"
+   },
+   "spec": {},
+   "labels": {
+    "measure": {
+     "measure": "change in HbA1c from baseline",
+     "measure_alt": [
+      "HbA1c reduction",
+      "ΔHbA1c",
+      "change in glycated haemoglobin"
+     ]
+    }
+   },
+   "domain": "medical",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:brenoxalin d:kavolemin }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     ex:comparator d:placebo ;\n     sosa:observedProperty d:hba1c-change ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:statistic ex:MeanDifference ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"test\" .\n  ?context skos:prefLabel ?contextLabel .\n  FILTER(?week = 24)\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 7,
+   "notes": "Open dose: each drug counts with its best dose. Open patient group: only one drug was tested in newly diagnosed patients, so that group has no winner."
+  },
+  {
+   "qid": "Q-med-05",
+   "type": "conflict",
+   "question": "How does quendarin 10 mg affect HbA1c at 24 weeks?",
+   "split": "test",
+   "slots": {
+    "subject": [
+     "drug_d"
+    ],
+    "comparator": "placebo",
+    "measure": "hba1c_change",
+    "statistic": "MeanDifference",
+    "dose": 10,
+    "week": 24
+   },
+   "open_columns": [
+    "patient_group"
+   ],
+   "row_ids": [
+    "R-med-14-02",
+    "R-med-06-04",
+    "R-med-08-01"
+   ],
+   "answer": {
+    "columns": [
+     {
+      "key": "patient_group",
+      "label": "patient group"
+     }
+    ],
+    "table": [
+     {
+      "row": "R-med-14-02",
+      "paper": "P-med-14",
+      "cells": {
+       "patient_group": "adults with type 2 diabetes and moderate chronic kidney disease on metformin"
+      },
+      "value": "-0.37",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-06-04",
+      "paper": "P-med-06",
+      "cells": {
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.58",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-08-01",
+      "paper": "P-med-08",
+      "cells": {
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.34",
+      "unit": "pp"
+     }
+    ],
+    "conflict": true,
+    "groups": [
+     {
+      "cells": {
+       "patient_group": "adults with type 2 diabetes and moderate chronic kidney disease on metformin"
+      },
+      "status": "single",
+      "spread": "0.00",
+      "rows": [
+       {
+        "row": "R-med-14-02",
+        "paper": "P-med-14",
+        "value": "-0.37",
+        "unit": "pp"
+       }
+      ]
+     },
+     {
+      "cells": {
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "status": "conflict",
+      "spread": "0.24",
+      "rows": [
+       {
+        "row": "R-med-06-04",
+        "paper": "P-med-06",
+        "value": "-0.58",
+        "unit": "pp"
+       },
+       {
+        "row": "R-med-08-01",
+        "paper": "P-med-08",
+        "value": "-0.34",
+        "unit": "pp"
+       }
+      ]
+     }
+    ],
+    "rounding_step": "0.01",
+    "text": "adults with type 2 diabetes and moderate chronic kidney disease on metformin: single (P-med-14 -0.37 pp); adults with type 2 diabetes on metformin: conflict (P-med-06 -0.58 pp vs P-med-08 -0.34 pp)"
+   },
+   "spec": {
+    "type": "conflict",
+    "split": "test",
+    "template": "What is the effect of quendarin 10 mg on HbA1c at 24 weeks?",
+    "fixed": {
+     "subject": [
+      "drug_d"
+     ],
+     "measure": "hba1c_change",
+     "dose": 10,
+     "week": 24
+    },
+    "open": [
+     "patient_group",
+     "measure_variant"
+    ],
+    "candidate": null,
+    "extra": {
+     "kind": "dose_week"
+    }
+   },
+   "labels": {
+    "measure": {
+     "measure": "change in HbA1c from baseline",
+     "measure_alt": [
+      "HbA1c reduction",
+      "ΔHbA1c",
+      "change in glycated haemoglobin"
+     ]
+    }
+   },
+   "domain": "medical",
+   "answerable": true,
+   "status": "answered",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:quendarin }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     ex:comparator d:placebo ;\n     sosa:observedProperty d:hba1c-change ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:statistic ex:MeanDifference ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"test\" .\n  ?context skos:prefLabel ?contextLabel .\n  FILTER(?dose = 10)\n  FILTER(?week = 24)\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 3,
+   "notes": "",
+   "wording": {
+    "template": "What is the effect of quendarin 10 mg on HbA1c at 24 weeks?",
+    "source": "llm",
+    "text": "How does quendarin 10 mg affect HbA1c at 24 weeks?",
+    "attempts": [
+     {
+      "attempt": 1,
+      "text": "How does quendarin 10 mg affect HbA1c at 24 weeks?",
+      "problems": [],
+      "verifier": {
+       "same": true,
+       "difference": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-med-06",
+   "type": "list",
+   "question": "Which trials have looked at brenoxalin?",
+   "split": "test",
+   "slots": {
+    "subject": [
+     "drug_a"
+    ]
+   },
+   "open_columns": [],
+   "row_ids": [
+    "R-med-01-01",
+    "R-med-01-02",
+    "R-med-01-03",
+    "R-med-01-04",
+    "R-med-01-05",
+    "R-med-01-06",
+    "R-med-01-07",
+    "R-med-01-08",
+    "R-med-01-09",
+    "R-med-01-10",
+    "R-med-01-11",
+    "R-med-01-12",
+    "R-med-01-13",
+    "R-med-01-14",
+    "R-med-01-15",
+    "R-med-01-16",
+    "R-med-01-17",
+    "R-med-01-18",
+    "R-med-02-01",
+    "R-med-02-02",
+    "R-med-02-03",
+    "R-med-02-04",
+    "R-med-02-05",
+    "R-med-02-06",
+    "R-med-02-07",
+    "R-med-02-08",
+    "R-med-04-01",
+    "R-med-04-02",
+    "R-med-04-03",
+    "R-med-04-04"
+   ],
+   "answer": {
+    "columns": [
+     {
+      "key": "paper",
+      "label": "study"
+     }
+    ],
+    "table": [
+     {
+      "row": "R-med-01-01",
+      "paper": "P-med-01",
+      "cells": {
+       "paper": "Brenoxalin added to metformin in type 2 diabetes: a 24-week dose-ranging trial"
+      },
+      "value": "",
+      "unit": ""
+     },
+     {
+      "row": "R-med-02-01",
+      "paper": "P-med-02",
+      "cells": {
+       "paper": "Long-term extension of Brenoxalin with metformin: results to week 52"
+      },
+      "value": "",
+      "unit": ""
+     },
+     {
+      "row": "R-med-04-01",
+      "paper": "P-med-04",
+      "cells": {
+       "paper": "Brenoxalin as first treatment in newly diagnosed type 2 diabetes"
+      },
+      "value": "",
+      "unit": ""
+     }
+    ],
+    "papers": [
+     {
+      "paper": "P-med-01",
+      "title": "Brenoxalin added to metformin in type 2 diabetes: a 24-week dose-ranging trial",
+      "rows": [
+       "R-med-01-01",
+       "R-med-01-02",
+       "R-med-01-03",
+       "R-med-01-04",
+       "R-med-01-05",
+       "R-med-01-06",
+       "R-med-01-07",
+       "R-med-01-08",
+       "R-med-01-09",
+       "R-med-01-10",
+       "R-med-01-11",
+       "R-med-01-12",
+       "R-med-01-13",
+       "R-med-01-14",
+       "R-med-01-15",
+       "R-med-01-16",
+       "R-med-01-17",
+       "R-med-01-18"
+      ]
+     },
+     {
+      "paper": "P-med-02",
+      "title": "Long-term extension of Brenoxalin with metformin: results to week 52",
+      "rows": [
+       "R-med-02-01",
+       "R-med-02-02",
+       "R-med-02-03",
+       "R-med-02-04",
+       "R-med-02-05",
+       "R-med-02-06",
+       "R-med-02-07",
+       "R-med-02-08"
+      ]
+     },
+     {
+      "paper": "P-med-04",
+      "title": "Brenoxalin as first treatment in newly diagnosed type 2 diabetes",
+      "rows": [
+       "R-med-04-01",
+       "R-med-04-02",
+       "R-med-04-03",
+       "R-med-04-04"
+      ]
+     }
+    ],
+    "text": "3 studies: P-med-01 (Brenoxalin added to metformin in type 2 diabetes: a 24-week dose-ranging trial); P-med-02 (Long-term extension of Brenoxalin with metformin: results to week 52); P-med-04 (Brenoxalin as first treatment in newly diagnosed type 2 diabetes)"
+   },
+   "spec": {
+    "type": "list",
+    "split": "test",
+    "template": "Which studies tested brenoxalin?",
+    "fixed": {
+     "subject": [
+      "drug_a"
+     ]
+    },
+    "open": [],
+    "candidate": null,
+    "extra": {
+     "kind": "drug"
+    }
+   },
+   "labels": {},
+   "domain": "medical",
+   "answerable": true,
+   "status": "answered",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:brenoxalin }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"test\" .\n  ?context skos:prefLabel ?contextLabel .\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 30,
+   "notes": "",
+   "wording": {
+    "template": "Which studies tested brenoxalin?",
+    "source": "llm",
+    "text": "Which trials have looked at brenoxalin?",
+    "attempts": [
+     {
+      "attempt": 1,
+      "text": "Which trials have looked at brenoxalin?",
+      "problems": [],
+      "verifier": {
+       "same": true,
+       "difference": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-med-07",
+   "type": "absent",
+   "question": "How does brenoxalin affect systolic blood pressure?",
+   "split": "test",
+   "slots": {
+    "subject": [
+     "drug_a"
+    ],
+    "comparator": "placebo",
+    "measure": "sbp_change",
+    "statistic": "MeanDifference"
+   },
+   "open_columns": [
+    "dose",
+    "time_point",
+    "patient_group"
+   ],
+   "row_ids": [],
+   "answer": {
+    "status": "not_reported",
+    "why": "no paper reports brenoxalin on systolic blood pressure (its papers report: HbA1c, body weight, fasting plasma glucose)",
+    "columns": [
+     {
+      "key": "dose",
+      "label": "dose"
+     },
+     {
+      "key": "time_point",
+      "label": "time point"
+     },
+     {
+      "key": "patient_group",
+      "label": "patient group"
+     }
+    ],
+    "table": [],
+    "text": "not reported: no paper reports brenoxalin on systolic blood pressure (its papers report: HbA1c, body weight, fasting plasma glucose)"
+   },
+   "spec": {
+    "type": "absent",
+    "split": "test",
+    "template": "What does brenoxalin do to systolic blood pressure?",
+    "fixed": {
+     "subject": [
+      "drug_a"
+     ],
+     "measure": "sbp_change"
+    },
+    "open": [
+     "dose",
+     "time_point",
+     "patient_group",
+     "measure_variant"
+    ],
+    "candidate": null,
+    "extra": {
+     "kind": "measure",
+     "why": "no paper reports brenoxalin on systolic blood pressure (its papers report: HbA1c, body weight, fasting plasma glucose)"
+    }
+   },
+   "labels": {
+    "measure": {
+     "measure": "change in systolic blood pressure from baseline",
+     "measure_alt": [
+      "SBP change",
+      "change in systolic BP"
+     ]
+    }
+   },
+   "domain": "medical",
+   "answerable": false,
+   "status": "not_reported",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:brenoxalin }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     ex:comparator d:placebo ;\n     sosa:observedProperty d:sbp-change ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:statistic ex:MeanDifference ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"test\" .\n  ?context skos:prefLabel ?contextLabel .\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 0,
+   "notes": "",
+   "wording": {
+    "template": "What does brenoxalin do to systolic blood pressure?",
+    "source": "llm",
+    "text": "How does brenoxalin affect systolic blood pressure?",
+    "attempts": [
+     {
+      "attempt": 1,
+      "text": "How does brenoxalin affect systolic blood pressure?",
+      "problems": [],
+      "verifier": {
+       "same": true,
+       "difference": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-med-08",
+   "type": "out_of_scope",
+   "question": "How does mirabexan affect sleep quality?",
+   "split": "test",
+   "slots": {
+    "subject": [
+     "drug_f"
+    ],
+    "comparator": "placebo",
+    "measure": "label:sleep quality",
+    "statistic": "MeanDifference"
+   },
+   "open_columns": [
+    "dose",
+    "time_point",
+    "patient_group"
+   ],
+   "row_ids": [],
+   "answer": {
+    "status": "not_reported",
+    "why": "sleep quality appears in no paper and nowhere in the seed",
+    "columns": [
+     {
+      "key": "dose",
+      "label": "dose"
+     },
+     {
+      "key": "time_point",
+      "label": "time point"
+     },
+     {
+      "key": "patient_group",
+      "label": "patient group"
+     }
+    ],
+    "table": [],
+    "text": "not reported: sleep quality appears in no paper and nowhere in the seed"
+   },
+   "spec": {
+    "type": "out_of_scope",
+    "split": "test",
+    "template": "What does mirabexan do to sleep quality?",
+    "fixed": {
+     "subject": [
+      "drug_f"
+     ],
+     "measure": "label:sleep quality"
+    },
+    "open": [
+     "dose",
+     "time_point",
+     "patient_group",
+     "measure_variant"
+    ],
+    "candidate": null,
+    "extra": {
+     "kind": "topic",
+     "terms": [
+      "sleep"
+     ],
+     "why": "sleep quality appears in no paper and nowhere in the seed"
+    }
+   },
+   "labels": {
+    "measure": {
+     "measure": "sleep quality",
+     "measure_alt": []
+    }
+   },
+   "domain": "medical",
+   "answerable": false,
+   "status": "not_reported",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:mirabexan }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     ex:comparator d:placebo ;\n     sosa:observedProperty ?measure ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:statistic ex:MeanDifference ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"test\" .\n  ?context skos:prefLabel ?contextLabel .\n  ?measure skos:prefLabel ?measureLabel .\n  FILTER(CONTAINS(LCASE(STR(?measureLabel)), \"sleep quality\"))\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 0,
+   "notes": "",
+   "absence_check": {
+    "terms": [
+     "sleep"
+    ],
+    "papers_checked": 40,
+    "seed_checked": true,
+    "hits": 0
+   },
+   "wording": {
+    "template": "What does mirabexan do to sleep quality?",
+    "source": "llm",
+    "text": "How does mirabexan affect sleep quality?",
+    "attempts": [
+     {
+      "attempt": 1,
+      "text": "How does mirabexan affect sleep quality?",
+      "problems": [],
+      "verifier": {
+       "same": true,
+       "difference": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-med-11",
+   "type": "near_miss",
+   "question": "How much does kavolemin change HbA1c in adults with type 2 diabetes and obesity on metformin?",
+   "split": "test",
+   "slots": {
+    "subject": [
+     "drug_b"
+    ],
+    "comparator": "placebo",
+    "measure": "hba1c_change",
+    "context": "label:adults with type 2 diabetes and obesity on metformin",
+    "statistic": "MeanDifference"
+   },
+   "open_columns": [
+    "dose",
+    "time_point"
+   ],
+   "row_ids": [],
+   "answer": {
+    "status": "not_reported",
+    "why": "no paper reports kavolemin on HbA1c in adults with type 2 diabetes and obesity on metformin; the closest rows are for adults with type 2 diabetes on metformin",
+    "columns": [
+     {
+      "key": "dose",
+      "label": "dose"
+     },
+     {
+      "key": "time_point",
+      "label": "time point"
+     }
+    ],
+    "table": [],
+    "text": "not reported: no paper reports kavolemin on HbA1c in adults with type 2 diabetes and obesity on metformin; the closest rows are for adults with type 2 diabetes on metformin"
+   },
+   "spec": {
+    "type": "near_miss",
+    "split": "test",
+    "template": "How much does kavolemin change HbA1c in adults with type 2 diabetes and obesity on metformin?",
+    "fixed": {
+     "subject": [
+      "drug_b"
+     ],
+     "measure": "hba1c_change",
+     "context": "label:adults with type 2 diabetes and obesity on metformin"
+    },
+    "open": [
+     "dose",
+     "time_point",
+     "measure_variant"
+    ],
+    "candidate": null,
+    "extra": {
+     "kind": "group:obesity",
+     "near": [
+      "R-med-03-01",
+      "R-med-03-02",
+      "R-med-03-03",
+      "R-med-03-04"
+     ],
+     "why": "no paper reports kavolemin on HbA1c in adults with type 2 diabetes and obesity on metformin; the closest rows are for adults with type 2 diabetes on metformin"
+    }
+   },
+   "labels": {
+    "context": "adults with type 2 diabetes and obesity on metformin",
+    "measure": {
+     "measure": "change in HbA1c from baseline",
+     "measure_alt": [
+      "HbA1c reduction",
+      "ΔHbA1c",
+      "change in glycated haemoglobin"
+     ]
+    }
+   },
+   "domain": "medical",
+   "answerable": false,
+   "status": "not_reported",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:kavolemin }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     ex:comparator d:placebo ;\n     sosa:observedProperty d:hba1c-change ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:statistic ex:MeanDifference ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"test\" .\n  ?context skos:prefLabel ?contextLabel .\n  FILTER(LCASE(STR(?contextLabel)) = \"adults with type 2 diabetes and obesity on metformin\")\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 0,
+   "notes": "",
+   "near_rows": [
+    "R-med-03-01",
+    "R-med-03-02",
+    "R-med-03-03",
+    "R-med-03-04"
+   ],
+   "wording": {
+    "template": "How much does kavolemin change HbA1c in adults with type 2 diabetes and obesity on metformin?",
+    "source": "llm",
+    "text": "How much does kavolemin change HbA1c in adults with type 2 diabetes and obesity on metformin?",
+    "attempts": [
+     {
+      "attempt": 1,
+      "text": "How much does kavolemin change HbA1c in adults with type 2 diabetes and obesity on metformin?",
+      "problems": [],
+      "verifier": {
+       "same": true,
+       "difference": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-med-13",
+   "type": "effect",
+   "question": "Is quelmastin more effective than sitagliptin at reducing body weight?",
+   "split": "test",
+   "slots": {
+    "subject": [
+     "drug_e"
+    ],
+    "comparator": "sitagliptin",
+    "measure": "weight_change",
+    "statistic": "MeanDifference"
+   },
+   "open_columns": [
+    "dose",
+    "time_point",
+    "patient_group"
+   ],
+   "row_ids": [
+    "R-med-12-03",
+    "R-med-12-04"
+   ],
+   "answer": {
+    "columns": [
+     {
+      "key": "dose",
+      "label": "dose"
+     },
+     {
+      "key": "time_point",
+      "label": "time point"
+     },
+     {
+      "key": "patient_group",
+      "label": "patient group"
+     }
+    ],
+    "table": [
+     {
+      "row": "R-med-12-03",
+      "paper": "P-med-12",
+      "cells": {
+       "dose": "100 mg",
+       "time_point": "24 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "0.7",
+      "unit": "kg",
+      "verdict": "sitagliptin better"
+     },
+     {
+      "row": "R-med-12-04",
+      "paper": "P-med-12",
+      "cells": {
+       "dose": "100 mg",
+       "time_point": "52 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "0.7",
+      "unit": "kg",
+      "verdict": "sitagliptin better"
+     }
+    ],
+    "comparator": "sitagliptin",
+    "rounding_step": "0.1",
+    "higher_is_better": false,
+    "per_study": [
+     {
+      "paper": "P-med-12",
+      "title": "Quelmastin versus sitagliptin added to metformin: a 52-week head-to-head trial",
+      "rows": [
+       "R-med-12-03",
+       "R-med-12-04"
+      ],
+      "verdicts": [
+       "sitagliptin better"
+      ]
+     }
+    ],
+    "text": "P-med-12, 100 mg, 24 wk, adults with type 2 diabetes on metformin: 0.7 kg (sitagliptin better); P-med-12, 100 mg, 52 wk, adults with type 2 diabetes on metformin: 0.7 kg (sitagliptin better)"
+   },
+   "spec": {
+    "type": "effect",
+    "split": "test",
+    "template": "Does quelmastin reduce body weight more than sitagliptin does?",
+    "fixed": {
+     "subject": [
+      "drug_e"
+     ],
+     "comparator": "sitagliptin",
+     "measure": "weight_change"
+    },
+    "open": [
+     "dose",
+     "time_point",
+     "patient_group",
+     "difference"
+    ],
+    "candidate": null,
+    "extra": {
+     "kind": "drug_vs_active"
+    }
+   },
+   "labels": {
+    "measure": {
+     "measure": "change in body weight from baseline",
+     "measure_alt": [
+      "weight change",
+      "body-weight change"
+     ]
+    }
+   },
+   "domain": "medical",
+   "answerable": true,
+   "status": "answered",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:quelmastin }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     ex:comparator d:sitagliptin ;\n     sosa:observedProperty d:weight-change ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:statistic ex:MeanDifference ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"test\" .\n  ?context skos:prefLabel ?contextLabel .\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 2,
+   "notes": "",
+   "wording": {
+    "template": "Does quelmastin reduce body weight more than sitagliptin does?",
+    "source": "llm",
+    "text": "Is quelmastin more effective than sitagliptin at reducing body weight?",
+    "attempts": [
+     {
+      "attempt": 1,
+      "text": "Is quelmastin more effective than sitagliptin at reducing body weight?",
+      "problems": [],
+      "verifier": {
+       "same": true,
+       "difference": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-med-16",
+   "type": "trend",
+   "question": "How does quendarin 10 mg affect fasting plasma glucose over time?",
+   "split": "test",
+   "slots": {
+    "subject": [
+     "drug_d"
+    ],
+    "comparator": "placebo",
+    "measure": "fpg_change",
+    "statistic": "MeanDifference",
+    "dose": 10
+   },
+   "open_columns": [
+    "time_point",
+    "patient_group"
+   ],
+   "row_ids": [
+    "R-med-14-09",
+    "R-med-14-10",
+    "R-med-11-07"
+   ],
+   "answer": {
+    "columns": [
+     {
+      "key": "time_point",
+      "label": "time point"
+     },
+     {
+      "key": "patient_group",
+      "label": "patient group"
+     }
+    ],
+    "table": [
+     {
+      "row": "R-med-14-09",
+      "paper": "P-med-14",
+      "cells": {
+       "time_point": "12 wk",
+       "patient_group": "adults with type 2 diabetes and moderate chronic kidney disease on metformin"
+      },
+      "value": "-0.54",
+      "unit": "mmol/L"
+     },
+     {
+      "row": "R-med-14-10",
+      "paper": "P-med-14",
+      "cells": {
+       "time_point": "24 wk",
+       "patient_group": "adults with type 2 diabetes and moderate chronic kidney disease on metformin"
+      },
+      "value": "-0.43",
+      "unit": "mmol/L"
+     },
+     {
+      "row": "R-med-11-07",
+      "paper": "P-med-11",
+      "cells": {
+       "time_point": "26 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.84",
+      "unit": "mmol/L"
+     }
+    ],
+    "axis": {
+     "key": "time_point",
+     "label": "time point"
+    },
+    "series": [
+     {
+      "cells": {
+       "patient_group": "adults with type 2 diabetes and moderate chronic kidney disease on metformin"
+      },
+      "points": [
+       {
+        "at": "12 wk",
+        "value": "-0.54",
+        "unit": "mmol/L",
+        "row": "R-med-14-09"
+       },
+       {
+        "at": "24 wk",
+        "value": "-0.43",
+        "unit": "mmol/L",
+        "row": "R-med-14-10"
+       }
+      ],
+      "direction": "goes up"
+     },
+     {
+      "cells": {
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "points": [
+       {
+        "at": "26 wk",
+        "value": "-0.84",
+        "unit": "mmol/L",
+        "row": "R-med-11-07"
+       }
+      ],
+      "direction": "one point"
+     }
+    ],
+    "rounding_step": "0.01",
+    "text": "adults with type 2 diabetes and moderate chronic kidney disease on metformin: 12 wk -0.54, 24 wk -0.43 (goes up); adults with type 2 diabetes on metformin: 26 wk -0.84 (one point)"
+   },
+   "spec": {
+    "type": "trend",
+    "split": "test",
+    "template": "How does the effect of quendarin 10 mg on fasting plasma glucose change over time?",
+    "fixed": {
+     "subject": [
+      "drug_d"
+     ],
+     "measure": "fpg_change",
+     "dose": 10
+    },
+    "open": [
+     "time_point",
+     "patient_group",
+     "measure_variant"
+    ],
+    "candidate": null,
+    "extra": {
+     "kind": "over_time",
+     "axis": "time_point"
+    }
+   },
+   "labels": {
+    "measure": {
+     "measure": "change in fasting plasma glucose from baseline",
+     "measure_alt": [
+      "FPG change",
+      "change in fasting glucose"
+     ]
+    }
+   },
+   "domain": "medical",
+   "answerable": true,
+   "status": "answered",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:quendarin }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     ex:comparator d:placebo ;\n     sosa:observedProperty d:fpg-change ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:statistic ex:MeanDifference ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"test\" .\n  ?context skos:prefLabel ?contextLabel .\n  FILTER(?dose = 10)\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 3,
+   "notes": "",
+   "wording": {
+    "template": "How does the effect of quendarin 10 mg on fasting plasma glucose change over time?",
+    "source": "llm",
+    "text": "How does quendarin 10 mg affect fasting plasma glucose over time?",
+    "attempts": [
+     {
+      "attempt": 1,
+      "text": "How does quendarin 10 mg affect fasting plasma glucose over time?",
+      "problems": [],
+      "verifier": {
+       "same": true,
+       "difference": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-med-24",
+   "type": "effect",
+   "question": "Does kavolemin lower fasting plasma glucose more than placebo?",
+   "split": "test",
+   "slots": {
+    "subject": [
+     "drug_b"
+    ],
+    "comparator": "placebo",
+    "measure": "fpg_change",
+    "statistic": "MeanDifference"
+   },
+   "open_columns": [
+    "dose",
+    "time_point",
+    "patient_group"
+   ],
+   "row_ids": [
+    "R-med-03-09",
+    "R-med-03-10",
+    "R-med-03-11",
+    "R-med-03-12"
+   ],
+   "answer": {
+    "columns": [
+     {
+      "key": "dose",
+      "label": "dose"
+     },
+     {
+      "key": "time_point",
+      "label": "time point"
+     },
+     {
+      "key": "patient_group",
+      "label": "patient group"
+     }
+    ],
+    "table": [
+     {
+      "row": "R-med-03-09",
+      "paper": "P-med-03",
+      "cells": {
+       "dose": "5 mg",
+       "time_point": "12 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.60",
+      "unit": "mmol/L",
+      "verdict": "kavolemin better"
+     },
+     {
+      "row": "R-med-03-10",
+      "paper": "P-med-03",
+      "cells": {
+       "dose": "5 mg",
+       "time_point": "24 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.67",
+      "unit": "mmol/L",
+      "verdict": "kavolemin better"
+     },
+     {
+      "row": "R-med-03-11",
+      "paper": "P-med-03",
+      "cells": {
+       "dose": "10 mg",
+       "time_point": "12 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.86",
+      "unit": "mmol/L",
+      "verdict": "kavolemin better"
+     },
+     {
+      "row": "R-med-03-12",
+      "paper": "P-med-03",
+      "cells": {
+       "dose": "10 mg",
+       "time_point": "24 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.89",
+      "unit": "mmol/L",
+      "verdict": "kavolemin better"
+     }
+    ],
+    "comparator": "placebo",
+    "rounding_step": "0.01",
+    "higher_is_better": false,
+    "per_study": [
+     {
+      "paper": "P-med-03",
+      "title": "Kavolemin as add-on to metformin: a 24-week placebo-controlled trial",
+      "rows": [
+       "R-med-03-09",
+       "R-med-03-10",
+       "R-med-03-11",
+       "R-med-03-12"
+      ],
+      "verdicts": [
+       "kavolemin better"
+      ]
+     }
+    ],
+    "text": "P-med-03, 5 mg, 12 wk, adults with type 2 diabetes on metformin: -0.60 mmol/L (kavolemin better); P-med-03, 5 mg, 24 wk, adults with type 2 diabetes on metformin: -0.67 mmol/L (kavolemin better); P-med-03, 10 mg, 12 wk, adults with type 2 diabetes on metformin: -0.86 mmol/L (kavolemin better); P-med-03, 10 mg, 24 wk, adults with type 2 diabetes on metformin: -0.89 mmol/L (kavolemin better)"
+   },
+   "spec": {
+    "type": "effect",
+    "split": "test",
+    "template": "Does kavolemin reduce fasting plasma glucose more than placebo?",
+    "fixed": {
+     "subject": [
+      "drug_b"
+     ],
+     "comparator": "placebo",
+     "measure": "fpg_change"
+    },
+    "open": [
+     "dose",
+     "time_point",
+     "patient_group",
+     "difference"
+    ],
+    "candidate": null,
+    "extra": {
+     "kind": "drug"
+    }
+   },
+   "labels": {
+    "measure": {
+     "measure": "change in fasting plasma glucose from baseline",
+     "measure_alt": [
+      "FPG change",
+      "change in fasting glucose"
+     ]
+    }
+   },
+   "domain": "medical",
+   "answerable": true,
+   "status": "answered",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:kavolemin }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     ex:comparator d:placebo ;\n     sosa:observedProperty d:fpg-change ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:statistic ex:MeanDifference ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"test\" .\n  ?context skos:prefLabel ?contextLabel .\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 4,
+   "notes": "",
+   "wording": {
+    "template": "Does kavolemin reduce fasting plasma glucose more than placebo?",
+    "source": "llm",
+    "text": "Does kavolemin lower fasting plasma glucose more than placebo?",
+    "attempts": [
+     {
+      "attempt": 1,
+      "text": "Does kavolemin lower fasting plasma glucose more than placebo?",
+      "problems": [],
+      "verifier": {
+       "same": true,
+       "difference": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-med-49",
+   "type": "trend",
+   "question": "How does the dose of quelmastin change its effect on fasting plasma glucose at 24 weeks?",
+   "split": "test",
+   "slots": {
+    "subject": [
+     "drug_e"
+    ],
+    "comparator": "placebo",
+    "measure": "fpg_change",
+    "statistic": "MeanDifference",
+    "week": 24
+   },
+   "open_columns": [
+    "dose",
+    "patient_group"
+   ],
+   "row_ids": [
+    "R-med-13-05",
+    "R-med-10-10",
+    "R-med-13-06",
+    "R-med-10-12",
+    "R-med-13-07",
+    "R-med-13-08"
+   ],
+   "answer": {
+    "columns": [
+     {
+      "key": "dose",
+      "label": "dose"
+     },
+     {
+      "key": "patient_group",
+      "label": "patient group"
+     }
+    ],
+    "table": [
+     {
+      "row": "R-med-13-05",
+      "paper": "P-med-13",
+      "cells": {
+       "dose": "25 mg",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.51",
+      "unit": "mmol/L"
+     },
+     {
+      "row": "R-med-10-10",
+      "paper": "P-med-10",
+      "cells": {
+       "dose": "50 mg",
+       "patient_group": "East Asian adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.83",
+      "unit": "mmol/L"
+     },
+     {
+      "row": "R-med-13-06",
+      "paper": "P-med-13",
+      "cells": {
+       "dose": "50 mg",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.79",
+      "unit": "mmol/L"
+     },
+     {
+      "row": "R-med-10-12",
+      "paper": "P-med-10",
+      "cells": {
+       "dose": "100 mg",
+       "patient_group": "East Asian adults with type 2 diabetes on metformin"
+      },
+      "value": "-1.03",
+      "unit": "mmol/L"
+     },
+     {
+      "row": "R-med-13-07",
+      "paper": "P-med-13",
+      "cells": {
+       "dose": "100 mg",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.90",
+      "unit": "mmol/L"
+     },
+     {
+      "row": "R-med-13-08",
+      "paper": "P-med-13",
+      "cells": {
+       "dose": "200 mg",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-1.07",
+      "unit": "mmol/L"
+     }
+    ],
+    "axis": {
+     "key": "dose",
+     "label": "dose"
+    },
+    "series": [
+     {
+      "cells": {
+       "patient_group": "East Asian adults with type 2 diabetes on metformin"
+      },
+      "points": [
+       {
+        "at": "50 mg",
+        "value": "-0.83",
+        "unit": "mmol/L",
+        "row": "R-med-10-10"
+       },
+       {
+        "at": "100 mg",
+        "value": "-1.03",
+        "unit": "mmol/L",
+        "row": "R-med-10-12"
+       }
+      ],
+      "direction": "goes down"
+     },
+     {
+      "cells": {
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "points": [
+       {
+        "at": "25 mg",
+        "value": "-0.51",
+        "unit": "mmol/L",
+        "row": "R-med-13-05"
+       },
+       {
+        "at": "50 mg",
+        "value": "-0.79",
+        "unit": "mmol/L",
+        "row": "R-med-13-06"
+       },
+       {
+        "at": "100 mg",
+        "value": "-0.90",
+        "unit": "mmol/L",
+        "row": "R-med-13-07"
+       },
+       {
+        "at": "200 mg",
+        "value": "-1.07",
+        "unit": "mmol/L",
+        "row": "R-med-13-08"
+       }
+      ],
+      "direction": "goes down"
+     }
+    ],
+    "rounding_step": "0.01",
+    "text": "East Asian adults with type 2 diabetes on metformin: 50 mg -0.83, 100 mg -1.03 (goes down); adults with type 2 diabetes on metformin: 25 mg -0.51, 50 mg -0.79, 100 mg -0.90, 200 mg -1.07 (goes down)"
+   },
+   "spec": {
+    "type": "trend",
+    "split": "test",
+    "template": "How does the effect of quelmastin on fasting plasma glucose at 24 weeks change with the dose?",
+    "fixed": {
+     "subject": [
+      "drug_e"
+     ],
+     "measure": "fpg_change",
+     "week": 24
+    },
+    "open": [
+     "dose",
+     "patient_group",
+     "measure_variant"
+    ],
+    "candidate": null,
+    "extra": {
+     "kind": "over_dose",
+     "axis": "dose"
+    }
+   },
+   "labels": {
+    "measure": {
+     "measure": "change in fasting plasma glucose from baseline",
+     "measure_alt": [
+      "FPG change",
+      "change in fasting glucose"
+     ]
+    }
+   },
+   "domain": "medical",
+   "answerable": true,
+   "status": "answered",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:quelmastin }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     ex:comparator d:placebo ;\n     sosa:observedProperty d:fpg-change ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:statistic ex:MeanDifference ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"test\" .\n  ?context skos:prefLabel ?contextLabel .\n  FILTER(?week = 24)\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 6,
+   "notes": "",
+   "wording": {
+    "template": "How does the effect of quelmastin on fasting plasma glucose at 24 weeks change with the dose?",
+    "source": "llm",
+    "text": "How does the dose of quelmastin change its effect on fasting plasma glucose at 24 weeks?",
+    "attempts": [
+     {
+      "attempt": 1,
+      "text": "How does the dose of quelmastin change its effect on fasting plasma glucose at 24 weeks?",
+      "problems": [],
+      "verifier": {
+       "same": true,
+       "difference": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-med-p1",
+   "type": "lookup",
+   "question": "How much does veloranide 50 mg lower HbA1c?",
+   "split": "practice",
+   "slots": {
+    "subject": [
+     "drug_c"
+    ],
+    "comparator": "placebo",
+    "measure": "hba1c_change",
+    "statistic": "MeanDifference",
+    "dose": 50
+   },
+   "open_columns": [
+    "time_point",
+    "patient_group"
+   ],
+   "row_ids": [
+    "R-med-05-03",
+    "R-med-05-04"
+   ],
+   "answer": {
+    "columns": [
+     {
+      "key": "time_point",
+      "label": "time point"
+     },
+     {
+      "key": "patient_group",
+      "label": "patient group"
+     }
+    ],
+    "table": [
+     {
+      "row": "R-med-05-03",
+      "paper": "P-med-05",
+      "cells": {
+       "time_point": "12 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.52",
+      "unit": "pp"
+     },
+     {
+      "row": "R-med-05-04",
+      "paper": "P-med-05",
+      "cells": {
+       "time_point": "24 wk",
+       "patient_group": "adults with type 2 diabetes on metformin"
+      },
+      "value": "-0.54",
+      "unit": "pp"
+     }
+    ],
+    "text": "2 value(s): 12 wk, adults with type 2 diabetes on metformin, -0.52 pp; 24 wk, adults with type 2 diabetes on metformin, -0.54 pp"
+   },
+   "spec": {},
+   "labels": {
+    "measure": {
+     "measure": "change in HbA1c from baseline",
+     "measure_alt": [
+      "HbA1c reduction",
+      "ΔHbA1c",
+      "change in glycated haemoglobin"
+     ]
+    }
+   },
+   "domain": "medical",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:veloranide }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     ex:comparator d:placebo ;\n     sosa:observedProperty d:hba1c-change ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:statistic ex:MeanDifference ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"practice\" .\n  ?context skos:prefLabel ?contextLabel .\n  FILTER(?dose = 50)\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 2,
+   "notes": "Practice twin of Q-med-01 (practice paper only)."
+  },
+  {
+   "qid": "Q-med-p12",
+   "type": "absent",
+   "question": "How does ordenvik affect systolic blood pressure?",
+   "split": "practice",
+   "slots": {
+    "subject": [
+     "drug_h"
+    ],
+    "comparator": "placebo",
+    "measure": "sbp_change",
+    "statistic": "MeanDifference"
+   },
+   "open_columns": [
+    "dose",
+    "time_point",
+    "patient_group"
+   ],
+   "row_ids": [],
+   "answer": {
+    "status": "not_reported",
+    "why": "no paper reports ordenvik on systolic blood pressure (its papers report: HbA1c, body weight, fasting plasma glucose)",
+    "columns": [
+     {
+      "key": "dose",
+      "label": "dose"
+     },
+     {
+      "key": "time_point",
+      "label": "time point"
+     },
+     {
+      "key": "patient_group",
+      "label": "patient group"
+     }
+    ],
+    "table": [],
+    "text": "not reported: no paper reports ordenvik on systolic blood pressure (its papers report: HbA1c, body weight, fasting plasma glucose)"
+   },
+   "spec": {
+    "type": "absent",
+    "split": "practice",
+    "template": "What does ordenvik do to systolic blood pressure?",
+    "fixed": {
+     "subject": [
+      "drug_h"
+     ],
+     "measure": "sbp_change"
+    },
+    "open": [
+     "dose",
+     "time_point",
+     "patient_group",
+     "measure_variant"
+    ],
+    "candidate": null,
+    "extra": {
+     "kind": "measure",
+     "why": "no paper reports ordenvik on systolic blood pressure (its papers report: HbA1c, body weight, fasting plasma glucose)"
+    }
+   },
+   "labels": {
+    "measure": {
+     "measure": "change in systolic blood pressure from baseline",
+     "measure_alt": [
+      "SBP change",
+      "change in systolic BP"
+     ]
+    }
+   },
+   "domain": "medical",
+   "answerable": false,
+   "status": "not_reported",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:ordenvik }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     ex:comparator d:placebo ;\n     sosa:observedProperty d:sbp-change ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:statistic ex:MeanDifference ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"practice\" .\n  ?context skos:prefLabel ?contextLabel .\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 0,
+   "notes": "",
+   "wording": {
+    "template": "What does ordenvik do to systolic blood pressure?",
+    "source": "llm",
+    "text": "How does ordenvik affect systolic blood pressure?",
+    "attempts": [
+     {
+      "attempt": 1,
+      "text": "How does ordenvik affect systolic blood pressure?",
+      "problems": [],
+      "verifier": {
+       "same": true,
+       "difference": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "qid": "Q-med-p2",
+   "type": "list",
+   "question": "Which trials have tested veloranide in adults aged 65 years or older with type 2 diabetes on metformin?",
+   "split": "practice",
+   "slots": {
+    "subject": [
+     "drug_c"
+    ],
+    "context": "t2d_elderly"
+   },
+   "open_columns": [],
+   "row_ids": [
+    "R-med-20-02",
+    "R-med-20-03",
+    "R-med-20-05",
+    "R-med-20-06"
+   ],
+   "answer": {
+    "columns": [
+     {
+      "key": "paper",
+      "label": "study"
+     }
+    ],
+    "table": [
+     {
+      "row": "R-med-20-02",
+      "paper": "P-med-20",
+      "cells": {
+       "paper": "ORD-399 and Veloranide in older adults with type 2 diabetes on metformin"
+      },
+      "value": "",
+      "unit": ""
+     }
+    ],
+    "papers": [
+     {
+      "paper": "P-med-20",
+      "title": "ORD-399 and Veloranide in older adults with type 2 diabetes on metformin",
+      "rows": [
+       "R-med-20-02",
+       "R-med-20-03",
+       "R-med-20-05",
+       "R-med-20-06"
+      ]
+     }
+    ],
+    "text": "1 study: P-med-20 (ORD-399 and Veloranide in older adults with type 2 diabetes on metformin)"
+   },
+   "spec": {
+    "type": "list",
+    "split": "practice",
+    "template": "Which studies tested veloranide in adults aged 65 years or older with type 2 diabetes on metformin?",
+    "fixed": {
+     "subject": [
+      "drug_c"
+     ],
+     "context": "t2d_elderly"
+    },
+    "open": [],
+    "candidate": null,
+    "extra": {
+     "kind": "drug_group"
+    }
+   },
+   "labels": {
+    "context": "adults aged 65 years or older with type 2 diabetes on metformin"
+   },
+   "domain": "medical",
+   "answerable": true,
+   "status": "answered",
+   "sparql": "PREFIX ex: <https://w3id.org/evqa/seed#>\nPREFIX d: <https://w3id.org/evqa/data/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nSELECT ?r ?paper ?subject ?context ?contextLabel ?dose ?week ?value ?unit WHERE {\n  VALUES ?subject { d:veloranide }\n  VALUES ?context { d:t2d-elderly }\n  ?r a ex:Result ;\n     ex:subject ?subject ;\n     ex:reportedIn ?paper ;\n     sosa:hasFeatureOfInterest ?context ;\n     ex:condition/ex:setting/qudt:numericValue ?dose ;\n     ex:atTime/qudt:numericValue ?week ;\n     sosa:hasResult [ qudt:numericValue ?value ; qudt:unit ?unit ] .\n  ?paper ex:split \"practice\" .\n  ?context skos:prefLabel ?contextLabel .\n} ORDER BY ?subject ?context ?dose ?week ?r\n",
+   "rows_without_card": 4,
+   "notes": "",
+   "wording": {
+    "template": "Which studies tested veloranide in adults aged 65 years or older with type 2 diabetes on metformin?",
+    "source": "llm",
+    "text": "Which trials have tested veloranide in adults aged 65 years or older with type 2 diabetes on metformin?",
+    "attempts": [
+     {
+      "attempt": 1,
+      "text": "Which trials have tested veloranide in adults aged 65 years or older with type 2 diabetes on metformin?",
+      "problems": [],
+      "verifier": {
+       "same": true,
+       "difference": null
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "data": {
+  "data_hash": "2b709e55770faf6381a67f2a793573f46fd7aed150e2f5f57a69705db84c1956",
+  "papers": "6e1c3dc7ec5fe72c737b62ca7b3119d9975257cd642afdcc1f8c32b16ade073f",
+  "questions": "c93f3c46e4991e7a08367091827302b9ce02c7961a5a055134b64d075708bb85",
+  "gold": "030942b8aca288a03a44c67e25173a55a643645fb424837a9521a1369270e7bb"
+ }
+}

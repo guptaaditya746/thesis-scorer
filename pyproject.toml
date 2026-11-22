@@ -1,0 +1,29 @@
+[project]
+name = "thesis-scorer"
+version = "0.1.0"
+description = "Scores any QA system's answers against a gold file: plain JSON in, one score report out"
+requires-python = ">=3.13"
+dependencies = [
+    "openai==3.29.0",
+    "pydantic==2.14.0",
+]
+
+[project.scripts]
+thesis-scorer = "thesis_scorer.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest==8.4.2",
+    "pytest-timeout>=2.4.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+timeout = 120
+
+[tool.uv.build-backend]
+module-name = "thesis_scorer"
