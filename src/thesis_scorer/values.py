@@ -111,7 +111,7 @@ def _unit_words() -> tuple[re.Pattern[str], dict[str, str]]:
         for w in u["words"]:
             lookup.setdefault(_key(w), iri)
     alts = sorted(lookup, key=len, reverse=True)
-    body = "|".join(r"[\s\-]+".join(re.escape(part) for part in w.split(" ")) for w in alts)
+    body = "|".join(r"[\s\-]+".join(re.escape(part) for part in w.split(" ")) for w in alts) or r"(?!)"   # no units
     return re.compile(r"(?:" + body + r")(?![A-Za-z0-9])", re.I), lookup
 
 

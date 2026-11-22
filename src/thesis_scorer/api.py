@@ -5,7 +5,8 @@
     report = score_files("gold.json", "answers.jsonl")              # the same from files
 
 Report: {domain, system, unknown_questions, totals, questions, intervals, data, scorer} (structured.py), plus the
-text keys merged in when a reader is given (text.py merge). `data` is the gold file's data hashes; `scorer` names
+text keys merged in when a reader is given (text.py merge). A paperfactory gold (no seed graph) gives only
+{domain, system, data, scorer} plus the merged text keys (totals, intervals, text_eval). `data` is the gold file's data hashes; `scorer` names
 this scorer (version, sha256 of its source files, git commit when run from a checkout), so scores of one comparison
 can be checked to come from one scorer revision.
 """
@@ -50,9 +51,14 @@ def score(gold: Gold, records: list[Record] | dict[str, Record], qids: list[str]
     are scored too (text.py); a saved `text_report` is merged instead when no reader is given."""
     recs = records if isinstance(records, dict) else {r.qid: r for r in records}
     qids = list(qids) if qids is not None else list(gold.questions)
-    out = structured.score(gold, recs, qids)
     system = next((r.system for r in recs.values() if r.system), "")
-    out = {"domain": out.pop("domain"), "system": system, **out, "data": dict(gold.file.data), "scorer": revision()}
+    if gold.is_pf:       # no seed graph: the report is the text score only (merged below)
+        out: dict[str, Any] = {"domain": gold.domain, "system": system, "data": dict(gold.file.data),
+                               "scorer": revision()}
+    else:
+        out = structured.score(gold, recs, qids)
+        out = {"domain": out.pop("domain"), "system": system, **out, "data": dict(gold.file.data),
+               "scorer": revision()}
     if reader is not None:
         text_report = text.score(gold, recs, qids, reader, judge or reader, claims_dir, system)
         out["text"] = text_report

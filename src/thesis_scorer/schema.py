@@ -3,9 +3,15 @@
 Gold file (one per domain and split; `GoldFile`):
   format     "thesis-scorer/gold-1"
   domain     e.g. "medical"; split e.g. "test" (informational)
+  kind       "seed" (default): gold facts are a seed graph with spans in the papers, so every layer applies.
+             "paperfactory": no seed graph (facts is empty). Only the answer text is scored (text.py), with the
+             paperfactory claim-reading prompt; gold rows are bare numbers (unit "") that may stand in several
+             papers (row "papers"), and list/conflict questions with answer "entities" are scored by names.
   units      {unit IRI: {symbol, words, multiplier, dimension}}: how numbers and units are read (values.py)
   names      {item key: label}: the names the gold slots use (subjects, comparators)
   papers     every paper id of the corpus (list questions: paper ids named in an answer text)
+  entities   {entity id: {kind, label, alt}}: the named things of a paperfactory domain (answer "entities" refer to
+             them); empty for a seed domain
   facts      {fact id: Fact}: the true values behind the gold answers, with the character spans in paper.md where
              each one is written (l0_spans; empty when it could not be placed)
   questions  [GoldQuestion]: qid, type, question text, slots, gold answer, gold fact ids (row_ids)
@@ -73,14 +79,23 @@ class GoldQuestion(_Open):
     labels: dict[str, Any] = {}        # context: label of a fixed context slot; measure: {measure, measure_alt}
 
 
+class Entity(_Open):
+    """A named thing of a paperfactory domain (a trial, a court decision, a material)."""
+    kind: str
+    label: str
+    alt: list[str] = []
+
+
 class GoldFile(BaseModel):
     format: Literal["thesis-scorer/gold-1"] = GOLD_FORMAT
     domain: str
+    kind: Literal["seed", "paperfactory"] = "seed"
     split: str | None = None
     units: dict[str, dict[str, Any]]
     names: dict[str, str] = {}
     papers: list[str] = []
-    facts: dict[str, Fact]
+    entities: dict[str, Entity] = {}
+    facts: dict[str, Fact] = {}
     questions: list[GoldQuestion]
     data: dict[str, str] = {}
 

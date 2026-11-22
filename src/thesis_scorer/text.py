@@ -20,6 +20,11 @@ Per question:
     score = F1, exact = both 1. list: F1 of the papers the answer names (citations, claim papers, paper ids in the
     text) against the gold papers. Not reported (absent, near_miss, out_of_scope): right iff no claim was kept;
     hallucination = a claim was kept.
+Paperfactory gold (gold kind "paperfactory", schema.py): claims are read with READ_CLAIMS_PF; a gold row's value is
+compared as a bare number (its unit is a field word such as "sites" or "HR"); the row may stand in several papers, so
+the paper is never a setting to check; the question's subjects are named as written (no item names). list/conflict
+questions whose gold answer lists "entities" are scored by names: F1 of the gold entities the text names (label or
+other name, as a whole word) against every entity of the same kinds it names.
 Not checked (reported, not scored): best winner and margin, effect verdict, trend direction words; the rows behind
 them are scored. The reader and judge models are fixed per call (not the system's), so systems are graded alike;
 both are recorded. claims.json is reused while the text and reader model are the same, and model replies are cached
@@ -68,6 +73,27 @@ answer "- drugX 10 mg · 12 wk: -0.41 pp, 24 wk: -0.55 pp [P-x-02]" -> two claim
 answer "I cannot answer: no paper reports drugX on blood pressure." -> []"""
 
 
+READ_CLAIMS_PF = """List every value the answer states as an answer to the question: one claim per value.
+
+Inputs: question is what the user asked about invented studies, trials, court decisions or materials; answer is a
+system's answer to it (plain text or lines).
+Output: claims, one per stated value. value_text is the value exactly as written in the answer with its unit
+("850 patients", "0.64", "65.0%", "EUR 135 thousand"). subject is the study, trial, decision or material the
+value belongs to, copied from the answer. paper is the paper id the answer gives for it (e.g. "MED-07"), "" when
+none. quote is the whole sentence or line of the answer that states the value, copied character for character.
+Count every number the answer gives for what the question asks, including counts such as patients, sites,
+judges or samples when the question asks for them. Leave out years, paper ids and citation numbers. A sentence
+with two values gives two claims with the same quote (an estimate and its confidence bounds are three claims).
+An answer that says it cannot answer, or states no value, gives an empty list.
+Examples:
+question "For the ZIMOR-3 trial, what number is reported for patients randomised?"
+answer "The ZIMOR-3 trial randomised 210 patients (MED-01)." -> [{value_text: "210 patients", subject: "the ZIMOR-3
+  trial", paper: "MED-01", quote: <the whole sentence>}]
+question "What hazard ratio did the BRUMON-6 trial report for tukrapurtinib, with its 95% confidence interval?"
+answer "HR 0.64 (95% CI 0.46 to 0.91) [MED-03]" -> three claims (0.64, 0.46, 0.91), same quote.
+answer "No paper reports the number of sites for the KELAD-4 trial." -> []"""
+
+
 class ClaimList(BaseModel):
     claims: list[TextClaim] = []
 
@@ -92,10 +118,11 @@ def check(c: TextClaim, text: str) -> str | None:
     return None
 
 
-def read_claims(question: str, text: str, reader: Chat, qid: str) -> TextClaims:
-    """READ_CLAIMS + code checks; an unreadable reply is retried once (llm.py), then gives no claims."""
+def read_claims(question: str, text: str, reader: Chat, qid: str, instructions: str = READ_CLAIMS) -> TextClaims:
+    """READ_CLAIMS (or READ_CLAIMS_PF) + code checks; an unreadable reply is retried once (llm.py), then gives no
+    claims."""
     sha = hashlib.sha256(text.encode()).hexdigest()
-    got = reader.ask(READ_CLAIMS, {"question": question, "answer": text}, ClaimList)
+    got = reader.ask(instructions, {"question": question, "answer": text}, ClaimList)
     if got is None:
         return TextClaims(qid=qid, text_sha256=sha, model=reader.name,
                           dropped=[{"claim": None, "why": "unreadable reply"}])
@@ -128,16 +155,21 @@ def same_value(c: TextClaim, value: str, unit: str) -> bool:
     v = claim_value(c)
     if v is None or not value:
         return False
+    if unit == "":       # paperfactory rows: the number alone (units are field words such as "sites", "HR")
+        return values.same(values.Value(v.value, None, v.decimals, v.sign_basis, v.low, v.high, v.raw),
+                           values.seed_value(value, None)).verdict == values.Verdict.SAME  # type: ignore[arg-type]
     if unit == PP and v.unit == PERCENT:      # "-0.8 %" for an HbA1c change means percentage points
         v = values.Value(v.value, PP, v.decimals, v.sign_basis, v.low, v.high, v.raw)
     return values.same(v, values.seed_value(value, unit)).verdict == values.Verdict.SAME
 
 
 def targets(g: dict[str, Any], gold: Gold) -> list[dict[str, Any]]:
-    """The gold answer rows with a value: {row, paper, cells, value, unit (IRI of the fact's unit)}."""
-    return [{"row": r["row"], "paper": r["paper"], "cells": dict(r.get("cells") or {}), "value": str(r["value"]),
-             "unit": gold.facts[r["row"]]["unit"]} for r in g.get("answer", {}).get("table", [])
-            if str(r.get("value", ""))]
+    """The gold answer rows with a value: {row, paper, papers, cells, value, unit (IRI of the fact's unit; "" for a
+    paperfactory row: compared as a bare number)}."""
+    return [{"row": r["row"], "paper": r["paper"], "papers": r.get("papers", [r["paper"]]),
+             "cells": dict(r.get("cells") or {}), "value": str(r["value"]),
+             "unit": "" if gold.is_pf else gold.facts[r["row"]]["unit"]}
+            for r in g.get("answer", {}).get("table", []) if str(r.get("value", ""))]
 
 
 def varying(ts: list[dict[str, Any]]) -> list[str]:
@@ -150,7 +182,8 @@ class Matcher:
     def __init__(self, g: dict[str, Any], gold: Gold, judge_chat: Chat | None) -> None:
         slots = g.get("slots") or {}
         subj = [*(slots.get("subject") or []), *([slots["comparator"]] if slots.get("comparator") else [])]
-        self.subjects = [gold.names.get(s, s).lower() for s in subj if s != "placebo"]
+        names = {} if gold.is_pf else gold.names
+        self.subjects = [names.get(s, s).lower() for s in subj if s != "placebo"]
         cols = g.get("answer", {}).get("columns", [])
         cand = next((c for c in cols if c["key"] == "candidate"), None)
         self.candidate_slot = canon.slot(cand["label"]) if cand else ""
@@ -214,6 +247,8 @@ def score_question(g: dict[str, Any], rec: Record | None, tc: TextClaims | None,
         right = not claims
         return {**base, "score": 1.0 if right else 0.0, "exact": right, "said_not_reported": right,
                 "hallucination": bool(claims)}
+    if g["answer"].get("entities") is not None:
+        return {**base, **score_entities(g, rec.answer or "", gold)}
     if t == "list":
         gp = {r["paper"] for r in g["answer"].get("table", [])}
         named = _named_papers(rec, claims, gold.papers)
@@ -224,6 +259,8 @@ def score_question(g: dict[str, Any], rec: Record | None, tc: TextClaims | None,
                 "matched": {rid: gold.facts[rid]["paper"] in named for rid in g["row_ids"]}}
     ts = targets(g, gold)
     keys = varying(ts)
+    if gold.is_pf:     # one gold row per value; it may stand in several papers, so the paper is not checked
+        keys = [k for k in keys if k != "paper"]
     m = Matcher(g, gold, judge_chat)
     hit = {tg["row"]: False for tg in ts}
     useful = 0
@@ -240,6 +277,25 @@ def score_question(g: dict[str, Any], rec: Record | None, tc: TextClaims | None,
             "precision": round(p, 4), "targets": len(ts), "settings_checked": keys, "matched": hit,
             "per_claim": per_claim, "said_not_reported": not claims,
             "patient_group_verdicts": [{"label": k[0], "conditions": k[1], "verdict": v} for k, v in m.verdicts.items()]}
+
+
+def _names_in(text: str, names: list[str]) -> bool:
+    flat = _flat(text)
+    return any(re.search(rf"(?<![\w-]){re.escape(_flat(n))}(?![\w-])", flat) for n in names if n.strip())
+
+
+def score_entities(g: dict[str, Any], text: str, gold: Gold) -> dict[str, Any]:
+    """list / conflict questions answered by names (paperfactory): F1 of the gold entities the text names against
+    every entity of the same kinds it names (gold file "entities"). Code only."""
+    ents = gold.entities
+    want = {e["id"] for e in g["answer"]["entities"]}
+    kinds = {ents[e]["kind"] for e in want if e in ents}
+    named = {eid for eid, e in ents.items() if e["kind"] in kinds and _names_in(text, [e["label"], *e.get("alt", [])])}
+    r = len(want & named) / len(want) if want else 0.0
+    p = len(want & named) / len(named) if named else 0.0
+    return {"score": _f1(r, p), "exact": bool(want) and named == want, "recall": round(r, 4), "precision": round(p, 4),
+            "entities": sorted(named), "gold_entities": sorted(want),
+            "matched": {e["row"]: e["id"] in named for e in g["answer"]["entities"]}}
 
 
 # ---------------------------------------------------------------- run
@@ -262,7 +318,8 @@ def _totals(qs: dict[str, dict[str, Any]], golds: dict[str, dict[str, Any]]) -> 
                               [float(q["score"] == 1.0) for q in nr])}}
 
 
-def claims_for(rec: Record, g: dict[str, Any], reader: Chat, claims_dir: Path | None) -> TextClaims:
+def claims_for(rec: Record, g: dict[str, Any], reader: Chat, claims_dir: Path | None,
+               instructions: str = READ_CLAIMS) -> TextClaims:
     """<claims_dir>/<qid>/claims.json when it was read from the same text by the same model, else read anew (and
     saved there)."""
     text = rec.answer or ""
@@ -272,7 +329,7 @@ def claims_for(rec: Record, g: dict[str, Any], reader: Chat, claims_dir: Path | 
         old = TextClaims.model_validate_json(path.read_text(encoding="utf-8"))
         if old.text_sha256 == sha and old.model == reader.name:
             return old
-    tc = read_claims(g.get("question", ""), text, reader, rec.qid)
+    tc = read_claims(g.get("question", ""), text, reader, rec.qid, instructions)
     if path is not None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(tc.model_dump_json(indent=2) + "\n", encoding="utf-8")
@@ -285,7 +342,8 @@ def score(gold: Gold, records: dict[str, Record], qids: list[str], reader: Chat,
     qs: dict[str, dict[str, Any]] = {}
     for qid in [q for q in qids if q in gold.questions]:
         rec = records.get(qid)
-        tc = claims_for(rec, gold.questions[qid], reader, claims_dir) if rec and rec.answer is not None else None
+        tc = (claims_for(rec, gold.questions[qid], reader, claims_dir, READ_CLAIMS_PF if gold.is_pf else READ_CLAIMS)
+              if rec and rec.answer is not None else None)
         qs[qid] = score_question(gold.questions[qid], rec, tc, gold, judge_chat)
     system = system or next((r.system for r in records.values() if r.system), "")
     return {"version": VERSION, "system": system, "reader": reader.name, "judge": judge_chat.name,

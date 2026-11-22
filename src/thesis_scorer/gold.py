@@ -14,6 +14,8 @@ class Gold:
         values.use_units(file.units)
         self.file = file
         self.domain = file.domain
+        self.kind = file.kind
+        self.entities: dict[str, dict[str, Any]] = {k: e.model_dump() for k, e in file.entities.items()}
         self.names = dict(file.names)
         self.papers = list(file.papers)
         self.facts: dict[str, dict[str, Any]] = {k: f.model_dump() for k, f in file.facts.items()}
@@ -22,6 +24,11 @@ class Gold:
     @classmethod
     def load(cls, path: Path) -> Gold:
         return cls(load_gold(path))
+
+    @property
+    def is_pf(self) -> bool:
+        """A paperfactory gold: text score only (schema.py, kind)."""
+        return self.kind == "paperfactory"
 
     @cached_property
     def contexts(self) -> tuple[str, ...]:

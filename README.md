@@ -21,6 +21,10 @@ Used as the git submodule `services/thesis-scorer` of
 the character spans where each is written in its paper, the gold questions with their gold answers, the item
 names, the corpus paper ids and the unit table used to read numbers.
 
+A gold file of `kind: "paperfactory"` (invented papers with no seed graph) has no facts but an `entities` table
+(`{id: {kind, label, alt}}`): only the answer text is scored, with the paperfactory claim prompt, gold values
+compared as bare numbers in any of a row's `papers`, and list/conflict questions by entity names.
+
 `answers.jsonl` (one `Record` per question):
 
 ```json
