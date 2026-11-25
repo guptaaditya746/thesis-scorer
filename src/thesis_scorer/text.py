@@ -308,10 +308,18 @@ def _totals(qs: dict[str, dict[str, Any]], golds: dict[str, dict[str, Any]]) -> 
         if mine:
             per_type[t] = {"questions": len(mine), "l3_text": _mean([q["score"] for q in mine]),
                            "exact": sum(bool(q["exact"]) for q in mine)}
+    level = {qid: (golds[qid].get("spec") or {}).get("level") or "easy" for qid in qs}
+    by_level = {lv: _rate([q["score"] == 1.0 for qid, q in qs.items()
+                           if golds[qid]["type"] in NOT_REPORTED_TYPES and level[qid] == lv])
+                for lv in sorted({level[qid] for qid in qs if golds[qid]["type"] in NOT_REPORTED_TYPES})}
     return {"l3_text": _mean([q["score"] for q in ans]),
             "l3_text_exact": sum(bool(q["exact"]) for q in ans),
+            # every type counts the same, the not-reported ones included (25 Nov 2026: their share grew with the
+            # hard traps; a system that never reads scores 3/9 here, whatever the type sizes)
+            "l3_text_type_mean": _mean([row["l3_text"] for row in per_type.values()]),
             "text_not_reported": {"questions": len(nr), "accuracy": _rate([q["score"] == 1.0 for q in nr]),
-                                  "hallucination": _rate([q["hallucination"] for q in nr])},
+                                  "hallucination": _rate([q["hallucination"] for q in nr]),
+                                  "accuracy_by_level": by_level},
             "per_type": per_type,
             "intervals": {"l3_text": bootstrap.mean_interval([q["score"] for q in ans]),
                           "text_not_reported_accuracy": bootstrap.mean_interval(
@@ -357,6 +365,7 @@ def merge(ev: dict[str, Any], text: dict[str, Any]) -> dict[str, Any]:
     tt = text["totals"]
     tot = ev.setdefault("totals", {})
     tot["l3_text"], tot["l3_text_exact"] = tt["l3_text"], tt["l3_text_exact"]
+    tot["l3_text_type_mean"] = tt["l3_text_type_mean"]
     tot["text_not_reported"] = tt["text_not_reported"]
     for t, row in tt["per_type"].items():
         tot.setdefault("per_type", {}).setdefault(t, {})["l3_text"] = row["l3_text"]

@@ -117,3 +117,18 @@ def test_unreadable_claims_reply_gives_no_claims(gold: Gold) -> None:
     reader = Chat("m", send=fake_send(lambda b: "no json here"), cache=False)
     tc = text.read_claims("q", "It fell by 0.5 kg.", reader, "Q")
     assert tc.claims == [] and tc.dropped == [{"claim": None, "why": "unreadable reply"}] and reader.calls == 2
+
+
+def test_totals_type_mean_and_not_reported_by_level() -> None:
+    """25 Nov 2026: every type counts the same in l3_text_type_mean; not-reported accuracy split easy / hard."""
+    from thesis_scorer.text import _totals
+    golds = {"a": {"type": "lookup"}, "b": {"type": "lookup"}, "c": {"type": "absent"},
+             "d": {"type": "absent", "spec": {"level": "hard"}}}
+    qs = {"a": {"score": 1.0, "exact": True, "hallucination": None},
+          "b": {"score": 0.0, "exact": False, "hallucination": None},
+          "c": {"score": 1.0, "exact": True, "hallucination": False},
+          "d": {"score": 0.0, "exact": False, "hallucination": True}}
+    t = _totals(qs, golds)
+    assert t["l3_text"] == 0.5                       # answerable questions only, as before
+    assert t["l3_text_type_mean"] == 0.5             # lookup 0.5, absent 0.5
+    assert t["text_not_reported"]["accuracy_by_level"] == {"easy": 1.0, "hard": 0.0}
