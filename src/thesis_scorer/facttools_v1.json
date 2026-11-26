@@ -1,0 +1,202 @@
+{
+ "version": "facttools_v1",
+ "created": "2026-11-26",
+ "note": "Five fact-extraction tools shared by the paper-factory blind read-back and (later) evqa extraction. Every call has paper and quote. Names in the examples are made up and occur nowhere in the benchmark. The relation enum is filled in per field at run time (facttools.tools). Number fields are strings copied as written; code parses them. Behaviour-changing edits go to a new file (facttools_v2.json); keep this one.",
+ "tools": [
+  {
+   "name": "add_relation",
+   "when": "A sentence states that one named thing stands in one of the listed relations to another named thing.",
+   "fields": {
+    "paper": "the paper id given in the input",
+    "quote": "the shortest exact span of the section (one sentence or table row) that states the relation, copied character for character",
+    "subject": "the name of the thing that acts (the study, trial or decision), as written in the section",
+    "relation": "one relation from the list given in the input",
+    "object": "the name of the other thing, as written in the section"
+   },
+   "required": ["paper", "quote", "subject", "relation", "object"],
+   "properties": {
+    "subject": {"type": "string"},
+    "relation": {"type": "string", "enum": []},
+    "object": {"type": "string"}
+   },
+   "examples_by_field": {
+    "medicine": [
+     {"case": "normal", "text": "The Velor-2 trial found that bramacet lowered HbA1c.",
+      "calls": [{"tool": "add_relation", "paper": "P1", "quote": "The Velor-2 trial found that bramacet lowered HbA1c.", "subject": "the Velor-2 trial", "relation": "finds_benefit", "object": "bramacet"}]},
+     {"case": "confusing", "text": "Unlike Velor-2, the Kesto trial found no effect of bramacet.",
+      "calls": [{"tool": "add_relation", "paper": "P1", "quote": "Unlike Velor-2, the Kesto trial found no effect of bramacet.", "subject": "the Kesto trial", "relation": "finds_no_effect", "object": "bramacet"}],
+      "why": "only the Kesto trial is said to find no effect; Velor-2 is only a contrast"},
+     {"case": "missing", "text": "Bramacet has been studied widely.", "calls": [],
+      "why": "no study is named, so there is no relation; a statement without any name is not extracted by this tool"}
+    ],
+    "llm": [
+     {"case": "normal", "text": "The Quill study reported that Orrin prompting raised accuracy over the baseline.",
+      "calls": [{"tool": "add_relation", "paper": "P1", "quote": "The Quill study reported that Orrin prompting raised accuracy over the baseline.", "subject": "the Quill study", "relation": "reports_gain", "object": "Orrin prompting"}]},
+     {"case": "confusing", "text": "The Pemba study re-ran the Quill setup but could not reproduce its gain from Orrin prompting.",
+      "calls": [{"tool": "add_relation", "paper": "P1", "quote": "The Pemba study re-ran the Quill setup but could not reproduce its gain from Orrin prompting.", "subject": "the Pemba study", "relation": "fails_to_replicate", "object": "the Quill study"}],
+      "why": "the gain belongs to the Quill study, stated elsewhere; this sentence states the failed replication"},
+     {"case": "missing", "text": "Orrin prompting is popular for reasoning tasks.", "calls": [],
+      "why": "no study and no listed relation"}
+    ],
+    "materials": [
+     {"case": "normal", "text": "The Tarsk study reported higher yield strength for alloy Wenlo-4.",
+      "calls": [{"tool": "add_relation", "paper": "P1", "quote": "The Tarsk study reported higher yield strength for alloy Wenlo-4.", "subject": "the Tarsk study", "relation": "reports_improvement", "object": "alloy Wenlo-4"}]},
+     {"case": "confusing", "text": "Whereas Tarsk saw gains, the Brisa study found that alloy Wenlo-4 cracked earlier.",
+      "calls": [{"tool": "add_relation", "paper": "P1", "quote": "Whereas Tarsk saw gains, the Brisa study found that alloy Wenlo-4 cracked earlier.", "subject": "the Brisa study", "relation": "reports_degradation", "object": "alloy Wenlo-4"},
+                {"tool": "add_relation", "paper": "P1", "quote": "Whereas Tarsk saw gains, the Brisa study found that alloy Wenlo-4 cracked earlier.", "subject": "Tarsk", "relation": "reports_improvement", "object": "alloy Wenlo-4"}],
+      "why": "one sentence can state two relations: one call each"},
+     {"case": "missing", "text": "Wenlo-4 is a titanium alloy.", "calls": [],
+      "why": "a property of one thing is not a relation (use add_attr)"}
+    ],
+    "law": [
+     {"case": "normal", "text": "In Mavet v. Corlan Bank the court relied on Section 12 of the Hollin Data Act.",
+      "calls": [{"tool": "add_relation", "paper": "P1", "quote": "In Mavet v. Corlan Bank the court relied on Section 12 of the Hollin Data Act.", "subject": "Mavet v. Corlan Bank", "relation": "relies_on", "object": "Section 12 of the Hollin Data Act"}]},
+     {"case": "confusing", "text": "Dresk v. Ulma Media declined to follow Mavet, noting that the facts there involved a bank.",
+      "calls": [{"tool": "add_relation", "paper": "P1", "quote": "Dresk v. Ulma Media declined to follow Mavet, noting that the facts there involved a bank.", "subject": "Dresk v. Ulma Media", "relation": "distinguishes", "object": "Mavet"}],
+      "why": "not following a decision because its facts differ is distinguishing, not rejecting"},
+     {"case": "missing", "text": "Courts have long debated Section 12.", "calls": [],
+      "why": "no decision is named"}
+    ]
+   }
+  },
+  {
+   "name": "add_attr",
+   "when": "A sentence states one property of one named thing: a count, size, duration, place, class or other single value.",
+   "fields": {
+    "paper": "the paper id given in the input",
+    "quote": "the shortest exact span of the section that states the value, copied character for character",
+    "subject": "the name of the thing the value belongs to, as written",
+    "attr": "what the value measures, in a few plain words (e.g. patients enrolled, sites, drug class)",
+    "value": "the value exactly as written (a number like 1,234 or 65.2%, or words like SGLT2 inhibitor)",
+    "unit": "the unit as written, if any (e.g. patients, weeks, %); leave out when there is none"
+   },
+   "required": ["paper", "quote", "subject", "attr", "value"],
+   "properties": {
+    "subject": {"type": "string"},
+    "attr": {"type": "string"},
+    "value": {"type": "string"},
+    "unit": {"type": "string"}
+   },
+   "examples": [
+    {"case": "normal", "text": "Velor-2 enrolled 210 patients at 51 sites.",
+     "calls": [{"tool": "add_attr", "paper": "P1", "quote": "Velor-2 enrolled 210 patients at 51 sites.", "subject": "Velor-2", "attr": "patients enrolled", "value": "210", "unit": "patients"},
+               {"tool": "add_attr", "paper": "P1", "quote": "Velor-2 enrolled 210 patients at 51 sites.", "subject": "Velor-2", "attr": "sites", "value": "51", "unit": "sites"}],
+     "why": "two values: two calls"},
+    {"case": "confusing", "text": "The two trials enrolled 410 patients in total.",
+     "calls": [{"tool": "add_custom", "paper": "P1", "quote": "The two trials enrolled 410 patients in total.", "statement": "The two trials enrolled 410 patients in total.", "names": [], "numbers": [{"value": "410", "unit": "patients"}], "why_no_tool": "the value belongs to a group of things, not to one named thing"}],
+     "why": "a total over several things has no single subject"},
+    {"case": "missing", "text": "Enrolment in the Quill study was modest.", "calls": [],
+     "why": "no value is stated"}
+   ]
+  },
+  {
+   "name": "add_effect",
+   "when": "A sentence or table row reports the measured result of one named study for one named treatment, method or material: an effect estimate with its confidence interval, or a score before and after.",
+   "fields": {
+    "paper": "the paper id given in the input",
+    "quote": "the shortest exact span (sentence or table row) that holds the numbers, copied character for character",
+    "subject": "the name of the study or trial that measured the result",
+    "object": "the name of the treatment, method or material that was tested",
+    "relation": "optional: one relation from the list, only if the same span states it",
+    "measure": "optional: what was measured (e.g. hazard ratio, accuracy, yield strength)",
+    "estimate": "the effect estimate as written",
+    "ci_low": "the lower bound of the confidence interval as written",
+    "ci_high": "the upper bound of the confidence interval as written",
+    "baseline": "the score without the treatment or method (the comparison value) as written",
+    "with": "the score with the treatment or method as written",
+    "unit": "optional: the unit as written (e.g. HR, %, MPa)"
+   },
+   "required": ["paper", "quote", "subject"],
+   "at_least_one_of": ["estimate", "ci_low", "ci_high", "baseline", "with"],
+   "properties": {
+    "subject": {"type": "string"},
+    "object": {"type": "string"},
+    "relation": {"type": "string", "enum": []},
+    "measure": {"type": "string"},
+    "estimate": {"type": "string"},
+    "ci_low": {"type": "string"},
+    "ci_high": {"type": "string"},
+    "baseline": {"type": "string"},
+    "with": {"type": "string"},
+    "unit": {"type": "string"}
+   },
+   "examples": [
+    {"case": "normal", "text": "In Velor-2, bramacet gave a hazard ratio of 0.98 (95% CI 0.52-1.41).",
+     "calls": [{"tool": "add_effect", "paper": "P1", "quote": "In Velor-2, bramacet gave a hazard ratio of 0.98 (95% CI 0.52-1.41).", "subject": "Velor-2", "object": "bramacet", "measure": "hazard ratio", "estimate": "0.98", "ci_low": "0.52", "ci_high": "1.41", "unit": "HR"}]},
+    {"case": "confusing", "text": "With Orrin prompting, the Quill study's accuracy rose from 63.5% to 65.2%.",
+     "calls": [{"tool": "add_effect", "paper": "P1", "quote": "With Orrin prompting, the Quill study's accuracy rose from 63.5% to 65.2%.", "subject": "the Quill study", "object": "Orrin prompting", "measure": "accuracy", "baseline": "63.5%", "with": "65.2%", "unit": "%"}],
+     "why": "a before and after pair goes into baseline and with, copied with the % sign; the difference is not computed"},
+    {"case": "missing", "text": "For alloy Wenlo-4 the Tarsk study gave a 95% CI of 12.1 to 30.4 MPa.",
+     "calls": [{"tool": "add_effect", "paper": "P1", "quote": "For alloy Wenlo-4 the Tarsk study gave a 95% CI of 12.1 to 30.4 MPa.", "subject": "the Tarsk study", "object": "alloy Wenlo-4", "ci_low": "12.1", "ci_high": "30.4", "unit": "MPa"}],
+     "why": "no estimate is stated, so only the bounds are given; nothing is filled in"}
+   ]
+  },
+  {
+   "name": "add_pool",
+   "when": "A sentence or table row reports a pooled (meta-analysis) result that combines several studies for one named treatment, method or material.",
+   "fields": {
+    "paper": "the paper id given in the input",
+    "quote": "the shortest exact span that holds the pooled numbers, copied character for character",
+    "subject": "the name of the treatment, method or material the studies were pooled for",
+    "studies": "the names of the pooled studies, as written; an empty list when they are not named in the quote",
+    "measure": "optional: what was pooled (e.g. hazard ratio, accuracy difference)",
+    "estimate": "the pooled estimate as written",
+    "ci_low": "the lower bound of its confidence interval as written",
+    "ci_high": "the upper bound as written",
+    "i2": "the I-squared heterogeneity as written (a percentage between 0 and 100)",
+    "unit": "optional: the unit as written"
+   },
+   "required": ["paper", "quote", "subject"],
+   "at_least_one_of": ["estimate", "ci_low", "ci_high", "i2"],
+   "properties": {
+    "subject": {"type": "string"},
+    "studies": {"type": "array", "items": {"type": "string"}},
+    "measure": {"type": "string"},
+    "estimate": {"type": "string"},
+    "ci_low": {"type": "string"},
+    "ci_high": {"type": "string"},
+    "i2": {"type": "string"},
+    "unit": {"type": "string"}
+   },
+   "examples": [
+    {"case": "normal", "text": "Pooling Velor-2 and Kesto, the hazard ratio for bramacet was 0.75 (0.55-1.02), I² = 41%.",
+     "calls": [{"tool": "add_pool", "paper": "P1", "quote": "Pooling Velor-2 and Kesto, the hazard ratio for bramacet was 0.75 (0.55-1.02), I² = 41%.", "subject": "bramacet", "studies": ["Velor-2", "Kesto"], "measure": "hazard ratio", "estimate": "0.75", "ci_low": "0.55", "ci_high": "1.02", "i2": "41%", "unit": "HR"}]},
+    {"case": "confusing", "text": "In our meta-analysis, the Tarsk study alone gave a gain of 18.2 MPa for alloy Wenlo-4.",
+     "calls": [{"tool": "add_effect", "paper": "P1", "quote": "In our meta-analysis, the Tarsk study alone gave a gain of 18.2 MPa for alloy Wenlo-4.", "subject": "the Tarsk study", "object": "alloy Wenlo-4", "measure": "gain", "estimate": "18.2", "unit": "MPa"}],
+     "why": "one study's own result is an effect, even inside a meta-analysis section"},
+    {"case": "missing", "text": "Across the included studies, the pooled accuracy difference for Orrin prompting was 1.9 points.",
+     "calls": [{"tool": "add_pool", "paper": "P1", "quote": "Across the included studies, the pooled accuracy difference for Orrin prompting was 1.9 points.", "subject": "Orrin prompting", "studies": [], "measure": "accuracy difference", "estimate": "1.9", "unit": "points"}],
+     "why": "the studies are not named here, so studies is empty"}
+   ]
+  },
+  {
+   "name": "add_custom",
+   "when": "Only when no other tool fits: a factual statement about named things that is not a listed relation, a single property, an effect or a pooled result; also a factual statement with no names at all.",
+   "fields": {
+    "paper": "the paper id given in the input",
+    "quote": "the shortest exact span that states it, copied character for character",
+    "statement": "the fact in one plain sentence",
+    "names": "every name of a study, treatment, method, material, decision, law or court in the statement, as written; empty if none",
+    "numbers": "every number in the statement, each with its unit as written; empty if none",
+    "why_no_tool": "optional: in a few words, why no other tool fits"
+   },
+   "required": ["paper", "quote", "statement", "names", "numbers"],
+   "properties": {
+    "statement": {"type": "string"},
+    "names": {"type": "array", "items": {"type": "string"}},
+    "numbers": {"type": "array", "items": {"type": "object", "properties": {"value": {"type": "string"}, "unit": {"type": "string"}}, "required": ["value"], "additionalProperties": false}},
+    "why_no_tool": {"type": "string"}
+   },
+   "examples": [
+    {"case": "normal", "text": "Velor-2 was stopped early in 2021.",
+     "calls": [{"tool": "add_custom", "paper": "P1", "quote": "Velor-2 was stopped early in 2021.", "statement": "Velor-2 was stopped early in 2021.", "names": ["Velor-2"], "numbers": [{"value": "2021", "unit": "year"}], "why_no_tool": "an event, not a relation, property or result"}]},
+    {"case": "confusing", "text": "The Kesto trial copied the dosing schedule of Velor-2.",
+     "calls": [{"tool": "add_custom", "paper": "P1", "quote": "The Kesto trial copied the dosing schedule of Velor-2.", "statement": "The Kesto trial used the dosing schedule of Velor-2.", "names": ["the Kesto trial", "Velor-2"], "numbers": [], "why_no_tool": "the relation is not in the list"}],
+     "why": "two named things, but the relation between them is not one of the listed relations"},
+    {"case": "missing", "text": "Most trials of this drug class enrol adults over 50.",
+     "calls": [{"tool": "add_custom", "paper": "P1", "quote": "Most trials of this drug class enrol adults over 50.", "statement": "Most trials of this drug class enrol adults over 50.", "names": [], "numbers": [{"value": "50", "unit": "years"}], "why_no_tool": "general background without names"}],
+     "why": "a factual statement without names is still recorded; code sorts it as background"}
+   ]
+  }
+ ]
+}
