@@ -1,0 +1,93 @@
+{
+ "format": "paperbuilder.paper/1",
+ "paper": "P2",
+ "title": "Deeper Re-ranking with FlexRank",
+ "authors": [
+  "J. Kiesel"
+ ],
+ "year": 2026,
+ "venue": "ECIR",
+ "plan_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "writer": {
+  "model": "claude-haiku-5-5",
+  "prompt": "fixture (hand-written)"
+ },
+ "status": "ok",
+ "problems": [],
+ "repairs": [],
+ "text": "# Deeper Re-ranking with FlexRank\n\n## Abstract\n\nWe study FlexRank when it re-ranks a deeper candidate list and on a second collection.\n\n## Results\n\nWith the top 1000 BM25 results of TREC DL 2019, FlexRank scores an nDCG@10 of 0.689, while BM25 stays at 0.506.\n\nOn Robust04 we report only early precision: FlexRank reaches an MRR@10 of 0.512.\n",
+ "paragraphs": [],
+ "spans": [
+  {
+   "kind": "fact",
+   "id": "R3",
+   "part": null,
+   "form": "sentence",
+   "section": "results",
+   "paragraph": "results-1",
+   "level": "explicit",
+   "questions": [],
+   "start": 148,
+   "end": 259
+  },
+  {
+   "kind": "fact",
+   "id": "R4",
+   "part": null,
+   "form": "sentence",
+   "section": "results",
+   "paragraph": "results-1",
+   "level": "explicit",
+   "questions": [],
+   "start": 148,
+   "end": 259
+  },
+  {
+   "kind": "fact",
+   "id": "R5",
+   "part": null,
+   "form": "sentence",
+   "section": "results",
+   "paragraph": "results-1",
+   "level": "explicit",
+   "questions": [],
+   "start": 305,
+   "end": 341
+  }
+ ],
+ "numbers": [
+  {
+   "placeholder": "N-1",
+   "fact": "R3",
+   "field": "value",
+   "section": "results",
+   "paragraph": "results-1",
+   "start": 226,
+   "end": 231
+  },
+  {
+   "placeholder": "N-2",
+   "fact": "R4",
+   "field": "value",
+   "section": "results",
+   "paragraph": "results-1",
+   "start": 253,
+   "end": 258
+  },
+  {
+   "placeholder": "N-3",
+   "fact": "R5",
+   "field": "value",
+   "section": "results",
+   "paragraph": "results-1",
+   "start": 335,
+   "end": 340
+  }
+ ],
+ "references": [
+  {
+   "number": 1,
+   "paper": "P1"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "format": "export-1",
+ "counts": {
+  "papers": 2,
+  "facts": 6,
+  "questions": 3,
+  "by_split": {
+   "practice": 1,
+   "locked": 2
+  },
+  "by_type": {
+   "lookup": 1,
+   "effect": 1,
+   "near_miss": 1
+  }
+ },
+ "checks": [
+  "no_pfbench",
+  "questions",
+  "gold_recomputed",
+  "papers",
+  "placed",
+  "one_value",
+  "absent_search"
+ ],
+ "writers": [
+  "claude-haiku-5-5"
+ ],
+ "seed_sha256": {
+  "facts.jsonl": "92a05a912f6afe489ab9adc9e1efb17ba82b10bd4c7b3317bf8a0c09dee519ce",
+  "papers/P1.json": "52c27d495d01d37b1e770e5fef90694e8d3bcc700286c88e24345346d1af2f92",
+  "papers/P1.md": "f1ff3fc562ebb013bc860e803c2a04ffe1e5e29fd0f54a79611f70d466604db6",
+  "papers/P2.json": "c452b6cab9e4d323e0c25f63bce043ba1f6a02eef59aad0edfb9b7dc9ff3ff01",
+  "papers/P2.md": "13184fe9303e1f5a105dc5db94e8e275ff6dec45837444e41e404c6f541f9271",
+  "world.json": "0adf0327cd1db5b934b24e1a35284c458cf73ad6a6813117bd73f826a48ff6d6"
+ },
+ "dataset_sha256": {
+  "gold.jsonl": "65cca15c536a1a9d67741eecb62ee764531acb54ed2d611c618a30194bfd8509",
+  "questions.jsonl": "90dd0445720b70c1e1f020d6aac82c9414e9777f646b92b60f8e49241cb677c0"
+ }
+}

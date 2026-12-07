@@ -4,6 +4,12 @@
     thesis-scorer judge-labels GOLD ANSWERS [--judge M] [--out f.json]
     thesis-scorer judge-population GOLD ANSWERS [--judge M] [--out f.json]
     thesis-scorer compare BASE.json OTHER.json [--key l3_text]      paired bootstrap of a per-question score
+    thesis-scorer webis-gold DATASET_DIR SEED_DIR --out gold.json [--split practice|locked]
+    thesis-scorer baseline {always-not-reported,no-papers} GOLD --out answers.jsonl [--model M]
+    thesis-scorer agreement REPORT.json LABELS.json      judge vs hand labels {qid: true|false}
+
+A webis gold (kind "webis") is always scored with its reader (webis.py; --reader, default Haiku through the Claude
+gateway); `score` then prints counts with 95% intervals.
 """
 from __future__ import annotations
 
@@ -13,9 +19,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from thesis_scorer import api, bootstrap, judge, structured, text
+from thesis_scorer import api, baselines, bootstrap, judge, structured, text, webis
 from thesis_scorer.gold import Gold
-from thesis_scorer.llm import Chat
+from thesis_scorer.llm import HAIKU, Chat
 from thesis_scorer.schema import load_records
 
 
@@ -32,6 +38,14 @@ def _qids(a: argparse.Namespace) -> list[str] | None:
 
 def cmd_score(a: argparse.Namespace) -> int:
     kw: dict[str, Any] = {}
+    gold = Gold.load(a.gold)
+    if gold.is_webis:
+        out = api.score(gold, load_records(a.answers), _qids(a), reader=Chat(a.reader))
+        if a.out is not None:
+            a.out.parent.mkdir(parents=True, exist_ok=True)
+            a.out.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+        print("\n".join(webis.summary(out)))
+        return 0
     if a.text:
         kw = {"reader": Chat(a.reader), "judge": Chat(a.judge), "claims_dir": a.claims_dir}
     out = api.score_files(a.gold, a.answers, _qids(a), **kw)
@@ -71,6 +85,30 @@ def paired(base: dict[str, Any], other: dict[str, Any], key: str) -> dict[str, A
             "may_be_noise": bootstrap.contains_zero(iv), "method": bootstrap.METHOD}
 
 
+def cmd_webis_gold(a: argparse.Namespace) -> int:
+    out = webis.gold_file(a.dataset_dir, a.seed_dir, a.split)
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{a.out}: {len(out['questions'])} questions, {len(out['facts'])} facts")
+    return 0
+
+
+def cmd_baseline(a: argparse.Namespace) -> int:
+    qs = [{"qid": q.qid, "question": q.question} for q in Gold.load(a.gold).file.questions]
+    recs = baselines.always_not_reported(qs) if a.kind == "always-not-reported" else \
+        baselines.no_papers(qs, Chat(a.model))
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text("".join(r.model_dump_json() + "\n" for r in recs), encoding="utf-8")
+    print(f"{a.out}: {len(recs)} answers ({a.kind})")
+    return 0
+
+
+def cmd_agreement(a: argparse.Namespace) -> int:
+    rep, labels = (json.loads(Path(p).read_text(encoding="utf-8")) for p in (a.report, a.labels))
+    _write(webis.agreement(rep, labels), None)
+    return 0
+
+
 def cmd_compare(a: argparse.Namespace) -> int:
     base, other = (json.loads(Path(p).read_text(encoding="utf-8")) for p in (a.base, a.other))
     _write(paired(base, other, a.key), None)
@@ -105,6 +143,22 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("other", type=Path)
     c.add_argument("--key", default="l3_text", help="l3_text (every system) or l3 (structured systems)")
     c.set_defaults(fn=cmd_compare)
+    w = sub.add_parser("webis-gold", help="the scorer's gold file from the paper-factory Webis export")
+    w.add_argument("dataset_dir", type=Path, help="data/dataset/webis (questions.jsonl, gold.jsonl)")
+    w.add_argument("seed_dir", type=Path, help="data/seed/webis (world.json, facts.jsonl)")
+    w.add_argument("--split", choices=["practice", "locked"], default=None, help="keep one split (default: all)")
+    w.add_argument("--out", type=Path, required=True)
+    w.set_defaults(fn=cmd_webis_gold)
+    b = sub.add_parser("baseline", help="answers of a floor baseline (baselines.py)")
+    b.add_argument("kind", choices=["always-not-reported", "no-papers"])
+    b.add_argument("gold", type=Path)
+    b.add_argument("--out", type=Path, required=True)
+    b.add_argument("--model", default=HAIKU, help=f"no-papers model (default {HAIKU}, Claude gateway)")
+    b.set_defaults(fn=cmd_baseline)
+    g = sub.add_parser("agreement", help="judge vs hand labels of a webis report")
+    g.add_argument("report", type=Path)
+    g.add_argument("labels", type=Path, help="JSON {qid: true|false}")
+    g.set_defaults(fn=cmd_agreement)
     return p
 
 

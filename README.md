@@ -60,9 +60,25 @@ uv run thesis-scorer compare base-report.json other-report.json --key l3_text   
 uv run pytest
 ```
 
-Model calls (`--text`, `judge-labels`, `judge-population`) go to `LITELLM_BASE_URL` (default
-`http://127.0.0.1:4100/v1`, model-queue) with header `X-Caller: thesis-scorer`; key from `LITELLM_MASTER_KEY`,
-never logged. Replies are cached in `SCORER_CACHE` (default `~/.cache/thesis-scorer`).
+Model calls (`--text`, `judge-labels`, `judge-population`, webis scoring, the no-papers baseline): the default
+model is Claude Haiku (`claude-haiku-5-5`), sent to the Claude gateway (`CLAUDE_GATEWAY_URL`, default
+`http://127.0.0.1:4199/v1`; thesis-research-agent `backend/evqa/claude_gateway.py`). Any other model name goes to
+`LITELLM_BASE_URL` (default `http://127.0.0.1:4100/v1`, model-queue) with header `X-Caller: thesis-scorer`; key from
+`LITELLM_MASTER_KEY`, never logged. Replies are cached in `SCORER_CACHE` (default `~/.cache/thesis-scorer`).
+
+## Webis made-up papers (gold kind `webis`)
+
+```sh
+uv run thesis-scorer webis-gold data/dataset/webis data/seed/webis --out gold.json [--split locked]
+uv run thesis-scorer baseline always-not-reported gold.json --out nr.jsonl      # code only
+uv run thesis-scorer baseline no-papers gold.json --out closed.jsonl            # Haiku, closed book
+uv run thesis-scorer score gold.json answers.jsonl --out report.json            # counts with 95% intervals
+uv run thesis-scorer agreement report.json hand-labels.json                     # judge vs hand labels
+```
+
+Rules (values, effect verdicts and study counts, best winner, trend direction, list entities, not-reported,
+cited papers): module doc of [`webis.py`](src/thesis_scorer/webis.py). The report names the judge and the paper
+writers and says when they are the same model.
 
 Python API:
 

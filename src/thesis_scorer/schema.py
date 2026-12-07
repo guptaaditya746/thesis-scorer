@@ -7,6 +7,9 @@ Gold file (one per domain and split; `GoldFile`):
              "paperfactory": no seed graph (facts is empty). Only the answer text is scored (text.py), with the
              paperfactory claim-reading prompt; gold rows are bare numbers (unit "") that may stand in several
              papers (row "papers"), and list/conflict questions with answer "entities" are scored by names.
+             "webis": the made-up Webis IR papers (paper-factory export, data/dataset/webis). Made by
+             webis.gold_file from the export; each question's answer is the export's gold answer plus "papers";
+             scored by webis.py only (values, verdicts, study counts, winners, trend directions, cited papers).
   units      {unit IRI: {symbol, words, multiplier, dimension}}: how numbers and units are read (values.py)
   names      {item key: label}: the names the gold slots use (subjects, comparators)
   papers     every paper id of the corpus (list questions: paper ids named in an answer text)
@@ -16,6 +19,7 @@ Gold file (one per domain and split; `GoldFile`):
              each one is written (l0_spans; empty when it could not be placed)
   questions  [GoldQuestion]: qid, type, question text, slots, gold answer, gold fact ids (row_ids)
   data       {name: sha256}: hashes of the data the gold was made from (copied into the report)
+  writers    the models that wrote the papers (webis), so a report can say when the judge is the same model
 
 Answers file (JSONL, one `Record` per question; the same for every system):
   qid, system
@@ -89,7 +93,7 @@ class Entity(_Open):
 class GoldFile(BaseModel):
     format: Literal["thesis-scorer/gold-1"] = GOLD_FORMAT
     domain: str
-    kind: Literal["seed", "paperfactory"] = "seed"
+    kind: Literal["seed", "paperfactory", "webis"] = "seed"
     split: str | None = None
     units: dict[str, dict[str, Any]]
     names: dict[str, str] = {}
@@ -98,6 +102,7 @@ class GoldFile(BaseModel):
     facts: dict[str, Fact] = {}
     questions: list[GoldQuestion]
     data: dict[str, str] = {}
+    writers: list[str] = []
 
 
 # ---------------------------------------------------------------- answers

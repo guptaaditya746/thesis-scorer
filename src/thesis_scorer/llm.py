@@ -1,6 +1,7 @@
-"""One model behind an OpenAI-compatible URL (LiteLLM or model-queue), asked for one JSON object of a fixed shape.
+"""One model behind an OpenAI-compatible URL, asked for one JSON object of a fixed shape.
 
-    chat = Chat("orch-model")                 # LITELLM_BASE_URL (default model-queue), LITELLM_MASTER_KEY
+    chat = Chat(HAIKU)                        # a Claude model: the Claude gateway (CLAUDE_GATEWAY_URL, default :4199)
+    chat = Chat("orch-model")                 # any other: LITELLM_BASE_URL (default model-queue), LITELLM_MASTER_KEY
     got = chat.ask(INSTRUCTIONS, {"label": ..., "conditions": ...}, LabelVerdict)   # LabelVerdict or None
 
 Each call sends the instructions as the system message and the inputs as one JSON user message, with the output
@@ -22,6 +23,10 @@ from typing import Any, TypeVar
 from pydantic import BaseModel, ValidationError
 
 DEFAULT_BASE_URL = "http://127.0.0.1:4100/v1"   # model-queue in front of LiteLLM
+# Dec 2026: the only model is Claude Haiku, served by the Claude gateway (thesis-research-agent
+# backend/evqa/claude_gateway.py, OpenAI-compatible); it refuses Qwen aliases, so a record never names the wrong model.
+HAIKU = "claude-haiku-5-5"
+GATEWAY_URL = "http://127.0.0.1:4199/v1"
 CALLER = "thesis-scorer"
 RETRY_TEMPERATURE = 0.7
 MAX_TOKENS = 4096
@@ -33,8 +38,16 @@ def default_cache() -> Path:
     return Path(os.environ.get("SCORER_CACHE") or Path.home() / ".cache" / "thesis-scorer")
 
 
+def base_url_for(model: str) -> str:
+    """Where a model is served: Claude models at the Claude gateway (CLAUDE_GATEWAY_URL, default GATEWAY_URL), the
+    rest at LITELLM_BASE_URL (default DEFAULT_BASE_URL)."""
+    if model.startswith("claude"):
+        return os.environ.get("CLAUDE_GATEWAY_URL") or GATEWAY_URL
+    return os.environ.get("LITELLM_BASE_URL") or DEFAULT_BASE_URL
+
+
 def openai_send(base_url: str | None = None) -> Send:
-    """A sender over the openai client: body -> reply text."""
+    """A sender over the openai client: body -> reply text (base_url default: base_url_for the body's model)."""
     from openai import OpenAI
 
     client: OpenAI | None = None
@@ -42,7 +55,7 @@ def openai_send(base_url: str | None = None) -> Send:
     def send(body: dict[str, Any]) -> str:
         nonlocal client
         if client is None:
-            client = OpenAI(base_url=base_url or os.environ.get("LITELLM_BASE_URL") or DEFAULT_BASE_URL,
+            client = OpenAI(base_url=base_url or base_url_for(str(body.get("model", ""))),
                             api_key=os.environ.get("LITELLM_MASTER_KEY") or "none",
                             default_headers={"X-Caller": CALLER}, timeout=600, max_retries=3)
         out = client.chat.completions.create(**body)

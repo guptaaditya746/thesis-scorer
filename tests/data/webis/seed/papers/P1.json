@@ -1,0 +1,113 @@
+{
+ "format": "paperbuilder.paper/1",
+ "paper": "P1",
+ "title": "FlexRank: Learning When to Stop Re-ranking",
+ "authors": [
+  "A. Weber"
+ ],
+ "year": 2025,
+ "venue": "SIGIR",
+ "plan_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "writer": {
+  "model": "claude-haiku-5-5",
+  "prompt": "fixture (hand-written)"
+ },
+ "status": "ok",
+ "problems": [],
+ "repairs": [],
+ "text": "# FlexRank: Learning When to Stop Re-ranking\n\n## Abstract\n\nWe present FlexRank, a cross-encoder re-ranker that learns when further re-ranking stops paying off.\n\n## Experimental Setup\n\nWe re-rank the top 100 BM25 results of TREC DL 2019 and report nDCG@10, averaged over five runs.\n\n## Results\n\nOn TREC DL 2019, FlexRank reaches an nDCG@10 of 0.672, against 0.506 for BM25 alone.\n\n| Method | nDCG@10 |\n|---|---:|\n| BM25 | 0.506 |\n| FlexRank | 0.672 |\n\nTable 1: Re-ranking the top 100 BM25 results of TREC DL 2019.\n",
+ "paragraphs": [],
+ "spans": [
+  {
+   "kind": "fact",
+   "id": "R1",
+   "part": null,
+   "form": "sentence",
+   "section": "results",
+   "paragraph": "results-1",
+   "level": "explicit",
+   "questions": [],
+   "start": 294,
+   "end": 378
+  },
+  {
+   "kind": "fact",
+   "id": "R2",
+   "part": null,
+   "form": "sentence",
+   "section": "results",
+   "paragraph": "results-1",
+   "level": "explicit",
+   "questions": [],
+   "start": 294,
+   "end": 378
+  },
+  {
+   "kind": "fact",
+   "id": "R1",
+   "part": null,
+   "form": "table",
+   "section": "results",
+   "paragraph": "results-1",
+   "level": "explicit",
+   "questions": [],
+   "start": 429,
+   "end": 449,
+   "table": "T1"
+  },
+  {
+   "kind": "fact",
+   "id": "R2",
+   "part": null,
+   "form": "table",
+   "section": "results",
+   "paragraph": "results-1",
+   "level": "explicit",
+   "questions": [],
+   "start": 412,
+   "end": 428,
+   "table": "T1"
+  }
+ ],
+ "numbers": [
+  {
+   "placeholder": "N-1",
+   "fact": "R1",
+   "field": "value",
+   "section": "results",
+   "paragraph": "results-1",
+   "start": 342,
+   "end": 347
+  },
+  {
+   "placeholder": "N-2",
+   "fact": "R2",
+   "field": "value",
+   "section": "results",
+   "paragraph": "results-1",
+   "start": 357,
+   "end": 362
+  },
+  {
+   "placeholder": "N-3",
+   "fact": "R1",
+   "field": "value",
+   "section": "results",
+   "paragraph": "results-1",
+   "start": 442,
+   "end": 447,
+   "table": "T1"
+  },
+  {
+   "placeholder": "N-4",
+   "fact": "R2",
+   "field": "value",
+   "section": "results",
+   "paragraph": "results-1",
+   "start": 421,
+   "end": 426,
+   "table": "T1"
+  }
+ ],
+ "references": []
+}

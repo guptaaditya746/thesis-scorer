@@ -1,0 +1,253 @@
+{
+ "format": "paperbuilder.world/1",
+ "dataset": "webis-fixture",
+ "seed": 7,
+ "schema": {
+  "kinds": {},
+  "result_about": [
+   "method",
+   "baseline"
+  ],
+  "measure_kind": "measure"
+ },
+ "entities": {
+  "E1": {
+   "id": "E1",
+   "kind": "method",
+   "name": "FlexRank",
+   "aliases": [],
+   "fields": {},
+   "new": true
+  },
+  "E2": {
+   "id": "E2",
+   "kind": "baseline",
+   "name": "BM25",
+   "aliases": [],
+   "fields": {},
+   "new": false
+  },
+  "E3": {
+   "id": "E3",
+   "kind": "dataset",
+   "name": "TREC DL 2019",
+   "aliases": [
+    "DL19",
+    "TREC Deep Learning 2019"
+   ],
+   "fields": {},
+   "new": false
+  },
+  "E4": {
+   "id": "E4",
+   "kind": "dataset",
+   "name": "Robust04",
+   "aliases": [],
+   "fields": {},
+   "new": false
+  },
+  "E5": {
+   "id": "E5",
+   "kind": "measure",
+   "name": "nDCG@10",
+   "aliases": [],
+   "fields": {
+    "higher_is_better": true
+   },
+   "new": false
+  },
+  "E6": {
+   "id": "E6",
+   "kind": "measure",
+   "name": "MRR@10",
+   "aliases": [],
+   "fields": {
+    "higher_is_better": true
+   },
+   "new": false
+  }
+ },
+ "papers": {
+  "P1": {
+   "id": "P1",
+   "title": "FlexRank: Learning When to Stop Re-ranking",
+   "authors": [
+    "A. Weber"
+   ],
+   "year": 2025,
+   "venue": "SIGIR",
+   "studies": [
+    "S1"
+   ],
+   "cites": [],
+   "questions": [
+    "Q1",
+    "Q2"
+   ]
+  },
+  "P2": {
+   "id": "P2",
+   "title": "Deeper Re-ranking with FlexRank",
+   "authors": [
+    "J. Kiesel"
+   ],
+   "year": 2026,
+   "venue": "ECIR",
+   "studies": [
+    "S2"
+   ],
+   "cites": [
+    "P1"
+   ],
+   "questions": [
+    "Q2",
+    "Q3"
+   ]
+  }
+ },
+ "studies": {
+  "S1": {
+   "id": "S1",
+   "paper": "P1",
+   "year": 2025,
+   "runs": 5,
+   "question": "Q2"
+  },
+  "S2": {
+   "id": "S2",
+   "paper": "P2",
+   "year": 2026,
+   "runs": 5,
+   "question": "Q2"
+  }
+ },
+ "facts": [
+  {
+   "id": "R1",
+   "kind": "result",
+   "role": "evidence",
+   "questions": [
+    "Q1",
+    "Q2"
+   ],
+   "study": "S1",
+   "about": {
+    "method": "E1",
+    "dataset": "E3"
+   },
+   "measure": "E5",
+   "value": 0.672,
+   "spread": 0.004,
+   "unit": "",
+   "without": null,
+   "decimals": 3,
+   "setting": {
+    "depth": 100
+   }
+  },
+  {
+   "id": "R2",
+   "kind": "result",
+   "role": "evidence",
+   "questions": [
+    "Q2"
+   ],
+   "study": "S1",
+   "about": {
+    "baseline": "E2",
+    "dataset": "E3"
+   },
+   "measure": "E5",
+   "value": 0.506,
+   "spread": 0.0,
+   "unit": "",
+   "without": null,
+   "decimals": 3,
+   "setting": {
+    "depth": 100
+   }
+  },
+  {
+   "id": "R3",
+   "kind": "result",
+   "role": "evidence",
+   "questions": [
+    "Q2"
+   ],
+   "study": "S2",
+   "about": {
+    "method": "E1",
+    "dataset": "E3"
+   },
+   "measure": "E5",
+   "value": 0.689,
+   "spread": 0.005,
+   "unit": "",
+   "without": null,
+   "decimals": 3,
+   "setting": {
+    "depth": 1000
+   }
+  },
+  {
+   "id": "R4",
+   "kind": "result",
+   "role": "evidence",
+   "questions": [
+    "Q2"
+   ],
+   "study": "S2",
+   "about": {
+    "baseline": "E2",
+    "dataset": "E3"
+   },
+   "measure": "E5",
+   "value": 0.506,
+   "spread": 0.0,
+   "unit": "",
+   "without": null,
+   "decimals": 3,
+   "setting": {
+    "depth": 1000
+   }
+  },
+  {
+   "id": "R5",
+   "kind": "result",
+   "role": "distractor",
+   "questions": [],
+   "study": "S2",
+   "about": {
+    "method": "E1",
+    "dataset": "E4"
+   },
+   "measure": "E6",
+   "value": 0.512,
+   "spread": 0.006,
+   "unit": "",
+   "without": null,
+   "decimals": 3,
+   "setting": {
+    "depth": 1000
+   },
+   "near_miss_of": "Q3",
+   "differs_in": [
+    "measure"
+   ]
+  },
+  {
+   "id": "F1",
+   "kind": "not_reported",
+   "role": "not_reported",
+   "questions": [
+    "Q3"
+   ],
+   "about": {
+    "method": "E1"
+   },
+   "measure": "E5",
+   "dataset": "E4"
+  }
+ ],
+ "questions": []
+}

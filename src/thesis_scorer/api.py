@@ -6,7 +6,8 @@
 
 Report: {domain, system, unknown_questions, totals, questions, intervals, data, scorer} (structured.py), plus the
 text keys merged in when a reader is given (text.py merge). A paperfactory gold (no seed graph) gives only
-{domain, system, data, scorer} plus the merged text keys (totals, intervals, text_eval). `data` is the gold file's data hashes; `scorer` names
+{domain, system, data, scorer} plus the merged text keys (totals, intervals, text_eval). A webis gold gives
+{domain, system, data, scorer, version, models, totals, questions} (webis.py; reader default Haiku). `data` is the gold file's data hashes; `scorer` names
 this scorer (version, sha256 of its source files, git commit when run from a checkout), so scores of one comparison
 can be checked to come from one scorer revision.
 """
@@ -19,9 +20,9 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any
 
-from thesis_scorer import structured, text
+from thesis_scorer import structured, text, webis
 from thesis_scorer.gold import Gold
-from thesis_scorer.llm import Chat
+from thesis_scorer.llm import HAIKU, Chat
 from thesis_scorer.schema import Record, load_records
 
 PACKAGE = Path(__file__).resolve().parent
@@ -52,6 +53,10 @@ def score(gold: Gold, records: list[Record] | dict[str, Record], qids: list[str]
     recs = records if isinstance(records, dict) else {r.qid: r for r in records}
     qids = list(qids) if qids is not None else list(gold.questions)
     system = next((r.system for r in recs.values() if r.system), "")
+    if gold.is_webis:    # made-up Webis papers: one reader (the judge) and code checks per question type
+        rep = webis.score(gold, recs, qids, reader or Chat(HAIKU), system)
+        return {"domain": gold.domain, "system": rep.pop("system"), "data": dict(gold.file.data),
+                "scorer": revision(), **rep}
     if gold.is_pf:       # no seed graph: the report is the text score only (merged below)
         out: dict[str, Any] = {"domain": gold.domain, "system": system, "data": dict(gold.file.data),
                                "scorer": revision()}

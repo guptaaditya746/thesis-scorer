@@ -25,8 +25,8 @@ compared as a bare number (its unit is a field word such as "sites" or "HR"); th
 the paper is never a setting to check; the question's subjects are named as written (no item names). list/conflict
 questions whose gold answer lists "entities" are scored by names: F1 of the gold entities the text names (label or
 other name, as a whole word) against every entity of the same kinds it names.
-Not checked (reported, not scored): best winner and margin, effect verdict, trend direction words; the rows behind
-them are scored. The reader and judge models are fixed per call (not the system's), so systems are graded alike;
+Not checked here (reported, not scored): best winner and margin, effect verdict, trend direction words; the rows
+behind them are scored. A gold of kind "webis" is scored by webis.py instead, which checks them. The reader and judge models are fixed per call (not the system's), so systems are graded alike;
 both are recorded. claims.json is reused while the text and reader model are the same, and model replies are cached
 (llm.py), so a second score of the same texts costs nothing.
 VERSION text-2: the same instructions as text-1 (evqa's DSPy signatures), sent as a plain JSON chat call (llm.py).
@@ -42,13 +42,13 @@ from pydantic import BaseModel
 
 from thesis_scorer import bootstrap, canon, judge, values
 from thesis_scorer.gold import Gold
-from thesis_scorer.llm import Chat
+from thesis_scorer.llm import HAIKU, Chat
 from thesis_scorer.schema import Record, TextClaim, TextClaims
 from thesis_scorer.structured import NOT_REPORTED_TYPES, TYPES, _mean, _rate
 
 VERSION = "text-2"
-READER = "orch-model"
-JUDGE = "sub-model-1"          # verifier on another sub-model
+READER = HAIKU                 # Dec 2026: Haiku only, through the Claude gateway (llm.py); no Qwen default
+JUDGE = HAIKU
 SETTING_KEYS = ("time_point", "dose", "candidate", "paper", "patient_group")
 PP = values.PP
 PERCENT = values.PERCENT

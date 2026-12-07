@@ -30,6 +30,11 @@ class Gold:
         """A paperfactory gold: text score only (schema.py, kind)."""
         return self.kind == "paperfactory"
 
+    @property
+    def is_webis(self) -> bool:
+        """A Webis made-up-paper gold: scored by webis.py (schema.py, kind)."""
+        return self.kind == "webis"
+
     @cached_property
     def contexts(self) -> tuple[str, ...]:
         return tuple(sorted({f["context"] for f in self.facts.values()}))
