@@ -57,12 +57,13 @@ def test_right_answers_score_with_checks_and_citations(gold: Gold) -> None:
             Record(qid="Q2", system="s", answer="Yes, FlexRank beats BM25 in both studies (P1, P2)."),
             Record(qid="Q3", system="s", answer="None of the papers reports nDCG@10 for FlexRank on Robust04.")]
     chat = reader({VALUES: claims("0.672"),
-                   EFFECT: lambda a: {"verdict": "improves", "improves": 2, "quote": a},
+                   EFFECT: lambda a: {"direction": "higher", "improves": 2, "quote": a},
                    NR: lambda a: {"says_not_reported": True, "quote": a}})
     rep = api.score(gold, recs, reader=chat)
     t = rep["totals"]
     assert t["all"]["right"] == 3 and t["all"]["interval"] == [0.2924, 1.0]          # Clopper-Pearson, 3 of 3
-    assert t["checks"]["verdict"]["right"] == 1 and t["checks"]["study_counts"]["right"] == 1
+    assert t["checks"]["effect_direction"]["right"] == 1 and t["checks"]["study_counts"]["right"] == 1
+    assert rep["questions"]["Q2"]["score"] == 1.0 and t["effect_score"]["mean"] == 1.0   # no test: direction = 1.0
     assert rep["questions"]["Q2"]["cited"] == {"precision": 1.0, "recall": 1.0, "f1": 1.0, "named": ["P1", "P2"],
                                                "gold": ["P1", "P2"]}
     assert t["cited"]["f1"] == 1.0 and rep["models"]["same_model"] and "same model" in rep["models"]["note"]
@@ -71,15 +72,16 @@ def test_right_answers_score_with_checks_and_citations(gold: Gold) -> None:
 
 def test_wrong_counts_verdict_and_uncited(gold: Gold) -> None:
     def eff(a: str) -> dict:
-        return {"verdict": "improves", "improves": 1, "no_difference": 1, "quote": a}
+        return {"direction": "higher", "improves": 1, "no_difference": 1, "quote": a}
     rec = Record(qid="Q2", answer="FlexRank helps in one study (P1); the other shows no difference.")
     rep = api.score(gold, [rec], ["Q2"], reader=reader({EFFECT: eff}))
     q = rep["questions"]["Q2"]
-    assert q["checks"] == {"verdict": True, "study_counts": False} and not q["right"]
+    # study counts are a side check now: the score uses direction (and significance) only
+    assert q["checks"] == {"effect_direction": True, "study_counts": False} and q["right"] and q["score"] == 1.0
     assert q["cited"]["recall"] == 0.5 and q["cited"]["precision"] == 1.0
-    made_up = reader({EFFECT: {"verdict": "improves", "improves": 2, "quote": "not in the answer"}})
+    made_up = reader({EFFECT: {"direction": "higher", "improves": 2, "quote": "not in the answer"}})
     q = api.score(gold, [rec], ["Q2"], reader=made_up)["questions"]["Q2"]
-    assert not q["checks"]["verdict"] and "quote is not in the answer" in q["dropped"][0]
+    assert not q["checks"]["effect_direction"] and "quote is not in the answer" in q["dropped"][0]
 
 
 def test_not_reported_needs_the_words_and_no_value(gold: Gold) -> None:
@@ -113,7 +115,7 @@ def test_best_trend_list_by_code(gold: Gold) -> None:
 def test_baselines(gold: Gold) -> None:
     qs = [{"qid": q.qid, "question": q.question} for q in gold.file.questions]
     nr = baselines.always_not_reported(qs)
-    rep = api.score(gold, nr, reader=reader({VALUES: {"claims": []}, EFFECT: {"verdict": "not_stated"},
+    rep = api.score(gold, nr, reader=reader({VALUES: {"claims": []}, EFFECT: {"direction": "not_stated"},
                                              NR: lambda a: {"says_not_reported": True, "quote": a}}))
     assert rep["totals"]["not_reported"]["right"] == 1 and rep["totals"]["answerable"]["right"] == 0
     seen: list[dict] = []
@@ -143,10 +145,46 @@ def test_cli_webis_flow(tmp_path: Path, capsys, monkeypatch) -> None:
     assert cli.main(["webis-gold", str(W / "dataset"), str(W / "seed"), "--out", str(g)]) == 0
     a = tmp_path / "nr.jsonl"
     assert cli.main(["baseline", "always-not-reported", str(g), "--out", str(a)]) == 0
-    chat = reader({VALUES: {"claims": []}, EFFECT: {"verdict": "not_stated"},
+    chat = reader({VALUES: {"claims": []}, EFFECT: {"direction": "not_stated"},
                    NR: lambda x: {"says_not_reported": True, "quote": x}})
     monkeypatch.setattr(cli, "Chat", lambda m: chat)
     capsys.readouterr()
     assert cli.main(["score", str(g), str(a), "--out", str(tmp_path / "r.json")]) == 0
     out = capsys.readouterr().out
     assert "not reported  1/1  [0.03, 1.00]" in out and "Clopper-Pearson" in out
+
+
+@pytest.mark.parametrize("said, sig, gold_dir, score", [
+    (("higher", "not_significant"), False, "higher", 1.0),    # "slightly higher but not significant"
+    (("higher", "not_stated"), False, "higher", 0.5),         # "higher" only
+    (("equal", "not_significant"), False, "higher", 0.5),     # "no difference": significance right, direction wrong
+    (("equal", "not_significant"), False, "equal", 1.0),
+    (("higher", "significant"), False, "higher", 0.5),
+    (("lower", "significant"), True, "higher", 0.5),
+    (("higher", "not_stated"), None, "higher", 1.0),          # no test in the gold: direction alone
+    (("equal", "not_significant"), None, "higher", 0.0),
+    (("not_stated", "not_stated"), True, "higher", 0.0),
+])
+def test_effect_scores_direction_and_significance_apart(said, sig, gold_dir, score) -> None:
+    a = {"direction": gold_dir, "significant": sig, "delta": 0.005}
+    parts = webis.effect_parts(a, {"direction": said[0], "significance": said[1]})
+    assert parts["score"] == score
+
+
+def test_effect_parts_in_a_report(gold: Gold) -> None:
+    g = {"qid": "E", "type": "effect", "row_ids": [],
+         "answer": {"direction": "higher", "significant": False, "delta": 0.005, "papers": ["P1"],
+                    "studies": [{"study": "S1"}]}}
+    rec = Record(qid="E", answer="Tuning helps a little (P1), but not significantly.")
+    rd = {"dropped": [], "effect": {"direction": "higher", "significance": "not_significant", "quote": rec.answer}}
+    q = webis.score_question(g, rec, rd, gold)
+    assert q["right"] and q["score"] == 1.0 and q["checks"] == {"effect_direction": True, "significance": True}
+    rd["effect"]["significance"] = "not_stated"
+    q = webis.score_question(g, rec, rd, gold)
+    assert not q["right"] and q["score"] == 0.5 and q["checks"]["significance"] is False
+    t = webis.totals({"E": q})
+    assert t["effect_score"]["mean"] == 0.5 and t["effect_score"]["n"] == 1
+
+
+def test_old_gold_without_direction_reads_the_delta_sign() -> None:
+    assert webis.gold_direction({"delta": -0.02}) == "lower" and webis.gold_direction({"delta": 0}) == "equal"

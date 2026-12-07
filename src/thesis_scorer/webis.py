@@ -9,9 +9,13 @@ What is right (code; the model only reads the answer text, each reading checked 
   lookup     the answer states the gold value (claims read by READ_VALUES; value compared as a bare number at the
              precision the answer prints, text.same_value).
   conflict   every gold value is stated.
-  effect     the verdict (READ_EFFECT: improves / worsens / no_difference) is the gold verdict, and, when the gold
-             has 2+ studies, the study counts the answer states equal the gold counts (a count not stated is 0;
-             at least one must be stated).
+  effect     two parts (Aditya, 8 Dec 2026), read by READ_EFFECT: direction (higher / lower / equal: the method's
+             value against its comparator) and significance (significant / not significant). Score: direction
+             right 0.5 + significance right 0.5; when the gold has no test (significant null) the direction alone
+             is 1.0. "Slightly higher but not significant" can earn 1.0; "higher" alone 0.5; "no difference" reads
+             as equal + not significant. right = score 1.0. With 2+ studies the study counts are a side check
+             (the gold's convenience verdict counts; not in the score). Old golds without `direction` get it from
+             the sign of `delta`.
   best       the winner the answer names (READ_BEST) is the gold winner: its words name that entity (name or
              alias, whole words) and no other.
   trend      the direction (READ_TREND: up / down / flat) is the gold direction.
@@ -29,7 +33,7 @@ Intervals: a count k of n gets the exact Clopper-Pearson 95% interval (stats.py)
 percentile bootstrap over questions (bootstrap.py).
 Models: one model (Haiku through the Claude gateway, llm.py) reads every answer; it is the judge. The papers were
 written by the models in the gold's `writers`; the report says when the judge is the same model.
-VERSION webis-1.
+VERSION webis-2 (webis-1 scored one effect verdict).
 """
 from __future__ import annotations
 
@@ -46,11 +50,11 @@ from thesis_scorer.gold import Gold
 from thesis_scorer.llm import Chat
 from thesis_scorer.schema import Record, TextClaim
 
-VERSION = "webis-1"
+VERSION = "webis-2"
 NOT_REPORTED = ("absent", "near_miss", "out_of_scope")
 ANSWERABLE = ("lookup", "effect", "best", "trend", "list", "conflict")
 TYPES = (*ANSWERABLE, *NOT_REPORTED)
-CHECKS = ("value", "verdict", "study_counts", "winner", "direction", "entities")
+CHECKS = ("value", "effect_direction", "significance", "study_counts", "winner", "direction", "entities")
 INTERVALS = {"counts": "exact Clopper-Pearson 95% interval (thesis_scorer.stats)",
              "means": bootstrap.METHOD}
 
@@ -74,23 +78,31 @@ answer "Not reported. P2 only gives MRR@10 (0.512) on Robust04." -> [{value_text
   measure: "MRR@10", paper: "P2", quote: <the whole answer>}]
 answer "None of the papers reports nDCG@10 on Robust04." -> []"""
 
-READ_EFFECT = """Read what the answer concludes about an effect.
+READ_EFFECT = """Read what the answer concludes about an effect, as two separate parts.
 
-Inputs: question asks whether a method changes a measure against a comparator; answer is a system's answer.
-Output: verdict is "improves" (the answer says the method is better), "worsens" (worse), "no_difference" (no
-clear or no significant difference), or "not_stated" (the answer gives no conclusion or says it is not reported).
-improves, worsens, no_difference: the number of studies (or papers, or experiments) the answer says show each
-outcome, as integers; null when the answer gives no such number. "both papers" is 2, "all three studies" is 3, "one
-study" is 1. quote is the sentence of the answer that gives the verdict, copied character for character ("" for
-not_stated).
+Inputs: question asks whether a method (or a setting such as tuning) changes a measure against a comparator (or
+the reference setting); answer is a system's answer.
+Output:
+direction: "higher" (the answer says the method's value is above the comparator's), "lower" (below), "equal" (the
+  same, or "no difference" with no side named), or "not_stated". For scores such as nDCG, "better", "beats",
+  "improves" mean higher; for measures where lower is better (time, latency, error rate) "better" means lower.
+significance: "significant" (the answer says the difference is statistically significant), "not_significant" (it
+  says not significant, no significant difference, or no difference), or "not_stated" (it says nothing about
+  significance).
+improves, worsens, no_difference: the number of studies (or papers, experiments) the answer says show a gain, a
+  loss or no difference, as integers; null when the answer gives no such number ("both papers" is 2).
+quote: the sentence of the answer that gives the direction or the significance, copied character for character
+  ("" when both are not_stated).
 Examples:
-answer "Yes. FlexRank beats BM25 in both studies (P1, P2), by 0.175 nDCG@10 on average." -> {verdict: "improves",
-  improves: 2, worsens: null, no_difference: null, quote: "Yes. FlexRank beats BM25 in both studies (P1, P2), by
-  0.175 nDCG@10 on average."}
-answer "Mostly: three of four studies show a gain; P11 finds no significant difference." -> {verdict:
-  "improves", improves: 3, worsens: null, no_difference: 1, quote: <the first sentence>}
-answer "The papers do not compare the two." -> {verdict: "not_stated", improves: null, worsens: null,
-  no_difference: null, quote: ""}"""
+answer "Yes. FlexRank beats BM25 in both studies (P1, P2), by 0.175 nDCG@10 on average." -> {direction: "higher",
+  significance: "not_stated", improves: 2, worsens: null, no_difference: null, quote: <the whole sentence>}
+answer "Tuning raises nDCG@10 slightly (0.505 vs 0.500), but the difference is not significant (p = 0.41)." ->
+  {direction: "higher", significance: "not_significant", improves: null, worsens: null, no_difference: null,
+  quote: <the whole sentence>}
+answer "There is no difference between the two." -> {direction: "equal", significance: "not_significant",
+  improves: null, worsens: null, no_difference: null, quote: <the sentence>}
+answer "The papers do not compare the two." -> {direction: "not_stated", significance: "not_stated",
+  improves: null, worsens: null, no_difference: null, quote: ""}"""
 
 READ_BEST = """Name the method the answer says is best.
 
@@ -129,7 +141,8 @@ answer "FlexRank reaches about 0.45 nDCG@10 on Robust04." -> {says_not_reported:
 
 
 class EffectReading(BaseModel):
-    verdict: Literal["improves", "worsens", "no_difference", "not_stated"] = "not_stated"
+    direction: Literal["higher", "lower", "equal", "not_stated"] = "not_stated"
+    significance: Literal["significant", "not_significant", "not_stated"] = "not_stated"
     improves: int | None = None
     worsens: int | None = None
     no_difference: int | None = None
@@ -240,7 +253,8 @@ def read(g: dict[str, Any], rec: Record, chat: Chat) -> dict[str, Any]:
             out[kind] = model().model_dump()
             continue
         d = got.model_dump()
-        stated = {"effect": d.get("verdict") != "not_stated", "best": bool(d.get("winner")),
+        stated = {"effect": d.get("direction") != "not_stated" or d.get("significance") != "not_stated",
+                  "best": bool(d.get("winner")),
                   "trend": d.get("direction") != "not_stated", "not_reported": bool(d.get("says_not_reported"))}[kind]
         if stated and not _in(d["quote"], ans):
             out["dropped"].append(f"{kind}: quote is not in the answer ({d['quote'][:80]!r})")
@@ -309,13 +323,16 @@ def score_question(g: dict[str, Any], rec: Record | None, rd: dict[str, Any] | N
         out["right"] = ck["value"]
     elif t == "effect":
         e = rd["effect"]
-        ck["verdict"] = e["verdict"] == a.get("verdict")
-        if len(a.get("studies", [])) >= 2:
+        parts = effect_parts(a, e)
+        ck["effect_direction"] = parts["direction_right"]
+        if parts["significance_right"] is not None:
+            ck["significance"] = parts["significance_right"]
+        if len(a.get("studies", [])) >= 2 and a.get("counts"):      # side check, not in the score
             said = {k: e.get(k) for k in ("improves", "worsens", "no_difference")}
             ck["study_counts"] = any(v is not None for v in said.values()) and all(
                 (said[k] or 0) == a["counts"].get(k, 0) for k in said)
-        out["reading"] = e
-        out["right"] = ck["verdict"] and ck.get("study_counts", True)
+        out["reading"], out["score"] = e, parts["score"]
+        out["right"] = parts["score"] == 1.0
     elif t == "best":
         b = rd["best"]
         hit = _entity_ids(gold, b["winner"]) if b["winner"] else set()
@@ -347,9 +364,34 @@ def score_question(g: dict[str, Any], rec: Record | None, rd: dict[str, Any] | N
     return out
 
 
+def gold_direction(a: dict[str, Any]) -> str:
+    """The gold effect direction; old golds (webis-1) have only `delta`, whose sign gives it."""
+    if a.get("direction") in ("higher", "lower", "equal"):
+        return a["direction"]
+    d = float(a.get("delta") or 0)
+    return "higher" if d > 0 else "lower" if d < 0 else "equal"
+
+
+def effect_parts(a: dict[str, Any], e: dict[str, Any]) -> dict[str, Any]:
+    """Score an effect reading by its two parts: direction 0.5 + significance 0.5, or direction 1.0 when the gold
+    has no significance (no test fact: significant null)."""
+    d_ok = e.get("direction") == gold_direction(a)
+    sig = a.get("significant")
+    if sig is None:
+        return {"direction_right": d_ok, "significance_right": None, "score": 1.0 if d_ok else 0.0}
+    said = e.get("significance", "not_stated")
+    s_ok = said != "not_stated" and (said == "significant") == bool(sig)
+    return {"direction_right": d_ok, "significance_right": s_ok, "score": 0.5 * d_ok + 0.5 * s_ok}
+
+
 def _count(xs: list[bool]) -> dict[str, Any]:
     k, n = sum(xs), len(xs)
     return {"right": k, "n": n, "rate": round(k / n, 4) if n else None, "interval": stats.clopper_pearson(k, n)}
+
+
+def _mean_score(xs: list[float]) -> dict[str, Any]:
+    return {"n": len(xs), "mean": round(sum(xs) / len(xs), 4) if xs else None,
+            "interval": bootstrap.mean_interval(xs)}
 
 
 def totals(qs: dict[str, dict[str, Any]]) -> dict[str, Any]:
@@ -370,6 +412,7 @@ def totals(qs: dict[str, dict[str, Any]]) -> dict[str, Any]:
                   "recall": round(sum(q["cited"]["recall"] for q in ans) / len(ans), 4) if ans else None,
                   "all_gold_cited": _count([q["cited"]["recall"] == 1.0 for q in ans])},
         "near_miss_bait": _count([q.get("bait", False) for q in qs.values() if q["type"] == "near_miss"]),
+        "effect_score": _mean_score([q.get("score", 0.0) for q in qs.values() if q["type"] == "effect"]),
         "intervals": INTERVALS}
 
 
@@ -422,6 +465,11 @@ def summary(report: dict[str, Any]) -> list[str]:
         iv = c["f1_interval"]
         lines.append(f"  cited papers  F1 {c['f1']:.2f}  [{iv[0]:.2f}, {iv[1]:.2f}]  (P {c['precision']:.2f}, "
                      f"R {c['recall']:.2f}; all gold cited {_iv(c['all_gold_cited'])})")
+    es = t.get("effect_score") or {}
+    if es.get("n"):
+        iv = es["interval"]
+        lines.append(f"  effect score  {es['mean']:.2f}" + (f"  [{iv[0]:.2f}, {iv[1]:.2f}]" if iv else "")
+                     + f"  over {es['n']} (direction 0.5 + significance 0.5)")
     if t["near_miss_bait"]["n"]:
         lines.append(f"  near-miss bait taken {_iv(t['near_miss_bait'])}")
     lines.append("  intervals: counts " + INTERVALS["counts"] + "; F1 " + INTERVALS["means"])
