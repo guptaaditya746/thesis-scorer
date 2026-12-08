@@ -188,3 +188,33 @@ def test_effect_parts_in_a_report(gold: Gold) -> None:
 
 def test_old_gold_without_direction_reads_the_delta_sign() -> None:
     assert webis.gold_direction({"delta": -0.02}) == "lower" and webis.gold_direction({"delta": 0}) == "equal"
+
+
+def test_conflict_needs_the_values_the_verdict_and_a_differing_setting(gold: Gold) -> None:
+    g = {"qid": "C", "type": "conflict", "row_ids": ["R1", "R2"],
+         "answer": {"values": [{"paper": "P1", "value": 0.672, "fact": "R1"}], "differs_in": ["depth", "tuning"],
+                    "papers": ["P1"]}}
+    rec = Record(qid="C", answer="No: 0.672 (P1) at depth 100 versus 0.701 when tuned.")
+    vals = text.read_claims("q", rec.answer, reader({VALUES: claims("0.672")}), "C", webis.READ_VALUES)
+
+    def rd(agreement: str, settings: list[str]) -> dict:
+        return {"dropped": [], "values": vals, "conflict": {"agreement": agreement, "settings": settings, "quote": ""}}
+    q = webis.score_question(g, rec, rd("disagree", ["tuned vs default"]), gold)
+    assert q["right"] and q["settings_matched"] == ["tuning"]
+    q = webis.score_question(g, rec, rd("not_stated", []), gold)          # values alone no longer pass
+    assert not q["right"] and q["checks"] == {"value": True, "agreement": False, "setting": False}
+    q = webis.score_question(g, rec, rd("disagree", ["publication year"]), gold)
+    assert not q["right"] and not q["checks"]["setting"]
+    assert webis.same_setting("candidate_depth", "retrieval depth") and not webis.same_setting("depth", "dataset")
+    agreeing = {**g, "answer": {**g["answer"], "differs_in": []}}
+    assert webis.score_question(agreeing, rec, rd("agree", []), gold)["right"]
+
+
+def test_conflict_reading_quote_must_be_in_the_answer(gold: Gold) -> None:
+    g = {**gold.questions["Q1"], "qid": "Q1", "type": "conflict"}
+    rec = Record(qid="Q1", answer="Values: 0.672 (P1).")
+    chat = reader({VALUES: claims("0.672"),
+                   webis.READ_CONFLICT.splitlines()[0]: {"agreement": "disagree", "settings": ["depth"],
+                                                          "quote": "made up"}})
+    rd = webis.read(g, rec, chat)
+    assert rd["conflict"]["agreement"] == "not_stated" and "quote is not in the answer" in rd["dropped"][0]

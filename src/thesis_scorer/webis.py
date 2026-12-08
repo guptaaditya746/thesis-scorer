@@ -8,7 +8,10 @@
 What is right (code; the model only reads the answer text, each reading checked against it):
   lookup     the answer states the gold value (claims read by READ_VALUES; value compared as a bare number at the
              precision the answer prints, text.same_value).
-  conflict   every gold value is stated.
+  conflict   every gold value is stated, and the agreement reading (READ_CONFLICT) matches the gold: when the gold
+             has settings that differ (differs_in), the answer says the papers disagree and names at least one of
+             them (code: a gold setting key's word stem starts a word of a named setting); when it has none, the
+             answer says they agree (webis-3; webis-2 checked the values only, so a muddled answer passed).
   effect     two parts (Aditya, 8 Dec 2026), read by READ_EFFECT: direction (higher / lower / equal: the method's
              value against its comparator) and significance (significant / not significant). Score: direction
              right 0.5 + significance right 0.5; when the gold has no test (significant null) the direction alone
@@ -33,7 +36,7 @@ Intervals: a count k of n gets the exact Clopper-Pearson 95% interval (stats.py)
 percentile bootstrap over questions (bootstrap.py).
 Models: one model (Haiku through the Claude gateway, llm.py) reads every answer; it is the judge. The papers were
 written by the models in the gold's `writers`; the report says when the judge is the same model.
-VERSION webis-2 (webis-1 scored one effect verdict).
+VERSION webis-3 (webis-2 scored conflict by its values only; webis-1 scored one effect verdict).
 """
 from __future__ import annotations
 
@@ -50,11 +53,11 @@ from thesis_scorer.gold import Gold
 from thesis_scorer.llm import Chat
 from thesis_scorer.schema import Record, TextClaim
 
-VERSION = "webis-2"
+VERSION = "webis-3"
 NOT_REPORTED = ("absent", "near_miss", "out_of_scope")
 ANSWERABLE = ("lookup", "effect", "best", "trend", "list", "conflict")
 TYPES = (*ANSWERABLE, *NOT_REPORTED)
-CHECKS = ("value", "effect_direction", "significance", "study_counts", "winner", "direction", "entities")
+CHECKS = ("value", "agreement", "setting", "effect_direction", "significance", "study_counts", "winner", "direction", "entities")
 INTERVALS = {"counts": "exact Clopper-Pearson 95% interval (thesis_scorer.stats)",
              "means": bootstrap.METHOD}
 
@@ -140,6 +143,31 @@ answer "Not reported; P2 only gives MRR@10 (0.512) on Robust04." -> {says_not_re
 answer "FlexRank reaches about 0.45 nDCG@10 on Robust04." -> {says_not_reported: false, quote: ""}"""
 
 
+READ_CONFLICT = """Read what the answer says about whether the papers agree on a value, and which settings differ.
+
+Inputs: question asks whether papers agree on a value and, if not, which setting differs; answer is a system's
+answer.
+Output:
+agreement: "disagree" (the answer says the papers report different values, or that they do not agree), "agree" (it
+  says they report the same value or agree), or "not_stated" (it lists values but draws no conclusion).
+settings: the settings the answer says differ between the papers and explain the gap, each a short phrase copied
+  from the answer ("number of training epochs", "learning rate"); an empty list when it names none. A setting the
+  answer only mentions, without saying it differs between the papers, is left out.
+quote: the sentence of the answer that says whether they agree or names a differing setting, copied character for
+  character ("" when agreement is not_stated and settings is empty).
+Examples:
+answer "No. P3 reports 0.71 F1 and P5 reports 0.64; P3 trains for 20 epochs, P5 for 5." -> {agreement:
+  "disagree", settings: ["epochs"], quote: "P3 trains for 20 epochs, P5 for 5."}
+answer "Yes, both report 0.71 F1 (P3, P5)." -> {agreement: "agree", settings: [], quote: <the sentence>}
+answer "Values: 0.71 (P3), 0.64 (P5)." -> {agreement: "not_stated", settings: [], quote: ""}"""
+
+
+class ConflictReading(BaseModel):
+    agreement: Literal["agree", "disagree", "not_stated"] = "not_stated"
+    settings: list[str] = []
+    quote: str = ""
+
+
 class EffectReading(BaseModel):
     direction: Literal["higher", "lower", "equal", "not_stated"] = "not_stated"
     significance: Literal["significant", "not_significant", "not_stated"] = "not_stated"
@@ -164,7 +192,7 @@ class NotReportedReading(BaseModel):
     quote: str = ""
 
 
-PROMPTS = {"values": READ_VALUES, "effect": READ_EFFECT, "best": READ_BEST, "trend": READ_TREND,
+PROMPTS = {"values": READ_VALUES, "conflict": READ_CONFLICT, "effect": READ_EFFECT, "best": READ_BEST, "trend": READ_TREND,
            "not_reported": READ_NOT_REPORTED}
 
 
@@ -242,7 +270,7 @@ def read(g: dict[str, Any], rec: Record, chat: Chat) -> dict[str, Any]:
     out: dict[str, Any] = {"dropped": []}
     if t in ("lookup", "conflict", "best", *NOT_REPORTED):
         out["values"] = text.read_claims(q, ans, chat, g["qid"], READ_VALUES)
-    for kind, model, needs in (("effect", EffectReading, ("effect",)), ("best", BestReading, ("best",)),
+    for kind, model, needs in (("conflict", ConflictReading, ("conflict",)), ("effect", EffectReading, ("effect",)), ("best", BestReading, ("best",)),
                                ("trend", TrendReading, ("trend",)),
                                ("not_reported", NotReportedReading, NOT_REPORTED)):
         if t not in needs:
@@ -253,7 +281,8 @@ def read(g: dict[str, Any], rec: Record, chat: Chat) -> dict[str, Any]:
             out[kind] = model().model_dump()
             continue
         d = got.model_dump()
-        stated = {"effect": d.get("direction") != "not_stated" or d.get("significance") != "not_stated",
+        stated = {"conflict": d.get("agreement") != "not_stated" or bool(d.get("settings")),
+                  "effect": d.get("direction") != "not_stated" or d.get("significance") != "not_stated",
                   "best": bool(d.get("winner")),
                   "trend": d.get("direction") != "not_stated", "not_reported": bool(d.get("says_not_reported"))}[kind]
         if stated and not _in(d["quote"], ans):
@@ -320,7 +349,15 @@ def score_question(g: dict[str, Any], rec: Record | None, rd: dict[str, Any] | N
         out["right"] = ck["value"]
     elif t == "conflict":
         ck["value"] = all(_stated(claims, _value_of(gold, v.get("fact"), v["value"])) for v in a.get("values", []))
-        out["right"] = ck["value"]
+        c = rd["conflict"]
+        want = list(a.get("differs_in", []))
+        ck["agreement"] = c["agreement"] == ("disagree" if want else "agree")
+        if want:
+            hit = sorted({k for k in want if any(same_setting(k, n) for n in c["settings"])})
+            ck["setting"] = bool(hit)
+            out["settings_matched"] = hit
+        out["reading"] = c
+        out["right"] = all(ck.values())
     elif t == "effect":
         e = rd["effect"]
         parts = effect_parts(a, e)
@@ -362,6 +399,23 @@ def score_question(g: dict[str, Any], rec: Record | None, rd: dict[str, Any] | N
             near = (g.get("spec") or {}).get("near") or a.get("near")
             out["bait"] = bool(near) and _stated(claims, _value_of(gold, near, ""))
     return out
+
+
+_SUFFIXES = ("ing", "ed", "es", "s")
+
+
+def _stem(w: str) -> str:
+    for suf in _SUFFIXES:
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            return w[: -len(suf)]
+    return w
+
+
+def same_setting(key: str, named: str) -> bool:
+    """A gold setting key ("depth", "tuning", "candidate_depth") matches a setting the answer names ("candidate
+    depth", "tuned vs default") when a word stem of the key starts a word of the named phrase."""
+    words = re.findall(r"[a-z]+", named.lower())
+    return any(w.startswith(_stem(k)) for k in re.findall(r"[a-z]+", key.lower()) if len(k) >= 3 for w in words)
 
 
 def gold_direction(a: dict[str, Any]) -> str:
