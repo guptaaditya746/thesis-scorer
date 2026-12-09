@@ -100,8 +100,7 @@ offsets into the ledger's exact paper version. The passages must represent sourc
 shown to the answering system. PaperQA2 `contexts` are mapped if each chunk has a unique
 whitespace-normalized match. Unmapped contexts make Find unscorable while Paper can still be scored
 when the paper identities are known. Existing N records lack the initial source text and therefore
-require a complete normalized record for Find. New N runs save the initial context, but an adapter
-that maps those logs to source offsets is still needed.
+require a complete normalized record for Find. Recording the initial context and mapping N logs to source offsets require research-agent changes.
 Paper, Find, and Answer retain per-question results and NLI window probabilities. The current
 span metric averages the best evidence-set recall across required items, where each span is
 counted only when fully covered. `rubric_complete` covers the listed rubric only.
