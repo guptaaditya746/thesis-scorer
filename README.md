@@ -86,3 +86,53 @@ Python API:
 from thesis_scorer import api
 report = api.score_files("gold.json", "answers.jsonl")
 ```
+
+## Simplified kgbench scoring
+
+Install the local NLI dependencies with `uv sync --extra kgbench`. Run
+`uv run thesis-scorer score-kgbench RUN_DIRECTORY ANSWERS_DIRECTORY --out report.json`.
+The run directory contains `private/gold.json`, `private/ledger.json`, and the public papers.
+The answer directory contains one JSON file per question. The report and gold are private.
+
+For retrieval, a normalized record can provide `papers_opened` as ledger paper IDs and
+`passages` as `[{"paper": "PaperA", "start": 10, "end": 20}]` using half-open character
+offsets into the ledger's exact paper version. The passages must represent source text actually
+shown to the answering system. PaperQA2 `contexts` are mapped if each chunk has a unique
+whitespace-normalized match. Unmapped contexts make Find unscorable while Paper can still be scored
+when the paper identities are known. Existing N records lack the initial source text and therefore
+require a complete normalized record for Find. New N runs save the initial context, but an adapter
+that maps those logs to source offsets is still needed.
+Paper, Find, and Answer retain per-question results and NLI window probabilities. The current
+span metric averages the best evidence-set recall across required items, where each span is
+counted only when fully covered. `rubric_complete` covers the listed rubric only.
+
+Optional `private/source_facts.json` maps question IDs to lists of source facts, each with a
+`text` and `evidence_sets` in the same format as the gold. Extract retention is available for
+PaperQA2 contexts with mapped spans and labeled source facts. Unlabeled facts yield no score.
+
+For the DeepEval practice test, install `uv sync --extra deepeval`, start the repository's
+Claude Code gateway on port 4199, and run
+`RUN_KGBENCH_DEEPEVAL=1 uv run pytest tests/test_kgbench_deepeval.py -q` from this directory.
+The judge always requests `claude-haiku-5-5`. `CLAUDE_GATEWAY_URL` can select an existing
+Claude gateway. The test makes live model calls and is separate from the MiniLM score.
+
+`thesis-scorer kgbench-source-facts RUN_DIRECTORY --out RUN_DIRECTORY/private/source_facts.json`
+creates one direct quotation per referenced source span. Review these annotations before reporting
+Extract. The command refuses to overwrite an existing file.
+
+`thesis-scorer compare-kgbench BASE_REPORT OTHER_REPORT --out comparison.json` reports paired
+rubric-complete wins, ties and losses for the second system. `thesis-scorer audit-kgbench
+BASE_REPORT OTHER_REPORT --out audit.json` selects eight paired questions using seed 0 and leaves
+space for two independent reviewers. Both files contain private evaluation material.
+Approximate chunk matches are suggestions for review and cannot establish offset coverage.
+
+Run `thesis-scorer validate-kgbench-nli tests/data/kgbench-nli-practice.json --out practice.json`
+to record predictions on the small practice set. The five illustrative labels are a smoke check;
+the independent human audit and larger labeled practice set remain necessary for judging reliability.
+In the local five-pair practice run, MiniLM produced one false entailment on the word "only".
+Review the generated source quotations before using Extract results.
+
+In each sampled question, set `reviewer_1` and `reviewer_2` to objects containing boolean `base`
+and `other` rubric-complete labels. Resolve disagreements in an `adjudicated` object using the same
+keys. `thesis-scorer kgbench-audit-agreement audit.json` reports agreement and false-complete
+counts separately for each system.

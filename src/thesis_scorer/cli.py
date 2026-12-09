@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from thesis_scorer import api, baselines, bootstrap, judge, structured, text, webis
+from thesis_scorer import api, baselines, bootstrap, judge, structured, text, webis, kgbench
 from thesis_scorer.gold import Gold
 from thesis_scorer.llm import HAIKU, Chat
 from thesis_scorer.schema import load_records
@@ -115,6 +115,51 @@ def cmd_compare(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_score_kgbench(a: argparse.Namespace) -> int:
+    records = {}
+    for path in a.answers.glob("*.json"):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(record, dict) and record.get("qid"):
+            if record["qid"] in records:
+                raise ValueError(f"Duplicate question: {record['qid']}")
+            records[record["qid"]] = record
+    out = kgbench.score(a.corpus, records, kgbench.MiniLM())
+    _write(out, a.out)
+    return 0
+
+
+def cmd_kgbench_compare(a: argparse.Namespace) -> int:
+    base, other = (json.loads(path.read_text(encoding="utf-8")) for path in (a.base, a.other))
+    _write(kgbench.compare(base, other), a.out)
+    return 0
+
+
+def cmd_kgbench_audit(a: argparse.Namespace) -> int:
+    base, other = (json.loads(path.read_text(encoding="utf-8")) for path in (a.base, a.other))
+    _write(kgbench.audit_sample(base, other, a.count, a.seed), a.out)
+    return 0
+
+
+def cmd_validate_kgbench_nli(a: argparse.Namespace) -> int:
+    cases = json.loads(a.cases.read_text(encoding="utf-8"))
+    _write(kgbench.validate_nli(cases, kgbench.MiniLM()), a.out)
+    return 0
+
+
+def cmd_kgbench_audit_agreement(a: argparse.Namespace) -> int:
+    audit = json.loads(a.audit.read_text(encoding="utf-8"))
+    _write(kgbench.audit_agreement(audit), a.out)
+    return 0
+
+
+def cmd_kgbench_source_facts(a: argparse.Namespace) -> int:
+    gold, evidence, _ = kgbench.load_corpus(a.corpus)
+    if a.out.exists():
+        raise FileExistsError(a.out)
+    _write(kgbench.source_fact_annotations(gold, evidence), a.out)
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="thesis-scorer", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -126,6 +171,35 @@ def parser() -> argparse.ArgumentParser:
         sp.add_argument("--questions", help="comma-separated qids (default: every gold question)")
         sp.add_argument("--out", type=Path, help="write the full result here (stdout then shows the totals)")
 
+    kg = sub.add_parser("score-kgbench", help="score simplified kgbench prose gold")
+    kg.add_argument("corpus", type=Path, help="run directory containing public/ and private/")
+    kg.add_argument("answers", type=Path, help="directory of per-question JSON records")
+    kg.add_argument("--out", type=Path)
+    kg.set_defaults(fn=cmd_score_kgbench)
+    kc = sub.add_parser("compare-kgbench", help="compare paired kgbench reports")
+    kc.add_argument("base", type=Path)
+    kc.add_argument("other", type=Path)
+    kc.add_argument("--out", type=Path)
+    kc.set_defaults(fn=cmd_kgbench_compare)
+    ka = sub.add_parser("audit-kgbench", help="sample paired answers for independent review")
+    ka.add_argument("base", type=Path)
+    ka.add_argument("other", type=Path)
+    ka.add_argument("--count", type=int, default=8)
+    ka.add_argument("--seed", type=int, default=0)
+    ka.add_argument("--out", type=Path, required=True)
+    ka.set_defaults(fn=cmd_kgbench_audit)
+    kv = sub.add_parser("validate-kgbench-nli", help="score labeled NLI practice pairs")
+    kv.add_argument("cases", type=Path)
+    kv.add_argument("--out", type=Path)
+    kv.set_defaults(fn=cmd_validate_kgbench_nli)
+    kag = sub.add_parser("kgbench-audit-agreement", help="compare adjudicated human labels with the automated result")
+    kag.add_argument("audit", type=Path)
+    kag.add_argument("--out", type=Path)
+    kag.set_defaults(fn=cmd_kgbench_audit_agreement)
+    kf = sub.add_parser("kgbench-source-facts", help="create source quotation annotations")
+    kf.add_argument("corpus", type=Path)
+    kf.add_argument("--out", type=Path, required=True)
+    kf.set_defaults(fn=cmd_kgbench_source_facts)
     s = sub.add_parser("score", help="score a system's answers")
     files(s)
     s.add_argument("--text", action="store_true", help="also score the answer texts (LLM reader and judge)")

@@ -1,0 +1,7 @@
+[
+  {"premise":"The median relevant span covered about four percent of tokens.","hypothesis":"The median relevant span covered about four percent of tokens.","entailment":true,"category":"exact"},
+  {"premise":"The median relevant span covered about forty percent of tokens.","hypothesis":"The median relevant span covered about four percent of tokens.","entailment":false,"category":"number"},
+  {"premise":"The study used only one court system.","hypothesis":"The study used one court system.","entailment":true,"category":"scope"},
+  {"premise":"The study used one court system.","hypothesis":"The study used only one court system.","entailment":false,"category":"scope"},
+  {"premise":"The result applies to one model.","hypothesis":"The result applies to every model.","entailment":false,"category":"scope"}
+]
