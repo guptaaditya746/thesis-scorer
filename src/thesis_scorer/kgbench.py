@@ -10,6 +10,10 @@ from typing import Any
 
 MODEL = "cross-encoder/nli-MiniLM2-L6-H768"
 REVISION = "9aa22b250d25a10ac39ab4a6b2bc28213507cb0c"
+JUDGE = "sentence-windows-v3"
+# v1 (before 10 Dec 2026): whole answer as premise when <=512 tokens; an NLI contradiction failed the rubric.
+# v2: 1-3 sentence windows. v3: as v2, but an NLI contradiction is only a review flag and no longer fails
+# rubric_complete (hand check on the dev pilot: 0 of 4 v2 contradictions were real).
 
 
 def load_corpus(root: Path) -> tuple[list[dict], dict, dict]:
@@ -38,6 +42,86 @@ def load_corpus(root: Path) -> tuple[list[dict], dict, dict]:
                     if ref not in evidence:
                         raise ValueError(f"Unknown evidence {ref}")
     return gold, evidence, papers
+
+
+def load_global(runs: Path, collections: list[str] | None = None,
+                fixes: Path | None = None) -> tuple[list[dict], dict, dict, dict]:
+    """All collections as ONE corpus with global ids: paper `H03_PaperA`, evidence `H03:E001`, question `H03_Q01`.
+    `collections` are folder names under `runs` (default: every `heldout_H??`). Each collection is checked by
+    load_corpus (paper hashes, exact quotes). Gold content is unchanged; only ids are prefixed. Returns gold,
+    evidence, papers and a corpus manifest (paper id -> sha256, plus one hash over all of it). `fixes` is a gold
+    fix file (overlay); see apply_fixes. gold.json files are never changed."""
+    names = collections or sorted(p.name for p in runs.glob("heldout_H[0-9][0-9]") if p.is_dir())
+    if not names:
+        raise ValueError(f"No collections under {runs}")
+    gold, evidence, papers, hashes, gold_hashes = [], {}, {}, {}, {}
+    for name in names:
+        m = re.fullmatch(r"heldout_(H\d+)", name)
+        key = m.group(1) if m else name
+        if "_" in key or ":" in key:
+            raise ValueError(f"Collection key must not contain '_' or ':': {key}")
+        g, ev, pp = load_corpus(runs / name)
+        gold_hashes[key] = hashlib.sha256((runs / name / "private/gold.json").read_bytes()).hexdigest()
+        ledger = json.loads((runs / name / "private/ledger.json").read_text())
+        for pid, text in pp.items():
+            papers[f"{key}_{pid}"] = text
+            hashes[f"{key}_{pid}"] = ledger["documents"][pid]["sha256"]
+        for eid, item in ev.items():
+            evidence[f"{key}:{eid}"] = {**item, "id": f"{key}:{eid}", "paper_id": f"{key}_{item['paper_id']}"}
+        for q in g:
+            q = json.loads(json.dumps(q))
+            q["question_id"] = f"{key}_{q['question_id']}"
+            q["generation_group"] = key
+            for item in items(q) + q.get("optional_context", []):
+                item["evidence_sets"] = [[f"{key}:{e}" for e in group] for group in item.get("evidence_sets", [])]
+            gold.append(q)
+    digest = hashlib.sha256(json.dumps(sorted(hashes.items())).encode()).hexdigest()
+    applied = apply_fixes(gold, gold_hashes, fixes) if fixes else None
+    if applied and collections is None and applied["not_loaded"]:
+        raise ValueError(f"Whole-corpus run did not apply accepted fixes: {applied['not_loaded']}")
+    return gold, evidence, papers, {"collections": names, "papers": hashes, "sha256": digest,
+                                    "gold": gold_hashes, "gold_fixes": applied}
+
+
+FIX_STATUSES = {"accepted", "proposed", "rejected"}
+
+
+def apply_fixes(gold: list[dict], gold_hashes: dict, path: Path, local_key: str | None = None) -> dict:
+    """Apply a versioned gold fix file in memory (gold.json is never changed). Raises ValueError if: a loaded
+    group's gold.json differs from the hash the file was written against; a fix names a group the file has no
+    hash for (catches prefix typos like H3_Q20); a status is not in FIX_STATUSES; a fixed question is missing;
+    or a field no longer holds the fix's `old` value. Only 'accepted' fixes are applied. A loaded group with no
+    base hash is allowed on purpose (e.g. a new group no fix touches yet); a fix aimed at it still raises.
+    `local_key`: gold holds one group with local ids (Q01), as in one-group scoring.
+    Returns version, file hash, applied fix ids and accepted fixes skipped because their group is not loaded."""
+    data = path.read_bytes()
+    spec = json.loads(data)
+    base = spec.get("base_gold_sha256", {})
+    for key, digest in gold_hashes.items():
+        if key in base and base[key] != digest:
+            raise ValueError(f"Gold fix file was written for another gold.json of {key}")
+    by_id = {(f"{local_key}_{q['question_id']}" if local_key else q["question_id"]): q for q in gold}
+    applied, not_loaded = [], []
+    for fix in spec.get("fixes", []):
+        if fix.get("status") not in FIX_STATUSES:
+            raise ValueError(f"Gold fix {fix.get('id')}: unknown status {fix.get('status')!r}")
+        key = fix["question_id"].split("_")[0]
+        if key not in base:
+            raise ValueError(f"Gold fix {fix.get('id')}: unknown group {key!r} in {fix['question_id']}")
+        if fix["status"] != "accepted":
+            continue
+        if key not in gold_hashes:
+            not_loaded.append(fix["id"])
+            continue
+        q = by_id.get(fix["question_id"])
+        if q is None:
+            raise ValueError(f"Gold fix {fix['id']}: unknown question {fix['question_id']}")
+        if q.get(fix["field"]) != fix["old"]:
+            raise ValueError(f"Gold fix {fix['id']}: {fix['question_id']}.{fix['field']} is not {fix['old']!r}")
+        q[fix["field"]] = fix["new"]
+        applied.append(fix["id"])
+    return {"file": str(path), "version": spec.get("version"), "sha256": hashlib.sha256(data).hexdigest(),
+            "applied": applied, "not_loaded": not_loaded}
 
 
 def items(question: dict) -> list[dict]:
@@ -99,21 +183,26 @@ class MiniLM:
         return {self.model.config.id2label[i].lower(): value for i, value in enumerate(probs)}
 
     def evaluate(self, premise: str, hypothesis: str) -> dict:
-        if len(self.tokenizer(premise, hypothesis)["input_ids"]) <= 512:
-            windows = [premise]
-        else:
-            sentences = re.split(r"(?<=[.!?])\s+", premise.strip())
-            windows = []
-            for i in range(len(sentences)):
-                for size in (1, 2, 3):
-                    window = " ".join(sentences[i:i + size])
-                    if i + size <= len(sentences) and len(self.tokenizer(window, hypothesis)["input_ids"]) <= 512:
-                        windows.append(window)
-            if any(len(self.tokenizer(s, hypothesis)["input_ids"]) > 512 for s in sentences):
-                raise ValueError("A sentence and hypothesis exceed the model limit")
-        results = [self.pair(window, hypothesis) for window in windows]
-        return {"windows": results, "entailment": any(max(r, key=r.get) == "entailment" for r in results),
-                "contradiction": any(max(r, key=r.get) == "contradiction" for r in results)}
+        """Judge v2 (JUDGE): the premise is always cut into windows of 1-3 consecutive sentences. A gold point is
+        entailed if any window entails it. It is contradicted only if NO window entails it and some window's top
+        label is contradiction, so added limit sentences ("X is not reported") cannot cancel a matching sentence."""
+        results = [self.pair(window, hypothesis) for window in sentence_windows(premise, hypothesis, self.tokenizer)]
+        entailed = any(max(r, key=r.get) == "entailment" for r in results)
+        return {"windows": results, "entailment": entailed,
+                "contradiction": not entailed and any(max(r, key=r.get) == "contradiction" for r in results)}
+
+
+def sentence_windows(premise: str, hypothesis: str, tokenizer: Any) -> list[str]:
+    sentences = [x for x in re.split(r"(?<=[.!?])\s+", premise.strip()) if x]
+    if any(len(tokenizer(x, hypothesis)["input_ids"]) > 512 for x in sentences):
+        raise ValueError("A sentence and hypothesis exceed the model limit")
+    windows = []
+    for i in range(len(sentences)):
+        for size in (1, 2, 3):
+            window = " ".join(sentences[i:i + size])
+            if i + size <= len(sentences) and len(tokenizer(window, hypothesis)["input_ids"]) <= 512:
+                windows.append(window)
+    return windows
 
 
 def score_answer(question: dict, answer: str, model: Any) -> dict:
@@ -128,13 +217,42 @@ def score_answer(question: dict, answer: str, model: Any) -> dict:
             "claim_coverage": sum(x["entailment"] for x in claims) / len(claims) if claims else None,
             "caveat_coverage": sum(x["entailment"] for x in caveats) / len(caveats) if caveats else None,
             "contradiction": flagged, "overclaim": overclaim,
-            "rubric_complete": all(x["entailment"] for x in claims + caveats) and not flagged and not overclaim}
+            "review_flag": flagged,  # NLI contradiction: recorded for hand review, not a failure (JUDGE v3)
+            "rubric_complete": all(x["entailment"] for x in claims + caveats) and not overclaim}
 
 
-def score(root: Path, records: dict[str, dict], model: Any) -> dict:
+def score(root: Path, records: dict[str, dict], model: Any, fixes: Path | None = None) -> dict:
+    """One collection, local ids (historical scoring; passages from other collections cannot be scored). Applies
+    the same gold fixes as score_global: `fixes`, else ../validation/gold_fixes.json if present."""
     gold, evidence, papers = load_corpus(root)
+    if fixes is None and (root.parent / "validation/gold_fixes.json").exists():
+        fixes = root.parent / "validation/gold_fixes.json"
+    applied = None
+    if fixes:
+        m = re.fullmatch(r"heldout_(H\d+)", root.name)
+        if not m:
+            raise ValueError(f"Cannot match gold fixes to collection folder {root.name}")
+        digest = hashlib.sha256((root / "private/gold.json").read_bytes()).hexdigest()
+        applied = apply_fixes(gold, {m.group(1): digest}, fixes, local_key=m.group(1))
     annotation_path = root / "private/source_facts.json"
     source_facts = json.loads(annotation_path.read_text()) if annotation_path.exists() else {}
+    return {**score_loaded(gold, evidence, papers, records, model, source_facts), "gold_fixes": applied}
+
+
+def score_global(runs: Path, records: dict[str, dict], model: Any, collections: list[str] | None = None,
+                 fixes: Path | None = None) -> dict:
+    """Whole corpus, global ids: passages from every collection are kept and checked against every gold span.
+    No collection filter; an answer's generation group gives it no advantage. Gold fixes: `fixes`, else
+    runs/validation/gold_fixes.json if present; the output's corpus.gold_fixes records which file and version."""
+    if fixes is None and (runs / "validation/gold_fixes.json").exists():
+        fixes = runs / "validation/gold_fixes.json"
+    gold, evidence, papers, corpus = load_global(runs, collections, fixes)
+    result = score_loaded(gold, evidence, papers, records, model, {})
+    return {**result, "scope": "global", "corpus": corpus}
+
+
+def score_loaded(gold: list[dict], evidence: dict, papers: dict, records: dict[str, dict], model: Any,
+                 source_facts: dict) -> dict:
     output = {}
     for question in gold:
         qid = question["question_id"]
@@ -232,7 +350,7 @@ def score(root: Path, records: dict[str, dict], model: Any) -> dict:
                "answers_with_listed_overclaim": sum(v["answer"]["overclaim"] for v in answered),
                "median_source_tokens": median(token_counts) if token_counts else None,
                "rubric_complete": sum(v["answer"]["rubric_complete"] for v in answered)}
-    return {"model": MODEL, "revision": REVISION, "summary": summary, "questions": output}
+    return {"model": MODEL, "revision": REVISION, "judge": JUDGE, "summary": summary, "questions": output}
 
 
 def compare(base: dict, other: dict) -> dict:

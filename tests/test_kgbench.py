@@ -135,3 +135,38 @@ def test_audit_agreement_requires_two_labels_and_adjudication():
     assert result["other"]["agreement_rate"] == 0
     audit["questions"][0]["adjudicated"] = {"base": False}
     assert kgbench.audit_agreement(audit)["base"]["false_complete"] == 1
+
+
+class FakePairModel(kgbench.MiniLM):
+    """Judge v2 logic with a fake per-window classifier: 'not reported' windows contradict, matching ones entail."""
+    def __init__(self):
+        pass
+
+    def tokenizer(self, a, b=None, **kwargs):
+        return {"input_ids": (a + " " + (b or "")).split()}
+
+    def pair(self, premise, hypothesis):
+        if hypothesis in premise:
+            return {"entailment": 0.9, "neutral": 0.05, "contradiction": 0.05}
+        if "not report" in premise:
+            return {"entailment": 0.05, "neutral": 0.05, "contradiction": 0.9}
+        return {"entailment": 0.05, "neutral": 0.9, "contradiction": 0.05}
+
+
+def test_judge_v2_limit_sentence_does_not_cancel_a_match():
+    m = FakePairModel()
+    careful = m.evaluate("Direct cites the original. The documents do not report lag per route.", "Direct cites the original")
+    assert careful["entailment"] and not careful["contradiction"]
+    missing = m.evaluate("Something else. The documents do not report lag per route.", "Direct cites the original")
+    assert not missing["entailment"] and missing["contradiction"]
+    assert kgbench.sentence_windows("A. B. C. D.", "h", m.tokenizer) == ["A.", "A. B.", "A. B. C.", "B.", "B. C.", "B. C. D.", "C.", "C. D.", "D."]
+
+
+def test_judge_v3_contradiction_is_review_flag_not_failure():
+    class Contra(FakeNLI):
+        def evaluate(self, premise, hypothesis):
+            return {"entailment": hypothesis in premise, "contradiction": True, "windows": []}
+    q = {"required_propositions": [{"meaning": "Result"}], "essential_qualifications": [], "unjustified_conclusions": []}
+    r = kgbench.score_answer(q, "Result. A limit.", Contra())
+    assert r["rubric_complete"] and r["review_flag"] and r["contradiction"]
+    assert not kgbench.score_answer(q, "Other.", Contra())["rubric_complete"]
