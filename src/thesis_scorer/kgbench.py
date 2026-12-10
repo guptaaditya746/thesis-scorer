@@ -76,7 +76,7 @@ def load_global(runs: Path, collections: list[str] | None = None,
                 item["evidence_sets"] = [[f"{key}:{e}" for e in group] for group in item.get("evidence_sets", [])]
             gold.append(q)
     digest = hashlib.sha256(json.dumps(sorted(hashes.items())).encode()).hexdigest()
-    applied = apply_fixes(gold, gold_hashes, fixes) if fixes else None
+    applied = apply_fixes(gold, gold_hashes, fixes, evidence=evidence, papers=papers) if fixes else None
     if applied and collections is None and applied["not_loaded"]:
         raise ValueError(f"Whole-corpus run did not apply accepted fixes: {applied['not_loaded']}")
     return gold, evidence, papers, {"collections": names, "papers": hashes, "sha256": digest,
@@ -86,13 +86,18 @@ def load_global(runs: Path, collections: list[str] | None = None,
 FIX_STATUSES = {"accepted", "proposed", "rejected"}
 
 
-def apply_fixes(gold: list[dict], gold_hashes: dict, path: Path, local_key: str | None = None) -> dict:
+def apply_fixes(gold: list[dict], gold_hashes: dict, path: Path, local_key: str | None = None,
+                evidence: dict | None = None, papers: dict | None = None) -> dict:
     """Apply a versioned gold fix file in memory (gold.json is never changed). Raises ValueError if: a loaded
     group's gold.json differs from the hash the file was written against; a fix names a group the file has no
     hash for (catches prefix typos like H3_Q20); a status is not in FIX_STATUSES; a fixed question is missing;
     or a field no longer holds the fix's `old` value. Only 'accepted' fixes are applied. A loaded group with no
     base hash is allowed on purpose (e.g. a new group no fix touches yet); a fix aimed at it still raises.
     `local_key`: gold holds one group with local ids (Q01), as in one-group scoring.
+    A fix with "op": "add_evidence_set" appends one evidence set to a point (`target`: its id, or QL<n> for the
+    n-th essential qualification). Its `evidence` items are new spans ({paper, start, end, quote}; the quote must
+    equal the paper text at those offsets) or existing ones ({gold_evidence}); new spans are added to `evidence`
+    as "<fix id>:<n>". In one-group scoring a set that uses another group's paper is listed in not_loaded.
     Returns version, file hash, applied fix ids and accepted fixes skipped because their group is not loaded."""
     data = path.read_bytes()
     spec = json.loads(data)
@@ -116,12 +121,65 @@ def apply_fixes(gold: list[dict], gold_hashes: dict, path: Path, local_key: str 
         q = by_id.get(fix["question_id"])
         if q is None:
             raise ValueError(f"Gold fix {fix['id']}: unknown question {fix['question_id']}")
+        if fix.get("op") == "add_evidence_set":
+            if _add_evidence_set(fix, q, evidence, papers, local_key):
+                applied.append(fix["id"])
+            else:
+                not_loaded.append(fix["id"])
+            continue
         if q.get(fix["field"]) != fix["old"]:
             raise ValueError(f"Gold fix {fix['id']}: {fix['question_id']}.{fix['field']} is not {fix['old']!r}")
         q[fix["field"]] = fix["new"]
         applied.append(fix["id"])
     return {"file": str(path), "version": spec.get("version"), "sha256": hashlib.sha256(data).hexdigest(),
             "applied": applied, "not_loaded": not_loaded}
+
+
+def _add_evidence_set(fix: dict, q: dict, evidence: dict | None, papers: dict | None,
+                      local_key: str | None) -> bool:
+    if evidence is None or papers is None:
+        raise ValueError(f"Gold fix {fix['id']}: add_evidence_set needs the evidence and papers")
+    target = fix["target"]
+    quals = q.get("essential_qualifications", [])
+    if re.fullmatch(r"QL\d+", target) and 1 <= int(target[2:]) <= len(quals):
+        item = quals[int(target[2:]) - 1]
+    else:
+        item = next((x for x in q.get("required_propositions", []) if x.get("id") == target), None)
+    if item is None:
+        raise ValueError(f"Gold fix {fix['id']}: {fix['question_id']} has no point {target!r}")
+    if not fix.get("evidence"):
+        raise ValueError(f"Gold fix {fix['id']}: empty evidence set")
+
+    def local(ref: str, sep: str) -> str | None:  # global id -> id in this scoring run (None: other group)
+        if local_key is None:
+            return ref
+        return ref.split(sep, 1)[1] if ref.startswith(f"{local_key}{sep}") else None
+
+    group, new = [], {}
+    for n, e in enumerate(fix["evidence"], 1):
+        if "gold_evidence" in e:
+            ref = local(e["gold_evidence"], ":")
+            if ref is None:
+                return False
+            if ref not in evidence:
+                raise ValueError(f"Gold fix {fix['id']}: unknown evidence {e['gold_evidence']}")
+            group.append(ref)
+            continue
+        pid = local(e["paper"], "_")
+        if pid is None:
+            return False
+        if pid not in papers or papers[pid][e["start"]:e["end"]] != e["quote"] or not e["quote"].strip():
+            raise ValueError(f"Gold fix {fix['id']}: evidence {n} does not match {e['paper']} at its offsets")
+        ref = f"{fix['id']}:{n}"
+        new[ref] = {"id": ref, "paper_id": pid, "start": e["start"], "end": e["end"], "quote": e["quote"]}
+        group.append(ref)
+    if any(ref in evidence for ref in new):
+        raise ValueError(f"Gold fix {fix['id']}: evidence ids already exist")
+    if group in item["evidence_sets"]:
+        raise ValueError(f"Gold fix {fix['id']}: {fix['question_id']} {target} already has this evidence set")
+    evidence.update(new)
+    item["evidence_sets"].append(group)
+    return True
 
 
 def items(question: dict) -> list[dict]:
@@ -233,7 +291,8 @@ def score(root: Path, records: dict[str, dict], model: Any, fixes: Path | None =
         if not m:
             raise ValueError(f"Cannot match gold fixes to collection folder {root.name}")
         digest = hashlib.sha256((root / "private/gold.json").read_bytes()).hexdigest()
-        applied = apply_fixes(gold, {m.group(1): digest}, fixes, local_key=m.group(1))
+        applied = apply_fixes(gold, {m.group(1): digest}, fixes, local_key=m.group(1),
+                              evidence=evidence, papers=papers)
     annotation_path = root / "private/source_facts.json"
     source_facts = json.loads(annotation_path.read_text()) if annotation_path.exists() else {}
     return {**score_loaded(gold, evidence, papers, records, model, source_facts), "gold_fixes": applied}

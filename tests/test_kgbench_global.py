@@ -197,3 +197,67 @@ def test_whole_corpus_refuses_unapplied_accepted_fix(runs):
     path.write_text(json.dumps(spec))
     with pytest.raises(ValueError, match="did not apply accepted fixes"):
         kgbench.load_global(root, fixes=path)
+
+
+def add_set_fix(root, evidence, status="accepted", target="AP1"):
+    """Give H01_Q01's point an id, then a fix file with one add_evidence_set fix for it."""
+    p = root / "heldout_H01/private/gold.json"
+    gold = json.loads(p.read_text())
+    gold[0]["required_propositions"][0]["id"] = "AP1"
+    p.write_text(json.dumps(gold))
+    path = fix_file(root)
+    spec = json.loads(path.read_text())
+    spec["fixes"] = [{"id": "V001", "op": "add_evidence_set", "question_id": "H01_Q01", "target": target,
+                      "evidence": evidence, "status": status}]
+    path.write_text(json.dumps(spec))
+    return path
+
+
+def h02_span(spans):
+    s, e = spans["H02"]
+    return {"paper": "H02_PaperA", "start": s, "end": e, "quote": PAPERS["H02"][s:e]}
+
+
+def test_added_cross_group_set_gives_credit_and_gold_file_unchanged(runs):
+    root, spans = runs
+    path = add_set_fix(root, [h02_span(spans)])
+    before = (root / "heldout_H01/private/gold.json").read_bytes()
+    record = {"answer": "x", "papers_opened": ["H02_PaperA"],
+              "passages": [{"paper": "H02_PaperA", "start": spans["H02"][0], "end": spans["H02"][1]}]}
+    out = kgbench.score_global(root, {"H01_Q01": record}, Model(), fixes=path)
+    assert out["questions"]["H01_Q01"]["retrieval"]["complete_evidence"]
+    assert out["corpus"]["gold_fixes"]["applied"] == ["V001"]
+    assert (root / "heldout_H01/private/gold.json").read_bytes() == before
+    gold, evidence, _, _ = kgbench.load_global(root, fixes=path)
+    assert gold[0]["required_propositions"][0]["evidence_sets"] == [["H01:E001"], ["V001:1"]]  # OR kept
+    assert evidence["V001:1"]["paper_id"] == "H02_PaperA"
+
+
+def test_added_joint_set_with_gold_evidence_is_and(runs):
+    root, spans = runs
+    path = add_set_fix(root, [h02_span(spans), {"gold_evidence": "H01:E001"}])
+    gold, evidence, _, _ = kgbench.load_global(root, fixes=path)
+    q = gold[0]
+    h02 = [{"paper": "H02_PaperA", "start": spans["H02"][0], "end": spans["H02"][1]}]
+    assert q["required_propositions"][0]["evidence_sets"][1] == ["V001:1", "H01:E001"]
+    assert not kgbench.retrieval({"required_propositions": [{"evidence_sets": [q["required_propositions"][0]["evidence_sets"][1]]}]},
+                                 evidence, {"H02_PaperA"}, h02)["complete_evidence"]
+
+
+def test_added_set_with_wrong_quote_or_target_is_refused(runs):
+    root, spans = runs
+    bad = {**h02_span(spans), "quote": "sampled 999 queries"}
+    with pytest.raises(ValueError, match="does not match"):
+        kgbench.load_global(root, fixes=add_set_fix(root, [bad]))
+    with pytest.raises(ValueError, match="has no point 'AP9'"):
+        kgbench.load_global(root, fixes=add_set_fix(root, [h02_span(spans)], target="AP9"))
+
+
+def test_proposed_set_is_not_applied_and_one_group_run_lists_cross_group_set(runs):
+    root, spans = runs
+    gold, _, _, _ = kgbench.load_global(root, fixes=add_set_fix(root, [h02_span(spans)], status="proposed"))
+    assert gold[0]["required_propositions"][0]["evidence_sets"] == [["H01:E001"]]
+    add_set_fix(root, [h02_span(spans)])
+    record = {"answer": "x", "papers_opened": [], "passages": []}
+    one = kgbench.score(root / "heldout_H01", {"Q01": record}, Model())["gold_fixes"]
+    assert one["applied"] == [] and one["not_loaded"] == ["V001"]
