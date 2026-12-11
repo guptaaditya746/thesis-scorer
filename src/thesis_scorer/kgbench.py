@@ -121,18 +121,124 @@ def apply_fixes(gold: list[dict], gold_hashes: dict, path: Path, local_key: str 
         q = by_id.get(fix["question_id"])
         if q is None:
             raise ValueError(f"Gold fix {fix['id']}: unknown question {fix['question_id']}")
-        if fix.get("op") == "add_evidence_set":
-            if _add_evidence_set(fix, q, evidence, papers, local_key):
-                applied.append(fix["id"])
-            else:
-                not_loaded.append(fix["id"])
+        op = fix.get("op", "set_field")
+        if op in ("add_evidence_set", "add_point", "edit_point"):
+            done = {"add_evidence_set": _add_evidence_set, "add_point": _add_point,
+                    "edit_point": _edit_point}[op](fix, q, evidence, papers, local_key)
+            (applied if done else not_loaded).append(fix["id"])
             continue
+        if op != "set_field":
+            raise ValueError(f"Gold fix {fix['id']}: unknown op {op!r}")
         if q.get(fix["field"]) != fix["old"]:
             raise ValueError(f"Gold fix {fix['id']}: {fix['question_id']}.{fix['field']} is not {fix['old']!r}")
         q[fix["field"]] = fix["new"]
         applied.append(fix["id"])
+    exclusions = {}
+    for qid, reason in spec.get("primary_exclusions", {}).items():
+        key = qid.split("_")[0]
+        if key not in base:
+            raise ValueError(f"Primary exclusion {qid}: unknown group {key!r}")
+        if not reason:
+            raise ValueError(f"Primary exclusion {qid}: a reason is required")
+        if key in gold_hashes:
+            if qid not in by_id:
+                raise ValueError(f"Primary exclusion {qid}: unknown question")
+            exclusions[qid.split("_", 1)[1] if local_key else qid] = reason
     return {"file": str(path), "version": spec.get("version"), "sha256": hashlib.sha256(data).hexdigest(),
-            "applied": applied, "not_loaded": not_loaded}
+            "applied": applied, "not_loaded": not_loaded, "primary_exclusions": exclusions}
+
+
+def _find_item(fix: dict, q: dict, target: str) -> dict:
+    quals = q.get("essential_qualifications", [])
+    if re.fullmatch(r"QL\d+", target) and 1 <= int(target[2:]) <= len(quals):
+        return quals[int(target[2:]) - 1]
+    item = next((x for x in q.get("required_propositions", []) if x.get("id") == target), None)
+    if item is None:
+        raise ValueError(f"Gold fix {fix['id']}: {fix['question_id']} has no point {target!r}")
+    return item
+
+
+def _resolve_sets(fix: dict, sets: list[list[dict]], evidence: dict | None, papers: dict | None,
+                  local_key: str | None) -> tuple[list[list[str]], dict] | None:
+    """Evidence items -> evidence ids. New spans become "<fix id>:<n>" (numbered across all sets of the fix).
+    None when a set uses another group's paper in one-group scoring."""
+    if evidence is None or papers is None:
+        raise ValueError(f"Gold fix {fix['id']}: {fix.get('op')} needs the evidence and papers")
+    if not sets or any(not group for group in sets):
+        raise ValueError(f"Gold fix {fix['id']}: empty evidence set")
+
+    def local(ref: str, sep: str) -> str | None:
+        if local_key is None:
+            return ref
+        return ref.split(sep, 1)[1] if ref.startswith(f"{local_key}{sep}") else None
+
+    out, new, n = [], {}, 0
+    for items in sets:
+        group = []
+        for e in items:
+            if "gold_evidence" in e:
+                ref = local(e["gold_evidence"], ":")
+                if ref is None:
+                    return None
+                if ref not in evidence:
+                    raise ValueError(f"Gold fix {fix['id']}: unknown evidence {e['gold_evidence']}")
+                group.append(ref)
+                continue
+            n += 1
+            pid = local(e["paper"], "_")
+            if pid is None:
+                return None
+            if pid not in papers or papers[pid][e["start"]:e["end"]] != e["quote"] or not e["quote"].strip():
+                raise ValueError(f"Gold fix {fix['id']}: evidence {n} does not match {e['paper']} at its offsets")
+            ref = f"{fix['id']}:{n}"
+            new[ref] = {"id": ref, "paper_id": pid, "start": e["start"], "end": e["end"], "quote": e["quote"]}
+            group.append(ref)
+        out.append(group)
+    if any(ref in evidence for ref in new):
+        raise ValueError(f"Gold fix {fix['id']}: evidence ids already exist")
+    return out, new
+
+
+def _add_point(fix: dict, q: dict, evidence: dict | None, papers: dict | None, local_key: str | None) -> bool:
+    """Append a new point to required_propositions, essential_qualifications or optional_context."""
+    lists = ("required_propositions", "essential_qualifications", "optional_context")
+    if fix["list"] not in lists:
+        raise ValueError(f"Gold fix {fix['id']}: list must be one of {lists}")
+    point = dict(fix["point"])
+    if not (point.get("meaning") or point.get("text")):
+        raise ValueError(f"Gold fix {fix['id']}: the new point has no text")
+    if point.get("id") and any(x.get("id") == point["id"] for x in q.get("required_propositions", [])):
+        raise ValueError(f"Gold fix {fix['id']}: {fix['question_id']} already has point {point['id']}")
+    got = _resolve_sets(fix, fix["evidence_sets"], evidence, papers, local_key)
+    if got is None:
+        return False
+    sets, new = got
+    evidence.update(new)
+    q.setdefault(fix["list"], []).append({**point, "evidence_sets": sets})
+    return True
+
+
+def _edit_point(fix: dict, q: dict, evidence: dict | None, papers: dict | None, local_key: str | None) -> bool:
+    """Change a point's wording and/or evidence sets; `old` must match what the gold holds now."""
+    item = _find_item(fix, q, fix["target"])
+    for key, old in fix["old"].items():
+        now = item.get(key)
+        if key == "evidence_sets" and local_key:
+            now = [[f"{local_key}:{e}" for e in group] for group in now]
+        if now != old:
+            raise ValueError(f"Gold fix {fix['id']}: {fix['question_id']} {fix['target']}.{key} is not the fix's old value")
+    if set(fix["new"]) != set(fix["old"]):
+        raise ValueError(f"Gold fix {fix['id']}: old and new must name the same keys")
+    new_ev = {}
+    if "evidence_sets" in fix["new"]:
+        got = _resolve_sets(fix, fix["new"]["evidence_sets"], evidence, papers, local_key)
+        if got is None:
+            return False
+        sets, new_ev = got
+    for key, value in fix["new"].items():
+        item[key] = sets if key == "evidence_sets" else value
+    evidence.update(new_ev)
+    return True
 
 
 def _add_evidence_set(fix: dict, q: dict, evidence: dict | None, papers: dict | None,
@@ -295,7 +401,8 @@ def score(root: Path, records: dict[str, dict], model: Any, fixes: Path | None =
                               evidence=evidence, papers=papers)
     annotation_path = root / "private/source_facts.json"
     source_facts = json.loads(annotation_path.read_text()) if annotation_path.exists() else {}
-    return {**score_loaded(gold, evidence, papers, records, model, source_facts), "gold_fixes": applied}
+    result = score_loaded(gold, evidence, papers, records, model, source_facts)
+    return {**result, **primary_summary(result, applied), "gold_fixes": applied}
 
 
 def score_global(runs: Path, records: dict[str, dict], model: Any, collections: list[str] | None = None,
@@ -307,7 +414,17 @@ def score_global(runs: Path, records: dict[str, dict], model: Any, collections: 
         fixes = runs / "validation/gold_fixes.json"
     gold, evidence, papers, corpus = load_global(runs, collections, fixes)
     result = score_loaded(gold, evidence, papers, records, model, {})
-    return {**result, "scope": "global", "corpus": corpus}
+    return {**result, **primary_summary(result, corpus["gold_fixes"]), "scope": "global", "corpus": corpus}
+
+
+def primary_summary(result: dict, fixes: dict | None) -> dict:
+    """With primary exclusions in the fix file: a second summary without the excluded questions (the main
+    score); `summary` stays the all-question score, so both can be reported."""
+    excluded = (fixes or {}).get("primary_exclusions") or {}
+    if not excluded:
+        return {}
+    kept = {qid: v for qid, v in result["questions"].items() if qid not in excluded}
+    return {"summary_primary": summarize(kept, len(kept)), "primary_excluded": sorted(excluded)}
 
 
 def score_loaded(gold: list[dict], evidence: dict, papers: dict, records: dict[str, dict], model: Any,
@@ -392,13 +509,18 @@ def score_loaded(gold: list[dict], evidence: dict, papers: dict, records: dict[s
         result["seconds"] = record.get("seconds")
         result["cost"] = record.get("cost")
         output[qid] = result
+    return {"model": MODEL, "revision": REVISION, "judge": JUDGE, "summary": summarize(output, len(gold)),
+            "questions": output}
+
+
+def summarize(output: dict, n_questions: int) -> dict:
     answered = [v for v in output.values() if v.get("answer") is not None]
     found = [v["retrieval"] for v in output.values() if v.get("retrieval") is not None]
     token_counts = [v["source_tokens_shown"] for v in output.values() if v.get("source_tokens_shown") is not None]
     recalls = [v["find_recall"] for v in found if v["find_recall"] is not None]
     claim_scores = [v["answer"]["claim_coverage"] for v in answered if v["answer"]["claim_coverage"] is not None]
     caveat_scores = [v["answer"]["caveat_coverage"] for v in answered if v["answer"]["caveat_coverage"] is not None]
-    summary = {"questions": len(gold), "answer_scorable": len(answered), "paper_scorable": len(found), "retrieval_scorable": len(recalls),
+    return {"questions": n_questions, "answer_scorable": len(answered), "paper_scorable": len(found), "retrieval_scorable": len(recalls),
                "paper_pass": sum(v["paper_pass"] for v in found),
                "complete_evidence": sum(v["complete_evidence"] is True for v in found),
                "median_find_recall": median(recalls) if recalls else None,
@@ -409,7 +531,6 @@ def score_loaded(gold: list[dict], evidence: dict, papers: dict, records: dict[s
                "answers_with_listed_overclaim": sum(v["answer"]["overclaim"] for v in answered),
                "median_source_tokens": median(token_counts) if token_counts else None,
                "rubric_complete": sum(v["answer"]["rubric_complete"] for v in answered)}
-    return {"model": MODEL, "revision": REVISION, "judge": JUDGE, "summary": summary, "questions": output}
 
 
 def compare(base: dict, other: dict) -> dict:

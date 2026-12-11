@@ -261,3 +261,58 @@ def test_proposed_set_is_not_applied_and_one_group_run_lists_cross_group_set(run
     record = {"answer": "x", "papers_opened": [], "passages": []}
     one = kgbench.score(root / "heldout_H01", {"Q01": record}, Model())["gold_fixes"]
     assert one["applied"] == [] and one["not_loaded"] == ["V001"]
+
+
+def fix_with(root, fixes, exclusions=None):
+    """Point id AP1 on H01_Q01, then a fix file holding `fixes` (and primary exclusions)."""
+    path = add_set_fix(root, [{"gold_evidence": "H01:E001"}])
+    spec = json.loads(path.read_text())
+    spec["fixes"] = fixes
+    if exclusions is not None:
+        spec["primary_exclusions"] = exclusions
+    path.write_text(json.dumps(spec))
+    return path
+
+
+def test_add_point_with_new_evidence_is_required_and_scored(runs):
+    root, spans = runs
+    path = fix_with(root, [{"id": "R001", "op": "add_point", "question_id": "H01_Q01", "list": "required_propositions",
+                            "point": {"id": "AP2", "meaning": "A replication sampled 200 queries."},
+                            "evidence_sets": [[h02_span(spans)]], "status": "accepted"}])
+    gold, evidence, _, _ = kgbench.load_global(root, fixes=path)
+    q = gold[0]
+    assert [p["id"] for p in q["required_propositions"]] == ["AP1", "AP2"]
+    assert q["required_propositions"][1]["evidence_sets"] == [["R001:1"]]
+    record = {"answer": "x", "papers_opened": ["H01_PaperA"],
+              "passages": [{"paper": "H01_PaperA", "start": spans["H01"][0], "end": spans["H01"][1]}]}
+    r = kgbench.score_global(root, {"H01_Q01": record}, Model(), fixes=path)["questions"]["H01_Q01"]["retrieval"]
+    assert not r["complete_evidence"]  # the new point's evidence is now needed too
+
+
+def test_edit_point_checks_old_value_and_keeps_or(runs):
+    root, spans = runs
+    edit = {"id": "R002", "op": "edit_point", "question_id": "H01_Q01", "target": "AP1",
+            "old": {"meaning": "sampled 300 queries per subset", "evidence_sets": [["H01:E001"]]},
+            "new": {"meaning": "300 or 200 queries", "evidence_sets": [[{"gold_evidence": "H01:E001"}], [h02_span(spans)]]},
+            "status": "accepted"}
+    gold, _, _, _ = kgbench.load_global(root, fixes=fix_with(root, [edit]))
+    assert gold[0]["required_propositions"][0]["meaning"] == "300 or 200 queries"
+    assert gold[0]["required_propositions"][0]["evidence_sets"] == [["H01:E001"], ["R002:1"]]
+    stale = {**edit, "old": {**edit["old"], "meaning": "something else"}}
+    with pytest.raises(ValueError, match="not the fix's old value"):
+        kgbench.load_global(root, fixes=fix_with(root, [stale]))
+
+
+def test_primary_exclusions_give_a_second_summary_and_need_a_reason(runs):
+    root, _ = runs
+    record = {"answer": "x", "papers_opened": [], "passages": []}
+    path = fix_with(root, [], {"H01_Q01": "ambiguous: fits two studies"})
+    out = kgbench.score_global(root, {"H01_Q01": record, "H02_Q01": record}, Model(), fixes=path)
+    assert out["summary"]["questions"] == 2 and out["summary_primary"]["questions"] == 1
+    assert out["primary_excluded"] == ["H01_Q01"]
+    one = kgbench.score(root / "heldout_H01", {"Q01": record}, Model())
+    assert one["primary_excluded"] == ["Q01"]
+    with pytest.raises(ValueError, match="reason is required"):
+        kgbench.load_global(root, fixes=fix_with(root, [], {"H01_Q01": ""}))
+    with pytest.raises(ValueError, match="unknown question"):
+        kgbench.load_global(root, fixes=fix_with(root, [], {"H01_Q09": "x"}))
